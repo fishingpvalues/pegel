@@ -4,16 +4,17 @@
 #   scripts/release.sh 0.2.0 [notes-file]
 #
 # Needs: the release keystore at ~/.config/pegel/release.jks with its password in the macOS
-# Keychain (service pegel-release-keystore, created by scripts/make-keystore.sh), SSH to
-# potatostack (the Forgejo API token is read from /opt/potatostack/.env there at run time and
-# never written to disk here). FORGEJO and SSH_HOST can be overridden from the environment.
+# Keychain (service pegel-release-keystore, created by scripts/make-keystore.sh) and a Forgejo
+# API token, taken from FORGEJO_TOKEN, else from the forgejo MCP server entry in ~/.claude.json,
+# else read over SSH from /opt/potatostack/.env at run time. The token never touches disk or a
+# command line here. FORGEJO and SSH_HOST can be overridden from the environment.
 set -euo pipefail
 
 VERSION="${1:?usage: scripts/release.sh <version> [notes-file]}"
 NOTES_FILE="${2:-}"
 TAG="v${VERSION}"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-FORGEJO="${FORGEJO:-http://192.168.178.200:3030}"
+FORGEJO="${FORGEJO:-https://potatostack.tale-iwato.ts.net:3030}"
 SSH_HOST="${SSH_HOST:-potatostack}"
 OWNER_REPO="daniel/pegel"
 JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@21}"
@@ -49,9 +50,17 @@ SUMS="$OUT/release/SHA256SUMS"
 
 git tag -a "$TAG" -m "Pegel $VERSION" 2>/dev/null || echo "tag $TAG exists, reusing"
 git push -q origin "$TAG"
+mkdir -p dist && cp "$REL" "$DBG" "$SUMS" dist/
 
-TOKEN="$(ssh "$SSH_HOST" 'grep "^FORGEJO_API_TOKEN=" /opt/potatostack/.env | cut -d= -f2- | tr -d "\""')"
-api() { curl -sf -H "Authorization: token $TOKEN" "$@"; }
+TOKEN="${FORGEJO_TOKEN:-}"
+if [ -z "$TOKEN" ] && [ -f "$HOME/.claude.json" ]; then
+    TOKEN="$(python3 -c 'import json,os; print(json.load(open(os.path.expanduser("~/.claude.json")))["mcpServers"]["forgejo"]["env"]["FORGEJO_ACCESS_TOKEN"])' 2>/dev/null || true)"
+fi
+if [ -z "$TOKEN" ]; then
+    TOKEN="$(ssh "$SSH_HOST" 'grep "^FORGEJO_API_TOKEN=" /opt/potatostack/.env | cut -d= -f2- | tr -d "\""')"
+fi
+# header via stdin config, so the token is not in the process list
+api() { printf 'header = "Authorization: token %s"\n' "$TOKEN" | curl -sf -K - "$@"; }
 
 BODY="Pegel $VERSION"
 [ -n "$NOTES_FILE" ] && BODY="$(cat "$NOTES_FILE")"
