@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#FFF7F9FF</color>
+    <color name="icon_background">#FF1F3A5F</color>
+    <color name="icon_arc">#FF9CCBFF</color>
+    <color name="icon_needle">#FFFFD8A8</color>
+</resources>
