@@ -70,7 +70,8 @@ within 1 dB.
 ## Install
 
 - Download the APK from [Releases](https://github.com/fishingpvalues/pegel/releases) and open it
-  on the phone. Android 12 or newer.
+  on the phone. Android 12 or newer. The `v0.2.0-preview` prerelease contains the localized
+  build; `v0.1.0` is the original English-only release.
 - Build it yourself:
 
 ```bash
