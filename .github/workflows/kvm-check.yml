@@ -1,0 +1,15 @@
+name: KVM check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect virtualization support
+        run: |
+          uname -a
+          ls -l /dev/kvm || true
+          grep -Ec '(vmx|svm)' /proc/cpuinfo || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cpu-checker >/dev/null 2>&1 || true
+          kvm-ok || true
