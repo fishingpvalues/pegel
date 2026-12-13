@@ -8,9 +8,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.dsp.FrequencyWeighting
 import de.fishingpvalues.pegel.dsp.TimeWeighting
 
@@ -58,11 +60,14 @@ fun WeightingChoice(
 )
 
 @Composable
-fun TimeChoice(selected: TimeWeighting, onSelect: (TimeWeighting) -> Unit, modifier: Modifier = Modifier) =
+fun TimeChoice(selected: TimeWeighting, onSelect: (TimeWeighting) -> Unit, modifier: Modifier = Modifier) {
+    val fast = stringResource(R.string.time_fast_label)
+    val slow = stringResource(R.string.time_slow_label)
     ConnectedChoice(
         options = TimeWeighting.entries,
         selected = selected,
         onSelect = onSelect,
-        label = { if (it == TimeWeighting.FAST) "Fast" else "Slow" },
+        label = { if (it == TimeWeighting.FAST) fast else slow },
         modifier = modifier.fillMaxWidth(),
     )
+}

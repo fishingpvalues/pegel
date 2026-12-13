@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 
 @Composable
 fun PermissionScreen(
@@ -34,22 +36,26 @@ fun PermissionScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(Icons.Rounded.Mic, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.primary)
-        Text("Pegel measures with the microphone", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.permission_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "Sound is analysed live and thrown away. Nothing is recorded, stored or sent: the app has no network access.",
+            stringResource(R.string.permission_body),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.widthIn(max = 420.dp),
         )
         if (permanentlyDenied) {
             Text(
-                "The microphone is blocked for Pegel. Allow it under Permissions in the app settings.",
+                stringResource(R.string.permission_blocked),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.widthIn(max = 420.dp),
             )
-            OutlinedButton(onClick = onOpenSettings) { Text("Open app settings") }
+            OutlinedButton(onClick = onOpenSettings) {
+                Text(stringResource(R.string.permission_open_settings))
+            }
         } else {
-            Button(onClick = onAllow, modifier = Modifier.testTag("allow")) { Text("Allow microphone") }
+            Button(onClick = onAllow, modifier = Modifier.testTag("allow")) {
+                Text(stringResource(R.string.permission_allow))
+            }
         }
     }
 }

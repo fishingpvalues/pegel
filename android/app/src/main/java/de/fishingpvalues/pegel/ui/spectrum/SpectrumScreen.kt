@@ -27,7 +27,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.dsp.FLOOR_DB
 import de.fishingpvalues.pegel.dsp.FrequencyWeighting
 import de.fishingpvalues.pegel.dsp.ThirdOctaveBands
@@ -67,7 +69,7 @@ fun SpectrumScreen(
             Column(Modifier.padding(12.dp)) {
                 if (state.bands.isEmpty()) {
                     Text(
-                        "Collecting the first second of sound",
+                        stringResource(R.string.spectrum_collecting),
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(16.dp),
                     )
@@ -86,11 +88,13 @@ fun SpectrumScreen(
         Column(Modifier.widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             WeightingChoice(state.settings.weighting, onWeighting)
             if (ref != null) {
+                val levels = stringResource(R.string.spectrum_levels)
+                val difference = stringResource(R.string.spectrum_difference)
                 ConnectedChoice(
                     options = listOf(0, 1),
                     selected = modeIndex,
                     onSelect = { modeIndex = it },
-                    label = { if (it == 0) "Levels" else "Difference" },
+                    label = { if (it == 0) levels else difference },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -101,7 +105,11 @@ fun SpectrumScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(Icons.Rounded.Lock, null, Modifier.padding(end = 8.dp))
-                    Text(if (ref == null) "Hold as reference" else "Hold again")
+                    Text(
+                        stringResource(
+                            if (ref == null) R.string.spectrum_hold else R.string.spectrum_hold_again,
+                        ),
+                    )
                 }
                 if (ref != null) {
                     OutlinedButton(onClick = {
@@ -109,15 +117,13 @@ fun SpectrumScreen(
                         modeIndex = 0
                     }) {
                         Icon(Icons.Rounded.Close, null, Modifier.padding(end = 8.dp))
-                        Text("Release")
+                        Text(stringResource(R.string.spectrum_release))
                     }
                 }
             }
         }
         Text(
-            "Use it to compare, not to judge: hold one speaker with pink noise, play the other, switch to " +
-                "Difference. Above 200 Hz the bars should stay within a few dB. Bands below " +
-                "${UNRELIABLE_BELOW_HZ.toInt()} Hz are faded because a phone microphone rolls off there.",
+            stringResource(R.string.spectrum_hint, UNRELIABLE_BELOW_HZ.toInt()),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -130,14 +136,21 @@ private fun BandReadout(state: UiState, selected: Int?) {
     val band = ThirdOctaveBands.bands[i]
     val live = state.bands.getOrNull(i) ?: FLOOR_DB
     val ref = state.spectrumReference?.bandsDb?.getOrNull(i)
-    val text = buildString {
-        append("${band.label}Hz: ${dbText(live)} dB ${state.settings.weighting.name}")
-        if (ref != null &&
-            ref > FLOOR_DB &&
-            live > FLOOR_DB
-        ) {
-            append(", ${signedDb(live - ref)} dB against the held one")
-        }
+    val text = if (ref != null && ref > FLOOR_DB && live > FLOOR_DB) {
+        stringResource(
+            R.string.spectrum_readout_diff,
+            band.label,
+            dbText(live),
+            state.settings.weighting.name,
+            signedDb(live - ref),
+        )
+    } else {
+        stringResource(
+            R.string.spectrum_readout,
+            band.label,
+            dbText(live),
+            state.settings.weighting.name,
+        )
     }
     Text(text, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
 }

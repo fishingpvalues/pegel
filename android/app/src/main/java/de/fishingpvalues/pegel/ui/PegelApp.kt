@@ -1,5 +1,6 @@
 package de.fishingpvalues.pegel.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.data.Capture
 import de.fishingpvalues.pegel.ui.match.MatchScreen
 import de.fishingpvalues.pegel.ui.meter.CalibrationSheet
@@ -39,11 +43,11 @@ import de.fishingpvalues.pegel.ui.settings.SettingsScreen
 import de.fishingpvalues.pegel.ui.spectrum.SpectrumScreen
 import kotlinx.coroutines.launch
 
-enum class Destination(val title: String, val icon: ImageVector) {
-    METER("Meter", Icons.Rounded.GraphicEq),
-    MATCH("Match", Icons.Rounded.SpeakerGroup),
-    SPECTRUM("Spectrum", Icons.Rounded.BarChart),
-    SETTINGS("Settings", Icons.Rounded.Settings),
+enum class Destination(@StringRes val titleRes: Int, val icon: ImageVector) {
+    METER(R.string.nav_meter, Icons.Rounded.GraphicEq),
+    MATCH(R.string.nav_match, Icons.Rounded.SpeakerGroup),
+    SPECTRUM(R.string.nav_spectrum, Icons.Rounded.BarChart),
+    SETTINGS(R.string.nav_settings, Icons.Rounded.Settings),
 }
 
 /** Everything the screens can ask the ViewModel to do; kept apart so previews and tests pass lambdas. */
@@ -56,7 +60,7 @@ data class PegelActions(
     val onTarget: (Double) -> Unit = {},
     val onNudge: (Double) -> Unit = {},
     val onResetCalibration: () -> Unit = {},
-    val onCapture: (String) -> Unit = {},
+    val onCapture: (String, String?) -> Unit = { _, _ -> },
     val onDelete: (Capture) -> Unit = {},
     val onRestore: (Capture) -> Unit = {},
     val onReference: (Long) -> Unit = {},
@@ -78,7 +82,7 @@ fun PegelViewModel.actions() = PegelActions(
     onTarget = ::setTarget,
     onNudge = ::nudgeOffset,
     onResetCalibration = ::resetCalibration,
-    onCapture = ::capture,
+    onCapture = { label, presetKey -> capture(label, presetKey) },
     onDelete = { deleteCapture(it.id) },
     onRestore = ::restoreCapture,
     onReference = ::setReference,
@@ -102,10 +106,11 @@ fun PegelApp(
     var showCalibration by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
 
     LaunchedEffect(state.message) {
         state.message?.let {
-            snackbar.showSnackbar(it.text)
+            snackbar.showSnackbar(resources.getString(it.textRes, *it.args.toTypedArray()))
             actions.onMessageShown(it.id)
         }
     }
@@ -118,7 +123,7 @@ fun PegelApp(
                     selected = current == d,
                     onClick = { current = d },
                     icon = { Icon(d.icon, contentDescription = null) },
-                    label = { Text(d.title) },
+                    label = { Text(stringResource(d.titleRes)) },
                     modifier = Modifier.testTag("nav-${d.name.lowercase()}"),
                 )
             }
@@ -129,7 +134,15 @@ fun PegelApp(
             modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
             topBar = {
                 TopAppBar(
-                    title = { Text(if (current == Destination.METER) "Pegel" else current.title) },
+                    title = {
+                        Text(
+                            if (current == Destination.METER) {
+                                stringResource(R.string.app_name)
+                            } else {
+                                stringResource(current.titleRes)
+                            },
+                        )
+                    },
                     scrollBehavior = scroll,
                 )
             },
@@ -154,8 +167,8 @@ fun PegelApp(
                         actions.onDelete(c)
                         scope.launch {
                             val r = snackbar.showSnackbar(
-                                "Deleted ${c.label}",
-                                "Undo",
+                                resources.getString(R.string.match_snack_deleted, c.label),
+                                resources.getString(R.string.action_undo),
                                 duration = SnackbarDuration.Short
                             )
                             if (r == SnackbarResult.ActionPerformed) actions.onRestore(c)

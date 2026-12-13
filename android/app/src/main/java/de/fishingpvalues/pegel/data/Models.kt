@@ -1,5 +1,7 @@
 package de.fishingpvalues.pegel.data
 
+import androidx.annotation.StringRes
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.dsp.FrequencyWeighting
 import de.fishingpvalues.pegel.dsp.TimeWeighting
 import org.json.JSONArray
@@ -38,6 +40,8 @@ data class Capture(
     val levelDb: Double,
     val weighting: FrequencyWeighting,
     val takenAt: Long,
+    /** Stable preset id when [label] came from the channel/mode chips; null for a typed name. */
+    val presetKey: String? = null,
 )
 
 data class MatchSession(
@@ -73,7 +77,8 @@ data class MatchSession(
                             .put("label", c.label)
                             .put("levelDb", c.levelDb)
                             .put("weighting", c.weighting.name)
-                            .put("takenAt", c.takenAt),
+                            .put("takenAt", c.takenAt)
+                            .put("presetKey", c.presetKey ?: JSONObject.NULL),
                     )
                 }
             },
@@ -94,6 +99,7 @@ data class MatchSession(
                         levelDb = c.getDouble("levelDb"),
                         weighting = FrequencyWeighting.valueOf(c.getString("weighting")),
                         takenAt = c.getLong("takenAt"),
+                        presetKey = if (c.isNull("presetKey")) null else c.getString("presetKey"),
                     )
                 }
                 MatchSession(list, if (o.isNull("referenceId")) null else o.getLong("referenceId"))
@@ -102,17 +108,38 @@ data class MatchSession(
     }
 }
 
+/** A channel or mode chip. The key is stable across locales; [labelRes] is what the person sees. */
+data class LabelPreset(val key: String, val english: String, @StringRes val labelRes: Int)
+
 /** Labels for the hifi scenario, in the Denon's channel order, then the listening modes. */
 object Labels {
-    val channels = listOf("Front L", "Center", "Front R", "Surround R", "Surround L", "Sub 1", "Sub 2")
-    val modes = listOf("Film", "TV", "Music", "Vinyl", "Pure Direct")
+    val channels = listOf(
+        LabelPreset("front_l", "Front L", R.string.preset_channel_front_l),
+        LabelPreset("center", "Center", R.string.preset_channel_center),
+        LabelPreset("front_r", "Front R", R.string.preset_channel_front_r),
+        LabelPreset("surround_r", "Surround R", R.string.preset_channel_surround_r),
+        LabelPreset("surround_l", "Surround L", R.string.preset_channel_surround_l),
+        LabelPreset("sub_1", "Sub 1", R.string.preset_channel_sub_1),
+        LabelPreset("sub_2", "Sub 2", R.string.preset_channel_sub_2),
+    )
+    val modes = listOf(
+        LabelPreset("film", "Film", R.string.preset_mode_film),
+        LabelPreset("tv", "TV", R.string.preset_mode_tv),
+        LabelPreset("music", "Music", R.string.preset_mode_music),
+        LabelPreset("vinyl", "Vinyl", R.string.preset_mode_vinyl),
+        LabelPreset("pure_direct", "Pure Direct", R.string.preset_mode_pure_direct),
+    )
+    val all = channels + modes
+
+    /** The first preset not captured yet; null when every preset has a reading. */
+    fun nextPreset(captured: List<Capture>): LabelPreset? {
+        val keys = captured.mapNotNull { it.presetKey }.toSet()
+        val labels = captured.map { it.label }.toSet()
+        return all.firstOrNull { it.key !in keys && it.english !in labels }
+    }
 
     /** The first preset of the group not captured yet, so the list fills in order. */
-    fun next(captured: List<Capture>): String {
-        val taken = captured.map { it.label }.toSet()
-        return channels.firstOrNull { it !in taken } ?: modes.firstOrNull { it !in taken }
-            ?: "Reading ${captured.size + 1}"
-    }
+    fun next(captured: List<Capture>): String = nextPreset(captured)?.english ?: "Reading ${captured.size + 1}"
 }
 
 /** A held spectrum (calibrated, already weighted) to compare the live one against. */

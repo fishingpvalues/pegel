@@ -19,9 +19,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.dsp.FLOOR_DB
 import de.fishingpvalues.pegel.ui.common.dbText
 import de.fishingpvalues.pegel.ui.theme.ReadingStyle
@@ -46,12 +48,17 @@ fun LevelGauge(level: Double, caption: String, targetDb: Double, modifier: Modif
     val targetFraction = ((targetDb - GAUGE_MIN) / (GAUGE_MAX - GAUGE_MIN)).toFloat().coerceIn(0f, 1f)
     val tickColor = MaterialTheme.colorScheme.tertiary
     val text = dbText(level)
+    val description = if (hasLevel) {
+        stringResource(R.string.meter_gauge_desc, text, caption)
+    } else {
+        stringResource(R.string.meter_gauge_empty)
+    }
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .semantics {
                 // no liveRegion: the value changes ten times a second and would flood TalkBack
-                contentDescription = if (hasLevel) "$text decibels, $caption" else "No reading yet"
+                contentDescription = description
             },
         contentAlignment = Alignment.Center,
     ) {

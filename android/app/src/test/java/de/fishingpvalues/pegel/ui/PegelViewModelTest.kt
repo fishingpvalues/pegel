@@ -84,7 +84,9 @@ class PegelViewModelTest {
         vm.calibrate()
         val s = vm.awaitState { it.settings.isCalibrated && it.window == null }
         assertThat(s.settings.offsetDb).isWithin(0.15).of(75.0 + 40.0)
-        assertThat(vm.awaitState { it.message != null }.message!!.text).contains("Calibrated")
+        val message = vm.awaitState { it.message != null }.message!!
+        assertThat(message.textRes).isEqualTo(de.fishingpvalues.pegel.R.string.msg_calibrated)
+        assertThat(message.args).containsExactly(75.0)
         vm.resetStatistics()
         // Leq of the steady tone after calibration
         val after = vm.awaitState { it.settings.isCalibrated && it.measuredSeconds in 1.0..1e9 }
@@ -143,7 +145,9 @@ class PegelViewModelTest {
         val vm = vm(broken)
         vm.start()
         val s = vm.awaitState { it.status is EngineStatus.Failed }
-        assertThat((s.status as EngineStatus.Failed).message).isEqualTo("busy")
+        assertThat(
+            (s.status as EngineStatus.Failed).reason
+        ).isEqualTo(de.fishingpvalues.pegel.audio.MicFailure.UNAVAILABLE)
     }
 
     @Test

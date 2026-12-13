@@ -6,9 +6,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import de.fishingpvalues.pegel.audio.EngineStatus
+import de.fishingpvalues.pegel.audio.MicFailure
 import de.fishingpvalues.pegel.audio.MicInfo
 import de.fishingpvalues.pegel.audio.MicPath
 import de.fishingpvalues.pegel.data.Capture
+import de.fishingpvalues.pegel.data.Labels
 import de.fishingpvalues.pegel.data.MatchSession
 import de.fishingpvalues.pegel.data.Settings
 import de.fishingpvalues.pegel.data.SpectrumReference
@@ -86,6 +88,7 @@ class ScreensScreenshotTest(private val scenario: Scenario) {
             bands = bands,
             session = MatchSession(captures),
             nextLabel = "Sub 2",
+            nextPreset = Labels.nextPreset(captures),
         )
     }
 
@@ -108,7 +111,7 @@ class ScreensScreenshotTest(private val scenario: Scenario) {
 
     @Test fun meterFailed() = app(
         "meter_failed",
-        UiState(status = EngineStatus.Failed("Microphone unavailable")),
+        UiState(status = EngineStatus.Failed(MicFailure.UNAVAILABLE)),
         Destination.METER,
     )
 
@@ -116,7 +119,7 @@ class ScreensScreenshotTest(private val scenario: Scenario) {
 
     @Test fun matchEmpty() = app(
         "match_empty",
-        live.copy(session = MatchSession(), nextLabel = "Front L"),
+        live.copy(session = MatchSession(), nextLabel = "Front L", nextPreset = Labels.channels.first()),
         Destination.MATCH
     )
 

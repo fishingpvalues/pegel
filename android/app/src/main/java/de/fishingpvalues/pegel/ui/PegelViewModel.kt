@@ -1,13 +1,16 @@
 package de.fishingpvalues.pegel.ui
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.audio.EngineFrame
 import de.fishingpvalues.pegel.audio.EngineStatus
 import de.fishingpvalues.pegel.audio.MeterEngine
 import de.fishingpvalues.pegel.audio.MicInfo
 import de.fishingpvalues.pegel.audio.MicSource
 import de.fishingpvalues.pegel.data.Capture
+import de.fishingpvalues.pegel.data.LabelPreset
 import de.fishingpvalues.pegel.data.Labels
 import de.fishingpvalues.pegel.data.MatchSession
 import de.fishingpvalues.pegel.data.NOMINAL_OFFSET_DB
@@ -37,7 +40,7 @@ sealed interface WindowPurpose {
 }
 
 /** One-shot messages for a snackbar. */
-data class UiMessage(val id: Long, val text: String)
+data class UiMessage(val id: Long, @StringRes val textRes: Int, val args: List<Any> = emptyList())
 
 data class UiState(
     val settings: Settings = Settings(),
@@ -54,7 +57,8 @@ data class UiState(
     val bands: List<Double> = emptyList(),
     val spectrumReference: SpectrumReference? = null,
     val session: MatchSession = MatchSession(),
-    val nextLabel: String = Labels.channels.first(),
+    val nextLabel: String = Labels.channels.first().english,
+    val nextPreset: LabelPreset? = Labels.channels.first(),
     val window: WindowPurpose? = null,
     val windowProgress: Float = 0f,
     val message: UiMessage? = null,
@@ -127,6 +131,7 @@ class PegelViewModel(
             },
             session = session,
             nextLabel = Labels.next(session.captures),
+            nextPreset = Labels.nextPreset(session.captures),
             window = win,
             windowProgress = if (win != null) f.windowProgress ?: 0f else 0f,
             message = msg,
@@ -152,9 +157,11 @@ class PegelViewModel(
     fun resetStatistics() = engine.resetStatistics()
 
     /** Measures [Settings.captureSeconds] and stores the energy average under [label]. */
-    fun capture(label: String) {
+    fun capture(label: String, presetKey: String? = null) {
         if (window.value != null) return
-        val clean = label.trim().ifEmpty { Labels.next(state.value.session.captures) }
+        val fallback = Labels.nextPreset(state.value.session.captures)
+        val clean = label.trim().ifEmpty { fallback?.english ?: Labels.next(state.value.session.captures) }
+        val key = if (label.isBlank()) fallback?.key else presetKey
         window.value = WindowPurpose.Capture(clean)
         launch {
             val s = repo.settings.first()
@@ -169,6 +176,7 @@ class PegelViewModel(
                         levelDb = db,
                         weighting = settings.weighting,
                         takenAt = now(),
+                        presetKey = key,
                     )
                     repo.setSession(session.copy(captures = session.captures + c))
                     window.value = null
@@ -189,12 +197,12 @@ class PegelViewModel(
                     val dbfs = r.dbfs.getValue(FrequencyWeighting.C)
                     window.value = null
                     if (dbfs < -90) {
-                        say("Too quiet to calibrate. Play the test tone and try again.")
+                        say(R.string.msg_too_quiet)
                         return@launch
                     }
                     val offset = round1(settings.targetDb - dbfs)
                     repo.setOffset(offset, now())
-                    say("Calibrated: the tone now reads ${fmt(settings.targetDb)} dB")
+                    say(R.string.msg_calibrated, settings.targetDb)
                 }
             }
         }
@@ -212,7 +220,7 @@ class PegelViewModel(
 
     fun resetCalibration() = launch {
         repo.setOffset(NOMINAL_OFFSET_DB, 0L)
-        say("Calibration reset to the nominal value")
+        say(R.string.msg_calibration_reset)
     }
 
     fun setTarget(db: Double) = launch { repo.setTarget(round1(db.coerceIn(40.0, 110.0))) }
@@ -261,7 +269,7 @@ class PegelViewModel(
                 }
             }
             repo.setSpectrumReference(SpectrumReference(label, flat))
-            say("Held \"$label\" as the reference")
+            say(R.string.msg_held, label)
         }
     }
 
@@ -271,8 +279,8 @@ class PegelViewModel(
         if (message.value?.id == id) message.value = null
     }
 
-    private fun say(text: String) {
-        message.value = UiMessage(now(), text)
+    private fun say(@StringRes textRes: Int, vararg args: Any) {
+        message.value = UiMessage(now(), textRes, args.toList())
     }
 
     private fun launch(block: suspend () -> Unit) {
@@ -285,6 +293,5 @@ class PegelViewModel(
 
     companion object {
         fun round1(v: Double): Double = (v * 10).roundToLong() / 10.0
-        fun fmt(v: Double): String = String.format(java.util.Locale.ROOT, "%.1f", v)
     }
 }

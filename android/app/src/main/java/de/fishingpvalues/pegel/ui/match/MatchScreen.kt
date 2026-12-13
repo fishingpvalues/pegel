@@ -41,8 +41,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.data.Capture
 import de.fishingpvalues.pegel.data.Labels
 import de.fishingpvalues.pegel.data.MATCH_TOLERANCE_DB
@@ -56,7 +58,7 @@ import kotlin.math.abs
 @Composable
 fun MatchScreen(
     state: UiState,
-    onCapture: (String) -> Unit,
+    onCapture: (String, String?) -> Unit,
     onCancel: () -> Unit,
     onDelete: (Capture) -> Unit,
     onReference: (Long) -> Unit,
@@ -64,10 +66,19 @@ fun MatchScreen(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
-    var label by rememberSaveable { mutableStateOf(state.nextLabel) }
+    val nextPreset = state.nextPreset
+    val nextText = nextPreset?.let { stringResource(it.labelRes) }
+        ?: stringResource(R.string.preset_reading, state.session.captures.size + 1)
+    var label by rememberSaveable { mutableStateOf(nextText) }
+    var presetKey by rememberSaveable { mutableStateOf(nextPreset?.key) }
     var edited by rememberSaveable { mutableStateOf(false) }
-    // follow the suggested next label until the person types their own
-    LaunchedEffect(state.nextLabel) { if (!edited) label = state.nextLabel }
+    // Follow the suggested next label until the person types their own.
+    LaunchedEffect(nextText) {
+        if (!edited) {
+            label = nextText
+            presetKey = nextPreset?.key
+        }
+    }
     val capturing = state.window is WindowPurpose.Capture
 
     LazyColumn(
@@ -89,10 +100,12 @@ fun MatchScreen(
                         label = it
                         edited = true
                     },
-                    label = { Text("Name of this reading") },
+                    label = { Text(stringResource(R.string.match_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (!capturing) onCapture(label) }),
+                    keyboardActions = KeyboardActions(onDone = {
+                        if (!capturing) onCapture(label, presetKey)
+                    }),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("label"),
@@ -101,45 +114,57 @@ fun MatchScreen(
                     Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    (Labels.channels + Labels.modes).forEach { preset ->
+                    Labels.all.forEach { preset ->
+                        val presetText = stringResource(preset.labelRes)
                         FilterChip(
-                            selected = label == preset,
+                            selected = label == presetText && presetKey == preset.key,
                             onClick = {
-                                label = preset
+                                label = presetText
+                                presetKey = preset.key
                                 edited = true
                             },
-                            label = { Text(preset) },
+                            label = { Text(presetText) },
                         )
                     }
                 }
                 if (capturing) {
                     Text(
-                        "Measuring ${(state.window as WindowPurpose.Capture).label}, keep still",
+                        stringResource(
+                            R.string.match_measuring,
+                            (state.window as WindowPurpose.Capture).label,
+                        ),
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     LinearWavyProgressIndicator(progress = { state.windowProgress }, modifier = Modifier.fillMaxWidth())
-                    TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) { Text("Cancel") }
+                    TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) {
+                        Text(stringResource(R.string.match_cancel))
+                    }
                 } else {
                     Button(
                         onClick = {
-                            onCapture(label)
+                            onCapture(label, presetKey)
                             edited = false
                         },
                         enabled = state.hasSignal,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("capture"),
-                    ) { Text("Capture ${label.ifBlank { state.nextLabel }} (${state.settings.captureSeconds} s)") }
+                    ) {
+                        Text(
+                            stringResource(
+                                R.string.match_capture,
+                                label.ifBlank { nextText },
+                                state.settings.captureSeconds,
+                            ),
+                        )
+                    }
                 }
             }
         }
         if (state.session.captures.isEmpty()) {
             item {
                 Text(
-                    "Play the test tone on one channel and capture it. Every next reading is compared with " +
-                        "the pinned one, the first by default. Within ${dbText(
-                            MATCH_TOLERANCE_DB
-                        )} dB counts as matched.",
+                    stringResource(R.string.match_empty_hint, MATCH_TOLERANCE_DB),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp),
@@ -152,7 +177,7 @@ fun MatchScreen(
             item {
                 TextButton(onClick = onClear) {
                     Icon(Icons.Rounded.Delete, null, Modifier.padding(end = 8.dp))
-                    Text("Clear all readings")
+                    Text(stringResource(R.string.match_clear_all))
                 }
             }
         }
@@ -164,18 +189,23 @@ private fun Summary(session: MatchSession) {
     val ref = session.reference
     val spread = session.spreadDb
     val (headline, detail) = when {
-        ref == null -> "No readings yet" to "Start with Front L at 75 dB."
+        ref == null -> stringResource(R.string.match_no_readings) to stringResource(R.string.match_start_hint)
         spread == null ->
-            "Reference: ${ref.label}" to
-                "${dbText(ref.levelDb)} dB ${ref.weighting.name}. Capture the next channel."
-        session.allMatched -> "Matched within ${dbText(spread)} dB" to
-            "Every reading is within ${dbText(MATCH_TOLERANCE_DB)} dB of ${ref.label}."
+            stringResource(R.string.match_reference, ref.label) to
+                stringResource(R.string.match_reference_detail, dbText(ref.levelDb), ref.weighting.name)
+        session.allMatched -> stringResource(R.string.match_matched, dbText(spread)) to
+            stringResource(R.string.match_matched_detail, MATCH_TOLERANCE_DB, ref.label)
         else -> {
             val worst = session.captures.maxBy { abs(session.delta(it) ?: 0.0) }
             val d = session.delta(worst) ?: 0.0
-            "Spread ${dbText(spread)} dB" to
-                "${worst.label} is ${dbText(abs(d))} dB ${if (d > 0) "louder" else "quieter"} than ${ref.label}: " +
-                "change its channel level by ${signedDb(-d)} dB."
+            stringResource(R.string.match_spread, dbText(spread)) to
+                stringResource(
+                    if (d > 0) R.string.match_spread_louder else R.string.match_spread_quieter,
+                    worst.label,
+                    dbText(abs(d)),
+                    ref.label,
+                    signedDb(-d),
+                )
         }
     }
     val matched = session.allMatched
@@ -217,14 +247,18 @@ private fun CaptureRow(
             IconToggleButton(checked = isRef, onCheckedChange = { onReference(c.id) }) {
                 Icon(
                     if (isRef) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
-                    contentDescription = if (isRef) "Reference" else "Use ${c.label} as reference",
+                    contentDescription = if (isRef) {
+                        stringResource(R.string.match_reference, c.label)
+                    } else {
+                        stringResource(R.string.match_use_reference, c.label)
+                    },
                 )
             }
         },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (isRef) "ref" else signedDb(d),
+                    if (isRef) stringResource(R.string.match_ref_short) else signedDb(d),
                     style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
                     color = when {
                         isRef -> MaterialTheme.colorScheme.onSurfaceVariant
@@ -232,7 +266,12 @@ private fun CaptureRow(
                         else -> MaterialTheme.colorScheme.error
                     },
                 )
-                IconButton(onClick = { onDelete(c) }) { Icon(Icons.Rounded.Delete, "Delete ${c.label}") }
+                IconButton(onClick = { onDelete(c) }) {
+                    Icon(
+                        Icons.Rounded.Delete,
+                        stringResource(R.string.match_delete, c.label),
+                    )
+                }
             }
         },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),

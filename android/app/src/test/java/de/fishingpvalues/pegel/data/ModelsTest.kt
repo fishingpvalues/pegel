@@ -46,9 +46,9 @@ class ModelsTest {
     fun labelsFillInChannelOrderThenModes() {
         assertThat(Labels.next(emptyList())).isEqualTo("Front L")
         assertThat(Labels.next(listOf(c(1, "Front L", 75.0)))).isEqualTo("Center")
-        val all = Labels.channels.mapIndexed { i, l -> c(i.toLong(), l, 75.0) }
+        val all = Labels.channels.mapIndexed { i, l -> c(i.toLong(), l.english, 75.0) }
         assertThat(Labels.next(all)).isEqualTo("Film")
-        val everything = (Labels.channels + Labels.modes).mapIndexed { i, l -> c(i.toLong(), l, 75.0) }
+        val everything = Labels.all.mapIndexed { i, l -> c(i.toLong(), l.english, 75.0) }
         assertThat(Labels.next(everything)).isEqualTo("Reading ${everything.size + 1}")
     }
 

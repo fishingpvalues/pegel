@@ -24,7 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.data.NOMINAL_OFFSET_DB
 import de.fishingpvalues.pegel.ui.UiState
 import de.fishingpvalues.pegel.ui.WindowPurpose
@@ -66,24 +68,32 @@ fun CalibrationContent(
             .navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Calibrate to a test tone", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.calibration_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "1. Run Audyssey, then set the receiver to master volume 0 dB.\n" +
-                "2. Start its test tone on Front L (Setup, Speakers, Manual Setup, Levels).\n" +
-                "3. Hold the phone at your seat, at ear height, microphone end up.",
+            stringResource(R.string.calibration_steps),
             style = MaterialTheme.typography.bodyLarge,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("The tone should read", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.calibration_target),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
             FilledTonalIconButton(onClick = { onTarget(s.targetDb - 0.5) }, enabled = !busy) {
-                Icon(Icons.Rounded.Remove, contentDescription = "Lower target by 0.5 dB")
+                Icon(
+                    Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.calibration_lower),
+                )
             }
             Text(
                 "${dbText(s.targetDb)} dB",
                 style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
             )
             FilledTonalIconButton(onClick = { onTarget(s.targetDb + 0.5) }, enabled = !busy) {
-                Icon(Icons.Rounded.Add, contentDescription = "Raise target by 0.5 dB")
+                Icon(
+                    Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.calibration_raise),
+                )
             }
         }
         if (busy) {
@@ -91,30 +101,53 @@ fun CalibrationContent(
                 progress = { state.windowProgress },
                 modifier = Modifier.fillMaxWidth(),
             )
-            TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) { Text("Cancel") }
+            TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.match_cancel))
+            }
         } else {
             Button(
                 onClick = onCalibrate,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("calibrate"),
-            ) { Text("Measure ${s.captureSeconds} s and calibrate") }
+            ) { Text(stringResource(R.string.calibration_measure, s.captureSeconds)) }
         }
         Text(
-            "Current offset ${dbText(s.offsetDb)} dB" +
-                if (s.isCalibrated) "" else " (Android's nominal ${dbText(NOMINAL_OFFSET_DB)} dB)",
+            stringResource(R.string.calibration_current_offset, dbText(s.offsetDb)) +
+                if (s.isCalibrated) {
+                    ""
+                } else {
+                    " " + stringResource(
+                        R.string.calibration_nominal_suffix,
+                        dbText(NOMINAL_OFFSET_DB),
+                    )
+                },
             style = MaterialTheme.typography.titleMedium,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Fine-tune", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            FilledTonalIconButton(onClick = { onNudge(-0.1) }) { Icon(Icons.Rounded.Remove, "Offset minus 0.1 dB") }
-            FilledTonalIconButton(onClick = { onNudge(0.1) }) { Icon(Icons.Rounded.Add, "Offset plus 0.1 dB") }
-            TextButton(onClick = onResetCalibration, enabled = s.isCalibrated) { Text("Reset") }
+            Text(
+                stringResource(R.string.calibration_fine_tune),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            FilledTonalIconButton(onClick = { onNudge(-0.1) }) {
+                Icon(
+                    Icons.Rounded.Remove,
+                    stringResource(R.string.calibration_offset_minus),
+                )
+            }
+            FilledTonalIconButton(onClick = { onNudge(0.1) }) {
+                Icon(
+                    Icons.Rounded.Add,
+                    stringResource(R.string.calibration_offset_plus),
+                )
+            }
+            TextButton(onClick = onResetCalibration, enabled = s.isCalibrated) {
+                Text(stringResource(R.string.action_reset))
+            }
         }
         Text(
-            "Calibration shifts every reading by the same amount. Differences between readings, " +
-                "which is what level matching uses, are right without it. A phone microphone is not " +
-                "trustworthy below about 80 Hz.",
+            stringResource(R.string.calibration_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -33,10 +33,17 @@ data class EngineFrame(
     override fun hashCode(): Int = levels.hashCode() * 31 + bands.contentHashCode()
 }
 
+/** Why the engine stopped; the UI owns the wording. */
+enum class MicFailure {
+    PERMISSION,
+    UNAVAILABLE,
+    STOPPED,
+}
+
 sealed interface EngineStatus {
     data object Stopped : EngineStatus
     data object Running : EngineStatus
-    data class Failed(val message: String) : EngineStatus
+    data class Failed(val reason: MicFailure) : EngineStatus
 }
 
 /** Energy averages of one timed window, dBFS per weighting. */
@@ -102,10 +109,10 @@ class MeterEngine(
         try {
             mic.start()
         } catch (_: SecurityException) {
-            _status.value = EngineStatus.Failed("Microphone permission missing")
+            _status.value = EngineStatus.Failed(MicFailure.PERMISSION)
             return
-        } catch (e: Exception) {
-            _status.value = EngineStatus.Failed(e.message ?: "Microphone unavailable")
+        } catch (_: Exception) {
+            _status.value = EngineStatus.Failed(MicFailure.UNAVAILABLE)
             return
         }
         _status.value = EngineStatus.Running
@@ -118,7 +125,7 @@ class MeterEngine(
             while (kotlin.coroutines.coroutineContext.isActive) {
                 val n = mic.read(buffer)
                 if (n < 0) {
-                    _status.value = EngineStatus.Failed("The microphone stopped delivering audio")
+                    _status.value = EngineStatus.Failed(MicFailure.STOPPED)
                     return
                 }
                 if (n == 0) continue

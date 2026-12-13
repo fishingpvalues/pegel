@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.dsp.FLOOR_DB
 import de.fishingpvalues.pegel.dsp.ThirdOctaveBands
 import kotlin.math.ceil
@@ -53,6 +55,7 @@ fun SpectrumChart(
     val labelStyle = TextStyle(fontSize = 11.sp, color = colors.onSurfaceVariant)
     val n = ThirdOctaveBands.bands.size
     val diff = mode == SpectrumMode.DIFFERENCE && reference != null && bands.isNotEmpty()
+    val description = stringResource(R.string.spectrum_content_desc)
 
     // Axis range: levels span 60 dB below a rounded top; difference is +/-12 dB.
     val valid = (bands + (reference ?: emptyList())).filter { it > FLOOR_DB }
@@ -64,7 +67,7 @@ fun SpectrumChart(
         modifier = modifier
             .fillMaxWidth()
             .height(280.dp)
-            .semantics { contentDescription = "One-third-octave spectrum, 25 hertz to 20 kilohertz" }
+            .semantics { contentDescription = description }
             .pointerInput(n) {
                 detectTapGestures { p ->
                     val i = floor(p.x / (size.width / n.toFloat())).toInt().coerceIn(0, n - 1)

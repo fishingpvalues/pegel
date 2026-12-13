@@ -13,8 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.fishingpvalues.pegel.BuildConfig
+import de.fishingpvalues.pegel.R
+import de.fishingpvalues.pegel.audio.MicInfo
 import de.fishingpvalues.pegel.audio.MicPath
 import de.fishingpvalues.pegel.ui.UiState
 import de.fishingpvalues.pegel.ui.common.dbText
@@ -30,30 +33,38 @@ fun SettingsScreen(
 ) {
     val s = state.settings
     LazyColumn(modifier.fillMaxSize(), contentPadding = contentPadding) {
-        item { Header("Measuring") }
+        item { Header(stringResource(R.string.settings_measuring)) }
         item {
             ListItem(
-                headlineContent = { Text("Calibration") },
+                headlineContent = { Text(stringResource(R.string.settings_calibration)) },
                 supportingContent = {
                     Text(
                         if (s.isCalibrated) {
-                            "Offset ${dbText(
-                                s.offsetDb
-                            )} dB, target ${dbText(s.targetDb)} dB"
+                            stringResource(
+                                R.string.settings_calibration_calibrated,
+                                dbText(s.offsetDb),
+                                dbText(s.targetDb),
+                            )
                         } else {
-                            "Not calibrated, nominal offset"
+                            stringResource(R.string.settings_calibration_nominal)
                         },
                     )
                 },
-                trailingContent = { TextButton(onClick = onOpenCalibration) { Text("Open") } },
+                trailingContent = {
+                    TextButton(onClick = onOpenCalibration) {
+                        Text(stringResource(R.string.action_open))
+                    }
+                },
             )
         }
         item {
             ListItem(
-                headlineContent = { Text("Reading length: ${s.captureSeconds} s") },
+                headlineContent = {
+                    Text(stringResource(R.string.settings_reading_length, s.captureSeconds))
+                },
                 supportingContent = {
                     Column {
-                        Text("How long a capture or a calibration averages. Longer is steadier with noise.")
+                        Text(stringResource(R.string.settings_reading_length_body))
                         Slider(
                             value = s.captureSeconds.toFloat(),
                             onValueChange = { onCaptureSeconds(it.toInt()) },
@@ -66,75 +77,76 @@ fun SettingsScreen(
         }
         item {
             ListItem(
-                headlineContent = { Text("Keep the screen on") },
-                supportingContent = { Text("While Pegel is open") },
+                headlineContent = { Text(stringResource(R.string.settings_keep_screen_on)) },
+                supportingContent = { Text(stringResource(R.string.settings_keep_screen_on_body)) },
                 trailingContent = { Switch(checked = s.keepScreenOn, onCheckedChange = onKeepScreenOn) },
             )
         }
-        item { Header("Microphone") }
+        item { Header(stringResource(R.string.settings_microphone)) }
         item {
             val mic = state.mic
             ListItem(
                 headlineContent = {
                     Text(
                         when (mic?.path) {
-                            MicPath.RAW -> "Raw input (UNPROCESSED)"
-                            MicPath.VOICE_RECOGNITION -> "Voice-recognition input"
-                            MicPath.DEFAULT -> "Standard input"
-                            null -> "Not started"
+                            MicPath.RAW -> stringResource(R.string.settings_mic_raw)
+                            MicPath.VOICE_RECOGNITION -> stringResource(R.string.settings_mic_voice)
+                            MicPath.DEFAULT -> stringResource(R.string.settings_mic_default)
+                            null -> stringResource(R.string.settings_mic_not_started)
                         },
                     )
                 },
                 supportingContent = {
-                    Text(
-                        buildString {
-                            append(
-                                when (mic?.path) {
-                                    MicPath.RAW -> "No gain control and no filtering: the best a phone offers."
-                                    MicPath.VOICE_RECOGNITION ->
-                                        "Android requires gain control and noise reduction off on this input."
-                                    MicPath.DEFAULT ->
-                                        "The phone may change the gain. Compare readings taken close together."
-                                    null -> "Opens when the meter runs."
-                                },
-                            )
-                            if (!mic?.effectsDisabled.isNullOrEmpty()) {
-                                append(" Switched off: ${mic!!.effectsDisabled.joinToString(", ")}.")
-                            }
-                            mic?.let { append(" ${it.sampleRate} Hz.") }
-                        },
-                    )
+                    Text(micDescription(mic))
                 },
             )
         }
-        item { Header("Level matching a hifi") }
+        item { Header(stringResource(R.string.settings_matching)) }
         item {
             Text(
-                "1. Run Audyssey (or your receiver's room correction) first.\n" +
-                    "2. Calibrate Pegel to the receiver's test tone at master 0 dB: 75 dB.\n" +
-                    "3. On Match, capture each channel's test tone from the main seat. Anything more than " +
-                    "1 dB off: change that channel level by the shown amount and capture again.\n" +
-                    "4. Before comparing listening modes, play the same pink noise in each and set the volume " +
-                    "so they read the same; louder always sounds better.\n" +
-                    "5. Subwoofers: compare levels only. Below about 80 Hz a phone is no measuring instrument.",
+                stringResource(R.string.settings_matching_steps),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
-        item { Header("About") }
+        item { Header(stringResource(R.string.settings_about)) }
         item {
             ListItem(
-                headlineContent = { Text("Pegel ${BuildConfig.VERSION_NAME}") },
+                headlineContent = {
+                    Text(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
+                },
                 supportingContent = {
-                    Text(
-                        "Free software (GPL-3.0). A, C and Z weighting per IEC 61672-1, Fast and Slow time " +
-                            "weighting, 1/3-octave bands per IEC 61260-1. No network permission: nothing leaves " +
-                            "this phone. Not a certified sound level meter.",
-                    )
+                    Text(stringResource(R.string.settings_about_body))
                 },
             )
         }
     }
+}
+
+@Composable
+private fun micDescription(mic: MicInfo?): String {
+    if (mic == null) return stringResource(R.string.settings_mic_not_started_body)
+    val body = stringResource(
+        when (mic.path) {
+            MicPath.RAW -> R.string.settings_mic_raw_body
+            MicPath.VOICE_RECOGNITION -> R.string.settings_mic_voice_body
+            MicPath.DEFAULT -> R.string.settings_mic_default_body
+        },
+    )
+    val agc = stringResource(R.string.mic_effect_agc)
+    val noise = stringResource(R.string.mic_effect_ns)
+    val echo = stringResource(R.string.mic_effect_aec)
+    val effects = mic.effectsDisabled.joinToString(", ") {
+        when (it) {
+            "Automatic gain control" -> agc
+            "Noise suppressor" -> noise
+            "Echo canceller" -> echo
+            else -> it
+        }
+    }
+    val effectsText = if (effects.isNotEmpty()) stringResource(R.string.settings_mic_effects, effects) else ""
+    val rateText = stringResource(R.string.settings_mic_sample_rate, mic.sampleRate)
+    return listOf(body, effectsText, rateText).filter { it.isNotBlank() }.joinToString(" ")
 }
 
 @Composable

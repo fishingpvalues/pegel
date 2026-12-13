@@ -32,9 +32,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import de.fishingpvalues.pegel.R
 import de.fishingpvalues.pegel.audio.EngineStatus
+import de.fishingpvalues.pegel.audio.MicFailure
 import de.fishingpvalues.pegel.audio.MicPath
 import de.fishingpvalues.pegel.dsp.FrequencyWeighting
 import de.fishingpvalues.pegel.dsp.TimeWeighting
@@ -42,8 +45,6 @@ import de.fishingpvalues.pegel.ui.UiState
 import de.fishingpvalues.pegel.ui.common.TimeChoice
 import de.fishingpvalues.pegel.ui.common.WeightingChoice
 import de.fishingpvalues.pegel.ui.common.dbText
-import de.fishingpvalues.pegel.ui.common.timeName
-import de.fishingpvalues.pegel.ui.common.weightingName
 import java.text.DateFormat
 import java.util.Date
 
@@ -63,7 +64,13 @@ fun MeterScreen(
         val gauge: @Composable (Modifier) -> Unit = { m ->
             LevelGauge(
                 level = state.level,
-                caption = "${weightingName(state.settings.weighting)}, ${timeName(state.settings.timeWeighting)}",
+                caption = "dB ${state.settings.weighting.name}, " + stringResource(
+                    if (state.settings.timeWeighting == TimeWeighting.FAST) {
+                        R.string.time_fast
+                    } else {
+                        R.string.time_slow
+                    },
+                ),
                 targetDb = state.settings.targetDb,
                 modifier = m.testTag("gauge"),
             )
@@ -97,7 +104,7 @@ fun MeterScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     CalibrationChip(state, onOpenCalibration)
-                    (state.status as? EngineStatus.Failed)?.let { FailureCard(it.message, onRetry) }
+                    (state.status as? EngineStatus.Failed)?.let { FailureCard(it.reason, onRetry) }
                     controls()
                 }
             }
@@ -113,7 +120,7 @@ fun MeterScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 CalibrationChip(state, onOpenCalibration)
-                (state.status as? EngineStatus.Failed)?.let { FailureCard(it.message, onRetry) }
+                (state.status as? EngineStatus.Failed)?.let { FailureCard(it.reason, onRetry) }
                 gauge(
                     Modifier
                         .widthIn(max = 340.dp)
@@ -126,7 +133,7 @@ fun MeterScreen(
         ExtendedFloatingActionButton(
             onClick = onOpenCalibration,
             icon = { Icon(Icons.Rounded.Tune, contentDescription = null) },
-            text = { Text("Calibrate") },
+            text = { Text(stringResource(R.string.meter_calibrate)) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(contentPadding)
@@ -137,7 +144,14 @@ fun MeterScreen(
 }
 
 @Composable
-private fun FailureCard(message: String, onRetry: () -> Unit) {
+private fun FailureCard(reason: MicFailure, onRetry: () -> Unit) {
+    val message = stringResource(
+        when (reason) {
+            MicFailure.PERMISSION -> R.string.error_mic_permission
+            MicFailure.UNAVAILABLE -> R.string.error_mic_unavailable
+            MicFailure.STOPPED -> R.string.error_mic_stopped
+        },
+    )
     Surface(
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -146,11 +160,11 @@ private fun FailureCard(message: String, onRetry: () -> Unit) {
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "$message. Another app may be using the microphone.",
+                stringResource(R.string.error_mic_with_hint, message),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = onRetry) { Text("Try again") }
+            TextButton(onClick = onRetry) { Text(stringResource(R.string.action_try_again)) }
         }
     }
 }
@@ -162,13 +176,13 @@ private fun CalibrationChip(state: UiState, onClick: () -> Unit) {
         val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(s.calibratedAt))
         AssistChip(
             onClick = onClick,
-            label = { Text("Calibrated $date, offset ${dbText(s.offsetDb)} dB") },
+            label = { Text(stringResource(R.string.meter_calibrated, date, dbText(s.offsetDb))) },
             leadingIcon = { Icon(Icons.Rounded.Tune, null, Modifier.padding(0.dp)) },
         )
     } else {
         AssistChip(
             onClick = onClick,
-            label = { Text("Not calibrated: readings are relative") },
+            label = { Text(stringResource(R.string.meter_not_calibrated)) },
             leadingIcon = { Icon(Icons.Rounded.Warning, null) },
             colors = AssistChipDefaults.assistChipColors(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
@@ -191,11 +205,14 @@ private fun StatsRow(state: UiState, onReset: () -> Unit, modifier: Modifier = M
             Modifier.padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Stat("Leq", state.leq, Modifier.weight(1f))
-            Stat("Min", state.min, Modifier.weight(1f))
-            Stat("Max", state.max, Modifier.weight(1f))
+            Stat(stringResource(R.string.meter_stat_leq), state.leq, Modifier.weight(1f))
+            Stat(stringResource(R.string.meter_stat_min), state.min, Modifier.weight(1f))
+            Stat(stringResource(R.string.meter_stat_max), state.max, Modifier.weight(1f))
             IconButton(onClick = onReset) {
-                Icon(Icons.Rounded.Refresh, contentDescription = "Reset Leq, min and max")
+                Icon(
+                    Icons.Rounded.Refresh,
+                    contentDescription = stringResource(R.string.meter_reset_stats),
+                )
             }
         }
     }
@@ -217,10 +234,9 @@ private fun Stat(name: String, value: Double, modifier: Modifier = Modifier) {
 private fun MicLine(state: UiState) {
     val mic = state.mic ?: return
     val text = when (mic.path) {
-        MicPath.RAW -> "Raw microphone, ${mic.sampleRate / 1000} kHz, no processing"
-        MicPath.VOICE_RECOGNITION ->
-            "Voice-recognition microphone, ${mic.sampleRate / 1000} kHz: this phone has no raw input"
-        MicPath.DEFAULT -> "Standard microphone: the phone may adjust its gain, keep readings relative"
+        MicPath.RAW -> stringResource(R.string.meter_mic_raw, mic.sampleRate / 1000)
+        MicPath.VOICE_RECOGNITION -> stringResource(R.string.meter_mic_voice, mic.sampleRate / 1000)
+        MicPath.DEFAULT -> stringResource(R.string.meter_mic_default)
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
