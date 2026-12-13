@@ -53,13 +53,22 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+          set -euo pipefail
+          sdkmanager="$(command -v sdkmanager || true)"
+          if [[ -z "${sdkmanager}" ]]; then
+            sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+            sdkmanager="$(find "${sdk_root}/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          fi
+          if [[ -z "${sdkmanager}" ]]; then
+            echo "sdkmanager not found" >&2
+            exit 1
+          fi
+          # yes(1) gets SIGPIPE once sdkmanager has read all prompts; that is not a failure.
+          yes | "${sdkmanager}" --licenses > /dev/null 2>&1 || true
+          "${sdkmanager}" "platforms;android-37.2" "build-tools;37.0.0"
 
       # v0.2.0 -> 0.2.0, versionCode 200; pre-release suffixes only affect the
       # release name, not versionName. The versionCode scheme is
