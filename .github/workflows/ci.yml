@@ -167,8 +167,14 @@ jobs:
           yes | "${sdkmanager}" --licenses > /dev/null 2>&1 || true
           "${sdkmanager}" "platforms;android-37.2" "build-tools;37.0.0"
 
-      # The emulator needs /dev/kvm. GitHub's ubuntu-latest runners expose it, so the
-      # x86_64 AVD boots hardware-accelerated. A runner without KVM fails the job.
+      # /dev/kvm exists on ubuntu-latest but is root:kvm 0660. The runner user is
+      # not in the kvm group, so the emulator's own check reports "no acceleration".
+      # Opening the device to the runner is what makes the x86_64 AVD boot.
+      - name: Allow the runner user to use KVM
+        run: sudo chmod 666 /dev/kvm
+
+      # The emulator needs /dev/kvm. GitHub's ubuntu-latest runners expose it; a
+      # runner without KVM fails the job instead of hanging on a software boot.
       - name: Run instrumented tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -177,7 +183,9 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
           script: cd android && ./gradlew connectedDebugAndroidTest --no-daemon
 
       - name: Upload instrumented test results
