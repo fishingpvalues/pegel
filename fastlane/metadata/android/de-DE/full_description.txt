@@ -1,0 +1,20 @@
+Pegel ist ein Schallpegelmesser für eine Aufgabe: die HiFi- oder Heimkino-Anlage mit dem Android-Telefon einpegeln.
+
+Die App zeigt den aktuellen Pegel in dB mit A-, C- oder Z-Bewertung und schneller (125 ms) oder langsamer (1 s) Zeitbewertung. Leq, Minimum und Maximum laufen seit dem letzten Zurücksetzen mit. C-Bewertung und langsame Mittelung sind voreingestellt, weil Receiver-Testtöne und Raumeinmessung damit arbeiten.
+
+KALIBRIEREN
+Den Testton des Receivers bei Master-Lautstärke 0 dB abspielen und in Pegel eintragen, was er anzeigen soll: 75 dB bei Audyssey und THX-Referenz. Die App mittelt drei Sekunden und verschiebt alle späteren Werte um den Offset. Ohne Kalibrierung sind absolute Zahlen grob, Differenzen zwischen Messungen bleiben aber brauchbar, und darauf kommt es beim Pegelabgleich an.
+
+ABGLEICH
+Den Testton jedes Kanals unter einem Namen aufnehmen (Front L, Center, Sub 1 und so weiter). Jede Messung zeigt ihren Abstand zur Referenz, die Spanne über alle Kanäle und die Korrektur für den größten Ausreißer. Eine Messung lässt sich als Referenz anheften; Löschen lässt sich rückgängig machen.
+
+SPEKTRUM
+30 Terzbänder von 25 Hz bis 20 kHz. Eine Messung als Referenz halten und auf Differenz wechseln, um zwei Lautsprecher zu vergleichen. Bänder unter 80 Hz sind blasser, weil Telefonmikrofone dort abfallen.
+
+DATENSCHUTZ
+Die App fordert die Mikrofonberechtigung an und sonst keine. Sie hat keine Netzwerkberechtigung, keine Analyse, keine Werbung und kein Konto. Einstellungen, Messungen und ein gehaltenes Spektrum speichert Android lokal; nichts wird irgendwohin gesendet.
+
+WAS SIE NICHT IST
+Ein Telefon ist kein Schallpegelmessgerät der Klasse 1 oder 2. Pegel ist freie Software unter GPL-3.0 und zum Vergleichen von Pegeln gedacht, nicht für zertifizierte Messungen oder die Beurteilung von Arbeitslärm. Über etwa 100 Hz und zwischen 40 und 100 dB reicht es, um Kanäle auf 1 dB abzugleichen.
+
+Erfordert Android 12 oder neuer.

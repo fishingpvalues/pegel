@@ -1,0 +1,20 @@
+Pegel to miernik poziomu dźwięku do jednego zadania: wyrównania poziomów wszystkich głośników w zestawie hi-fi lub kinie domowym za pomocą telefonu z Androidem.
+
+Aplikacja pokazuje aktualny poziom w dB z ważeniem częstotliwościowym A, C lub Z oraz ważeniem czasowym szybkim (125 ms) lub wolnym (1 s). Leq, minimum i maksimum liczą się od ostatniego wyzerowania. Domyślnie włączone są ważenie C i wolne uśrednianie, bo tak działają sygnały testowe amplitunerów i kalibracja pomieszczenia.
+
+KALIBRACJA
+Odtwórz sygnał testowy amplitunera przy głośności głównej 0 dB i podaj w Pegelu, ile powinien pokazywać: 75 dB dla referencji Audyssey i THX. Aplikacja uśrednia trzy sekundy i przesuwa wszystkie późniejsze pomiary o tę wartość. Bez kalibracji wartości bezwzględne są zgrubne, ale różnice między pomiarami, na których opiera się wyrównywanie poziomów, nadal się nadają.
+
+POZIOMY
+Zapisz sygnał testowy każdego kanału pod nazwą (Front L, Center, Sub 1 i tak dalej). Każdy pomiar pokazuje różnicę do referencji, rozrzut między wszystkimi kanałami i korektę dla kanału najbardziej odbiegającego. Pomiar można przypiąć jako referencję, a usunięcie da się cofnąć.
+
+WIDMO
+30 pasm tercjowych od 25 Hz do 20 kHz. Zatrzymaj jeden pomiar jako referencję i przełącz na widok Różnica, aby porównać dwa głośniki. Pasma poniżej 80 Hz są wyblakłe, bo mikrofon telefonu tam słabnie.
+
+PRYWATNOŚĆ
+Aplikacja prosi tylko o uprawnienie do mikrofonu. Nie ma uprawnienia do sieci, analityki, reklam ani konta. Ustawienia, pomiary i zatrzymane widmo zapisuje Android lokalnie; nic nie jest wysyłane.
+
+CZYM TO NIE JEST
+Telefon nie jest miernikiem poziomu dźwięku klasy 1 ani klasy 2. Pegel to wolne oprogramowanie na licencji GPL-3.0, przeznaczone do porównywania poziomów, a nie do pomiarów certyfikowanych czy oceny hałasu w pracy. Powyżej około 100 Hz i między 40 a 100 dB wystarcza, aby wyrównać kanały w granicach 1 dB.
+
+Wymaga Androida 12 lub nowszego.

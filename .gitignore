@@ -9,3 +9,8 @@ android/.kotlin/
 *.jks
 *.keystore
 dist/
+
+# Play credentials must never be committed
+fastlane/play-store-key.json
+**/play-service-account.json
+**/*service-account*.json

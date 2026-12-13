@@ -1,0 +1,20 @@
+Pegel is a sound level meter for one job: level-matching a hifi or home cinema system with an Android phone.
+
+It shows the current level in dB with A, C or Z frequency weighting and fast (125 ms) or slow (1 s) time weighting. Leq, minimum and maximum run since the last reset. C weighting and slow averaging are the default because receiver test tones and room correction work that way.
+
+CALIBRATION
+Play the receiver's test tone at master volume 0 dB and tell Pegel what it should read: 75 dB for Audyssey and THX reference. The app averages for three seconds and shifts every later reading by the offset. Without calibration absolute numbers are rough, but differences between readings, which is what level matching uses, are still usable.
+
+MATCH
+Capture each channel's test tone under a name (Front L, Center, Sub 1, and so on). Each reading shows its difference to the reference, the spread over all channels and the correction for the worst channel. A reading can be pinned as the reference, and deleting one can be undone.
+
+SPECTRUM
+30 third-octave bands from 25 Hz to 20 kHz. Hold one reading as a reference and switch to the difference view to compare two speakers. Bands below 80 Hz are faded because phone microphones roll off there.
+
+PRIVACY
+The app asks for the microphone permission and no other permission. It has no network permission, no analytics, no ads and no account. Settings, readings and a held spectrum are stored locally by Android; nothing is sent anywhere.
+
+WHAT IT IS NOT
+A phone is not a class 1 or class 2 sound level meter. Pegel is free software under GPL-3.0 and is meant for comparing levels, not for certified measurements or workplace noise assessment. Above about 100 Hz and between 40 and 100 dB it is good enough to match channels within 1 dB.
+
+Requires Android 12 or newer.

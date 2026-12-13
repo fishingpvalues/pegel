@@ -1,0 +1,20 @@
+Pegel é um sonómetro para uma única tarefa: igualar o nível de todos os altifalantes de um sistema hi-fi ou home cinema com um telemóvel Android.
+
+A aplicação mostra o nível atual em dB com ponderação em frequência A, C ou Z e ponderação temporal rápida (125 ms) ou lenta (1 s). Leq, mínimo e máximo contam desde a última reinicialização. A ponderação C e a média lenta estão ativas por predefinição, porque os tons de teste dos recetores e a correção de sala funcionam assim.
+
+CALIBRAÇÃO
+Reproduza o tom de teste do recetor com o volume principal a 0 dB e indique ao Pegel o que ele deve marcar: 75 dB para a referência Audyssey e THX. A aplicação faz a média durante três segundos e desloca todas as leituras seguintes na mesma quantidade. Sem calibração, os valores absolutos são aproximados, mas as diferenças entre leituras, que é o que a igualação de níveis usa, continuam válidas.
+
+IGUALAR
+Registe o tom de teste de cada canal com um nome (Front L, Center, Sub 1 e assim por diante). Cada leitura mostra a diferença para a referência, a dispersão entre todos os altifalantes e a correção do altifalante que mais se afasta. Uma leitura pode ser fixada como referência, e é possível anular uma eliminação.
+
+ESPETRO
+30 bandas de terço de oitava, de 25 Hz a 20 kHz. Fixe uma leitura como referência e mude para a vista Diferença para comparar dois altifalantes. As bandas abaixo de 80 Hz aparecem esbatidas porque o microfone do telemóvel perde sensibilidade aí.
+
+PRIVACIDADE
+A aplicação pede a permissão de microfone e mais nenhuma. Não tem permissão de rede, nem análise, nem publicidade, nem conta. O Android guarda as definições, as leituras e um espetro fixado no próprio telemóvel; nada é enviado para lado nenhum.
+
+O QUE O PEGEL NÃO É
+Um telemóvel não é um sonómetro de classe 1 ou 2. O Pegel é software livre sob GPL-3.0 e serve para comparar níveis, não para medições certificadas nem para avaliar ruído no trabalho. Acima de cerca de 100 Hz e entre 40 e 100 dB, chega para igualar canais com 1 dB de margem.
+
+Requer Android 12 ou mais recente.

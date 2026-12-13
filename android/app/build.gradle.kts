@@ -23,20 +23,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // Release signing only when the key is provided (scripts/release.sh); otherwise the release
-    // APK stays unsigned, F-Droid style. The keystore never lives in the repo.
+    // Release signing only when the key is provided (scripts/release.sh or the release workflow);
+    // otherwise the release stays unsigned, F-Droid style. The keystore never lives in the repo.
     val keystore = System.getenv("PEGEL_KEYSTORE")
+    val releaseKeyAlias = System.getenv("PEGEL_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "pegel"
+    val keystorePassword = System.getenv("PEGEL_KEYSTORE_PASSWORD")
+    val releaseKeyPassword = System.getenv("PEGEL_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: keystorePassword
     signingConfigs {
         if (keystore != null) {
             create("release") {
                 storeFile = file(keystore)
-                storePassword = System.getenv("PEGEL_KEYSTORE_PASSWORD")
-                keyAlias = "pegel"
-                keyPassword = System.getenv("PEGEL_KEYSTORE_PASSWORD")
+                storePassword = keystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
 
+    // assembleRelease writes the APK; the application plugin's bundleRelease writes
+    // app/build/outputs/bundle/release/app-release.aab with the same signing config.
     buildTypes {
         release {
             if (keystore != null) signingConfig = signingConfigs.getByName("release")

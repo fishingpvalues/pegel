@@ -1,0 +1,20 @@
+Pegel è un fonometro per un solo compito: portare allo stesso livello tutti i diffusori di un impianto hi-fi o home cinema con un telefono Android.
+
+L'app mostra il livello attuale in dB con ponderazione in frequenza A, C o Z e ponderazione temporale veloce (125 ms) o lenta (1 s). Leq, minimo e massimo scorrono dall'ultimo azzeramento. Ponderazione C e media lenta sono attive per impostazione predefinita, perché i toni di prova degli amplificatori e la correzione ambientale funzionano così.
+
+CALIBRAZIONE
+Riproduci il tono di prova dell'amplificatore con il volume generale a 0 dB e indica a Pegel quanto dovrebbe leggere: 75 dB per il riferimento Audyssey e THX. L'app calcola la media su tre secondi e sposta tutte le letture successive di quell'offset. Senza calibrazione i valori assoluti sono approssimativi, ma le differenze tra letture, che sono ciò che serve per allineare i livelli, restano valide.
+
+LIVELLI
+Registra il tono di prova di ogni canale con un nome (Front L, Center, Sub 1 e così via). Ogni lettura mostra lo scarto dal riferimento, la dispersione tra tutti i canali e la correzione per il canale che si discosta di più. Una lettura può essere fissata come riferimento, e un'eliminazione si può annullare.
+
+SPETTRO
+30 bande di terzo d'ottava, da 25 Hz a 20 kHz. Fissa una lettura come riferimento e passa alla vista Differenza per confrontare due diffusori. Le bande sotto 80 Hz sono attenuate perché il microfono del telefono cala lì.
+
+PRIVACY
+L'app chiede il permesso del microfono e nessun altro. Non ha permesso di rete, analisi, pubblicità né account. Impostazioni, letture e uno spettro fissato restano salvati in locale da Android; nulla viene inviato.
+
+COSA NON È
+Un telefono non è un fonometro di classe 1 o 2. Pegel è software libero sotto GPL-3.0 e serve a confrontare livelli, non a misurazioni certificate o alla valutazione del rumore sul lavoro. Sopra i 100 Hz circa e tra 40 e 100 dB basta per allineare i canali entro 1 dB.
+
+Richiede Android 12 o versione successiva.

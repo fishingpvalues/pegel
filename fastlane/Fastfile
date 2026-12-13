@@ -1,0 +1,43 @@
+default_platform(:android)
+
+# Appfile points supply at ENV["GOOGLE_PLAY_JSON_KEY_FILE"]. CI does not use these
+# lanes; .github/workflows/release.yml uploads with r0adkll/upload-google-play.
+platform :android do
+  desc "Lint, JVM tests and screenshot verification"
+  lane :test do
+    sh("cd android && ./gradlew ktlintCheck lintDebug testDebugUnitTest verifyRoborazziDebug --no-daemon")
+  end
+
+  desc "Build the debug APK"
+  lane :build_debug do
+    sh("cd android && ./gradlew assembleDebug --no-daemon")
+  end
+
+  desc "Build the release AAB and upload it to the internal track"
+  lane :beta do
+    sh("cd android && ./gradlew bundleRelease --no-daemon")
+    upload_to_play_store(
+      track: "internal",
+      aab: "android/app/build/outputs/bundle/release/app-release.aab",
+      json_key: ENV["GOOGLE_PLAY_JSON_KEY_FILE"],
+      release_status: "completed",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Promote the latest internal build to another track (default beta)"
+  lane :promote do |options|
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: options[:to] || "beta",
+      release_status: "completed",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true
+    )
+  end
+end

@@ -1,0 +1,7 @@
+Erste Veröffentlichung.
+
+- A-, C- und Z-Pegelanzeige mit schneller und langsamer Zeitbewertung
+- Kalibrierung auf einen Receiver-Testton bei 75 dB
+- Abgleich mit Kanalmessungen, Abweichung und Korrektur
+- Terzspektrum mit 30 Bändern und gehaltener Referenz
+- Keine Werbung, kein Konto, keine Netzwerkberechtigung

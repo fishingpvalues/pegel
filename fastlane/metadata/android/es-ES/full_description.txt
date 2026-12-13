@@ -1,0 +1,20 @@
+Pegel es un sonómetro para una sola tarea: igualar el nivel de todos los altavoces de un equipo hi-fi o de cine en casa con un teléfono Android.
+
+La app muestra el nivel actual en dB con ponderación en frecuencia A, C o Z y ponderación temporal rápida (125 ms) o lenta (1 s). Leq, mínimo y máximo van corriendo desde el último reinicio. La ponderación C y el promedio lento vienen activados por defecto, porque así funcionan los tonos de prueba de los receptores y la corrección de sala.
+
+CALIBRACIÓN
+Reproduce el tono de prueba del receptor con el volumen general a 0 dB e indica a Pegel cuánto debería marcar: 75 dB para la referencia de Audyssey y THX. La app promedia durante tres segundos y desplaza todas las lecturas siguientes según ese valor. Sin calibrar, los valores absolutos son aproximados, pero las diferencias entre lecturas, que es lo que usa la igualación de niveles, siguen sirviendo.
+
+IGUALAR
+Captura el tono de prueba de cada canal con un nombre (Front L, Center, Sub 1, etc.). Cada lectura muestra cuánto se aparta de la referencia, la diferencia entre todos los canales y la corrección del canal más desviado. Una lectura se puede fijar como referencia, y borrar una se puede deshacer.
+
+ESPECTRO
+30 bandas de tercio de octava, de 25 Hz a 20 kHz. Fija una lectura como referencia y cambia a la vista Diferencia para comparar dos altavoces. Las bandas por debajo de 80 Hz se muestran atenuadas porque el micrófono del teléfono pierde ahí.
+
+PRIVACIDAD
+La app pide el permiso de micrófono y ningún otro. No tiene permiso de red, ni analítica, ni anuncios, ni cuenta. Android guarda los ajustes, las lecturas y un espectro fijado en el propio teléfono; no se envía nada a ningún sitio.
+
+LO QUE NO ES
+Un teléfono no es un sonómetro de clase 1 ni de clase 2. Pegel es software libre bajo GPL-3.0 y sirve para comparar niveles, no para mediciones certificadas ni para evaluar ruido laboral. Por encima de unos 100 Hz y entre 40 y 100 dB basta para igualar canales con un margen de 1 dB.
+
+Requiere Android 12 o posterior.

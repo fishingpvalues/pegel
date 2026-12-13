@@ -1,0 +1,2 @@
+Primeira versão pública.
+Ponderação A/C/Z, calibração em 75 dB, níveis por canal e espectro de terço de oitava.

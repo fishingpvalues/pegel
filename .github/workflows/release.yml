@@ -1,0 +1,217 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Play track for the optional upload"
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+        default: internal
+      version:
+        description: "Version to build (e.g. 0.2.0). Defaults to the latest v* tag."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Signed APK, AAB and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PEGEL_KEYSTORE_PASSWORD: ${{ secrets.PEGEL_KEYSTORE_PASSWORD }}
+      PEGEL_KEY_ALIAS: ${{ secrets.PEGEL_KEY_ALIAS || 'pegel' }}
+      PEGEL_KEY_PASSWORD: ${{ secrets.PEGEL_KEY_PASSWORD || secrets.PEGEL_KEYSTORE_PASSWORD }}
+      TRACK: ${{ github.event.inputs.track || 'internal' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+
+      # v0.2.0 -> 0.2.0, versionCode 200; pre-release suffixes only affect the
+      # release name, not versionName. The versionCode scheme is
+      # MAJOR * 10000 + MINOR * 100 + PATCH and must stay monotonic.
+      - name: Compute versionName and versionCode
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          raw=""
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            raw="${GITHUB_REF_NAME}"
+          else
+            raw="${INPUT_VERSION}"
+            if [[ -z "${raw}" ]]; then
+              raw="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+            fi
+          fi
+          raw="${raw#v}"
+          if [[ ! "${raw}" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)([-+].*)?$ ]]; then
+            echo "::error::Cannot derive a numeric x.y.z version from '${raw}'. Push a vX.Y.Z tag or pass the version input." >&2
+            exit 1
+          fi
+          major=$((10#${BASH_REMATCH[1]}))
+          minor=$((10#${BASH_REMATCH[2]}))
+          patch=$((10#${BASH_REMATCH[3]}))
+          version="${major}.${minor}.${patch}"
+          code=$((major * 10000 + minor * 100 + patch))
+          {
+            echo "version=${version}"
+            echo "version_code=${code}"
+            echo "release_version=${raw}"
+            echo "tag=v${raw}"
+          } >> "${GITHUB_OUTPUT}"
+          echo "Building Pegel ${raw}: versionName ${version}, versionCode ${code}"
+
+      - name: Decode release keystore
+        shell: bash
+        env:
+          PEGEL_KEYSTORE_BASE64: ${{ secrets.PEGEL_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${PEGEL_KEYSTORE_BASE64}" ]]; then
+            echo "::error::Secret PEGEL_KEYSTORE_BASE64 is not set; a signed release cannot be built." >&2
+            exit 1
+          fi
+          if [[ -z "${PEGEL_KEYSTORE_PASSWORD:-}" ]]; then
+            echo "::error::Secret PEGEL_KEYSTORE_PASSWORD is not set; a signed release cannot be built." >&2
+            exit 1
+          fi
+          umask 077
+          printf '%s' "${PEGEL_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 --decode > "${RUNNER_TEMP}/release.jks"
+          test -s "${RUNNER_TEMP}/release.jks"
+          echo "PEGEL_KEYSTORE=${RUNNER_TEMP}/release.jks" >> "${GITHUB_ENV}"
+
+      - name: Build signed release APK, AAB and debug APK
+        working-directory: android
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: |
+          ./gradlew assembleRelease bundleRelease assembleDebug --no-daemon \
+            -Ppegel.versionName="${VERSION_NAME}" \
+            -Ppegel.versionCode="${VERSION_CODE}"
+
+      - name: Collect APK, AAB and SHA256SUMS
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.release_version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/pegel-${RELEASE_VERSION}.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "dist/pegel-${RELEASE_VERSION}.aab"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/pegel-${RELEASE_VERSION}-debug.apk"
+          (
+            cd dist
+            sha256sum \
+              "pegel-${RELEASE_VERSION}.apk" \
+              "pegel-${RELEASE_VERSION}.aab" \
+              "pegel-${RELEASE_VERSION}-debug.apk" > SHA256SUMS
+          )
+          cat dist/SHA256SUMS
+
+      - name: Verify APK signature and AAB
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.release_version }}
+        run: |
+          set -euo pipefail
+          apk="dist/pegel-${RELEASE_VERSION}.apk"
+          aab="dist/pegel-${RELEASE_VERSION}.aab"
+          test -s "${apk}"
+          test -s "${aab}"
+          unzip -t "${aab}" > /dev/null
+          apksigner="$(command -v apksigner || true)"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "${apksigner}" && -n "${sdk_root}" && -d "${sdk_root}/build-tools" ]]; then
+            apksigner="$(find "${sdk_root}/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          fi
+          if [[ -n "${apksigner}" ]]; then
+            "${apksigner}" verify --print-certs "${apk}"
+          else
+            echo "::warning::apksigner not found; skipping the APK signature check."
+          fi
+
+      - name: Check for Play service account
+        id: play
+        shell: bash
+        env:
+          PLAY_STORE_JSON_KEY: ${{ secrets.PLAY_STORE_JSON_KEY }}
+        run: |
+          if [[ -n "${PLAY_STORE_JSON_KEY}" ]]; then
+            echo "present=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "present=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice::PLAY_STORE_JSON_KEY is not set; the Google Play upload is skipped."
+          fi
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Pegel ${{ steps.version.outputs.release_version }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
+          files: |
+            dist/pegel-${{ steps.version.outputs.release_version }}.apk
+            dist/pegel-${{ steps.version.outputs.release_version }}.aab
+            dist/pegel-${{ steps.version.outputs.release_version }}-debug.apk
+            dist/SHA256SUMS
+
+      - name: Upload to Google Play
+        if: steps.play.outputs.present == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_JSON_KEY }}
+          packageName: de.fishingpvalues.pegel
+          releaseFiles: dist/pegel-${{ steps.version.outputs.release_version }}.aab
+          track: ${{ env.TRACK }}
+          status: completed
+
+      - name: Upload release artifacts
+        if: always() && steps.version.outputs.release_version != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pegel-${{ steps.version.outputs.release_version }}
+          path: dist/**
+          if-no-files-found: ignore
+          retention-days: 14

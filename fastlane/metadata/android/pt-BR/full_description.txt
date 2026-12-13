@@ -1,0 +1,20 @@
+Pegel é um medidor de nível sonoro para uma única tarefa: igualar o nível de todos os alto-falantes de um sistema hi-fi ou home theater com um celular Android.
+
+O app mostra o nível atual em dB com ponderação em frequência A, C ou Z e ponderação temporal rápida (125 ms) ou lenta (1 s). Leq, mínimo e máximo correm desde a última reinicialização. Ponderação C e média lenta vêm ativadas por padrão, porque os tons de teste dos receptores e a correção de sala funcionam assim.
+
+CALIBRAÇÃO
+Reproduza o tom de teste do receptor com o volume master em 0 dB e diga ao Pegel quanto ele deveria mostrar: 75 dB para a referência Audyssey e THX. O app calcula a média durante três segundos e desloca todas as leituras seguintes na mesma quantidade. Sem calibração, os números absolutos são aproximados, mas as diferenças entre leituras, que é o que a igualação de níveis usa, continuam valendo.
+
+IGUALAR
+Capture o tom de teste de cada canal com um nome (Front L, Center, Sub 1 e assim por diante). Cada leitura mostra a diferença para a referência, a dispersão entre todos os canais e a correção do canal que mais se afasta. Uma leitura pode ser fixada como referência, e dá para desfazer uma exclusão.
+
+ESPECTRO
+30 bandas de terço de oitava, de 25 Hz a 20 kHz. Fixe uma leitura como referência e mude para a visão Diferença para comparar dois alto-falantes. As bandas abaixo de 80 Hz aparecem mais claras porque o microfone do celular perde resposta ali.
+
+PRIVACIDADE
+O app pede a permissão de microfone e nenhuma outra. Não tem permissão de rede, nem análise, nem anúncios, nem conta. O Android guarda ajustes, leituras e um espectro fixado no próprio aparelho; nada é enviado a lugar nenhum.
+
+O QUE O PEGEL NÃO É
+Um celular não é um medidor de nível sonoro de classe 1 ou 2. Pegel é software livre sob GPL-3.0 e serve para comparar níveis, não para medições certificadas ou avaliação de ruído no trabalho. Acima de uns 100 Hz e entre 40 e 100 dB, basta para igualar canais dentro de 1 dB.
+
+Requer Android 12 ou mais recente.

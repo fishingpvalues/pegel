@@ -1,0 +1,7 @@
+First public release.
+
+- A, C and Z level meter with fast and slow time weighting
+- Calibration against a 75 dB receiver test tone
+- Match screen with channel readings, spread and correction
+- 30-band third-octave spectrum with a held reference
+- No ads, no account, no network permission

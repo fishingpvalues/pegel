@@ -1,0 +1,20 @@
+Pegel est un sonomètre pour une seule tâche : régler au même niveau tous les haut-parleurs d'une installation hi-fi ou home cinéma, avec un téléphone Android.
+
+L'appli affiche le niveau actuel en dB avec pondération fréquentielle A, C ou Z et pondération temporelle rapide (125 ms) ou lente (1 s). Leq, minimum et maximum courent depuis la dernière remise à zéro. La pondération C et la moyenne lente sont actives par défaut, parce que les signaux de test des amplis et la correction acoustique de la pièce fonctionnent ainsi.
+
+CALIBRAGE
+Lancez le signal de test de l'ampli au volume principal 0 dB et indiquez à Pegel ce qu'il doit afficher : 75 dB pour la référence Audyssey et THX. L'appli moyenne sur trois secondes puis décale toutes les mesures suivantes du même montant. Sans calibrage, les valeurs absolues restent approximatives, mais les différences entre mesures, qui sont ce qu'utilise le calibrage des niveaux, restent exploitables.
+
+NIVEAUX
+Enregistrez le signal de test de chaque canal sous un nom (Front L, Center, Sub 1, etc.). Chaque mesure affiche son écart à la référence, l'écart entre les canaux et la correction à appliquer au canal le plus éloigné. Une mesure peut être figée comme référence, et une suppression peut être annulée.
+
+SPECTRE
+30 bandes de tiers d'octave, de 25 Hz à 20 kHz. Figez une mesure comme référence et passez à la vue Différence pour comparer deux enceintes. Les bandes sous 80 Hz sont atténuées, car le micro du téléphone y perd en sensibilité.
+
+CONFIDENTIALITÉ
+L'appli demande l'autorisation micro et aucune autre. Elle n'a pas d'autorisation réseau, pas de mesure d'audience, pas de publicité et pas de compte. Les réglages, les mesures et un spectre figé sont stockés localement par Android ; rien n'est envoyé nulle part.
+
+CE QU'ELLE N'EST PAS
+Un téléphone n'est pas un sonomètre de classe 1 ou 2. Pegel est un logiciel libre sous GPL-3.0, destiné à comparer des niveaux, pas à des mesures certifiées ni à l'évaluation du bruit au travail. Au-dessus d'environ 100 Hz et entre 40 et 100 dB, c'est assez pour aligner les canaux à 1 dB près.
+
+Nécessite Android 12 ou une version ultérieure.

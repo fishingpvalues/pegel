@@ -1,0 +1,20 @@
+Pegel is een geluidsmeter voor één taak: alle speakers van een hifi- of home-cinema-installatie op hetzelfde niveau zetten met je Android-telefoon.
+
+De app toont het actuele niveau in dB met A-, C- of Z-weging en snelle (125 ms) of langzame (1 s) tijdsweging. Leq, minimum en maximum lopen sinds de laatste reset. C-weging en langzame middeling staan standaard aan, omdat testtonen van receivers en roomcorrectie zo werken.
+
+IJKEN
+Speel de testtoon van de receiver op mastervolume 0 dB en geef Pegel door wat die moet aangeven: 75 dB voor de Audyssey- en THX-referentie. De app middelt drie seconden en verschuift elke volgende meting met die offset. Zonder ijking zijn absolute waarden ruw, maar verschillen tussen metingen, waar het bij afregelen om gaat, zijn nog steeds bruikbaar.
+
+AFREGELEN
+Leg de testtoon van elk kanaal vast onder een naam (Front L, Center, Sub 1 enzovoort). Elke meting toont het verschil met de referentie, de spreiding over alle kanalen en de correctie voor het kanaal dat het meest afwijkt. Een meting kun je als referentie vastzetten, en verwijderen kun je ongedaan maken.
+
+SPECTRUM
+30 tertsbanden van 25 Hz tot 20 kHz. Zet één meting vast als referentie en schakel naar de weergave Verschil om twee speakers te vergelijken. Banden onder 80 Hz zijn lichter, omdat de microfoon van een telefoon daar afvalt.
+
+PRIVACY
+De app vraagt om de microfoontoestemming en om niets anders. Er is geen netwerkmachtiging, geen analytics, geen advertenties en geen account. Instellingen, metingen en een vastgezet spectrum bewaart Android lokaal; er wordt niets verstuurd.
+
+WAT HET NIET IS
+Een telefoon is geen klasse 1- of klasse 2-geluidsmeter. Pegel is vrije software onder GPL-3.0 en bedoeld om niveaus te vergelijken, niet voor gecertificeerde metingen of beoordeling van lawaai op de werkplek. Boven ongeveer 100 Hz en tussen 40 en 100 dB is het goed genoeg om kanalen binnen 1 dB gelijk te zetten.
+
+Vereist Android 12 of nieuwer.
