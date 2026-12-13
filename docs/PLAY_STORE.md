@@ -6,7 +6,7 @@ JSON. CI can build and sign with the keystore you put in GitHub Actions secrets;
 cannot create the Play Console app or complete the store declarations for you.
 
 - Package name / applicationId: `de.fishingpvalues.pegel`
-- Default listing language: English (US); German (DE) is the second listing
+- Default listing language: English (US); German, plus French, Spanish, Italian, Portuguese (BR and PT), Dutch, Polish, Japanese and Simplified Chinese listings are in `fastlane/metadata`
 - Privacy policy: https://fishingpvalues.github.io/pegel/privacy.html
 
 ## What is blocked without your Play account
@@ -153,7 +153,7 @@ Fastlane metadata is in `fastlane/metadata/android/`:
 
 | Path | Content |
 |---|---|
-| `en-US/`, `de-DE/` | title, short description, full description |
+| `en-US/`, `de-DE/`, `fr-FR/`, `es-ES/`, `it-IT/`, `pt-BR/`, `pt-PT/`, `nl-NL/`, `pl-PL/`, `ja-JP/`, `zh-CN/` | title, short description, full description |
 | `*/changelogs/1.txt`, `*/changelogs/100.txt` | first-release notes for versionCode 1 and 100 |
 | `*/images/icon.png`, `*/images/featureGraphic.png` | Play icon 512x512 and feature graphic 1024x500 |
 | `*/images/phoneScreenshots/` | 7 JPEGs, 1080 px wide, generated from the Roborazzi goldens |
