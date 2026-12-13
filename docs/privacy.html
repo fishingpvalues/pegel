@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegel privacy policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 2rem 1.25rem 4rem;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #F7F9FF;
+    color: #1b1b1f;
+  }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  p, li { max-width: 40rem; }
+  .date { color: #55555f; margin-bottom: 2rem; }
+  a { color: #1a5fb4; }
+  code { font-size: .95em; }
+  hr { border: 0; border-top: 1px solid #d6dae6; margin: 3rem 0 2rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121318; color: #e5e5ea; }
+    .date { color: #a9a9b2; }
+    a { color: #8ab4f8; }
+    hr { border-top-color: #33353d; }
+  }
+</style>
+</head>
+<body>
+<h1>Pegel privacy policy</h1>
+<p class="date">Last updated: 2026-12-13</p>
+
+<p>Pegel is an offline sound level meter for Android. It has no user accounts, no ads and
+no network permission. This page describes exactly what the app does with data.</p>
+
+<h2>Microphone</h2>
+<p>Pegel requests the <code>RECORD_AUDIO</code> permission because measuring sound is the
+whole point of the app. Microphone audio is analysed in memory while the app is open and
+is then discarded. The app does not record audio to a file, does not store audio after
+analysis, and cannot send audio anywhere: it has no
+<code>INTERNET</code> permission. The microphone is released when you leave the app or
+stop the meter.</p>
+
+<h2>What is stored on the device</h2>
+<p>Pegel stores the following locally with Android DataStore:</p>
+<ul>
+  <li>settings: weighting, time weighting, calibration offset and date, target level,
+  reading length and keep-screen-on;</li>
+  <li>the level-match readings you capture: name, level, weighting and time;</li>
+  <li>one held spectrum reference: name and band levels.</li>
+</ul>
+<p>This data stays in the app's private storage on your phone. There is no account and no
+server to sync it to.</p>
+<p>If Android's system backup is enabled on your phone, the operating system may include
+this app data in your device backup. That backup is controlled by Android and your
+Google account settings, not by Pegel; Pegel itself has no network access and cannot
+read, upload or restore a backup. Clearing the app's storage or uninstalling Pegel
+deletes the local copy.</p>
+
+<h2>What is not collected</h2>
+<ul>
+  <li>No analytics, crash reporting, advertising or attribution SDKs.</li>
+  <li>No advertising ID or other device identifiers are read or stored.</li>
+  <li>No location, contacts, files, photos or other personal data are accessed.</li>
+  <li>No data is sold or shared with third parties.</li>
+  <li>No account, email address or phone number is required.</li>
+</ul>
+
+<h2>Permissions</h2>
+<p><code>RECORD_AUDIO</code> is the only permission in the manifest. In particular, Pegel
+does not request <code>INTERNET</code>, so it cannot transmit audio, readings or
+settings.</p>
+
+<h2>Children</h2>
+<p>Pegel is a measurement tool for home audio systems and is not directed at children
+under 13. It does not knowingly collect personal information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If the app's data handling changes, this policy is updated in the same repository and
+the date above changes. The current version is always at
+<a href="https://fishingpvalues.github.io/pegel/privacy.html">fishingpvalues.github.io/pegel/privacy.html</a>.</p>
+
+<h2>Contact</h2>
+<p>Questions and issues:
+<a href="https://github.com/fishingpvalues/pegel/issues">github.com/fishingpvalues/pegel/issues</a>.</p>
+<p>Pegel is free software under GPL-3.0-or-later. The source code is available at the
+same repository.</p>
+
+<hr>
+
+<h1 lang="de">Datenschutz bei Pegel</h1>
+<p class="date" lang="de">Stand: 13. Dezember 2026</p>
+
+<div lang="de">
+<p>Pegel ist ein Offline-Schallpegelmesser für Android. Die App hat keine Benutzerkonten,
+keine Werbung und keine Netzwerkberechtigung.</p>
+<p>Pegel fordert nur die Berechtigung <code>RECORD_AUDIO</code> an, weil die Messung über
+das Mikrofon die Aufgabe der App ist. Der Ton wird im Arbeitsspeicher ausgewertet und
+danach verworfen. Es entsteht keine Audiodatei, und die App kann nichts senden: Sie hat
+keine <code>INTERNET</code>-Berechtigung.</p>
+<p>Lokal gespeichert werden nur Einstellungen (Bewertung, Zeitbewertung,
+Kalibrier-Offset und -Datum, Zielpegel, Messdauer, Bildschirm-an), die Messungen im
+Abgleich (Name, Pegel, Bewertung, Zeit) und eine gehaltene Spektrum-Referenz. Diese
+Daten bleiben im privaten Speicher des Telefons. Es gibt kein Konto und keinen Server.</p>
+<p>Wenn die Android-Sicherung aktiv ist, kann das Betriebssystem diese App-Daten in die
+Gerätesicherung aufnehmen. Diese Sicherung wird von Android und deinem Google-Konto
+verwaltet, nicht von Pegel. Pegel selbst hat keinen Netzwerkzugriff. Löschen der
+App-Daten oder Deinstallieren entfernt die lokale Kopie.</p>
+<p>Keine Analyse, keine Werbe- oder Absturzberichte, keine Werbe-ID, kein Zugriff auf
+Standort, Kontakte, Dateien oder Fotos, keine Weitergabe an Dritte.</p>
+<p>Fragen und Fehler:
+<a href="https://github.com/fishingpvalues/pegel/issues">github.com/fishingpvalues/pegel/issues</a>.
+Pegel ist freie Software unter GPL-3.0-or-later.</p>
+</div>
+</body>
+</html>
