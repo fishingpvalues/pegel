@@ -1,0 +1,7 @@
+Pegel 0.2.0.
+
+- 17 languages, including German, French, Spanish, Italian, Portuguese, Dutch
+  and Polish
+- Android 13+ per-app language picker
+- Same meter, calibration, match and spectrum screens
+- No ads, no account, no network permission

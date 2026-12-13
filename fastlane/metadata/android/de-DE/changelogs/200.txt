@@ -1,0 +1,7 @@
+Pegel 0.2.0.
+
+- 17 Sprachen, darunter Deutsch, Französisch, Spanisch, Italienisch,
+  Portugiesisch, Niederländisch und Polnisch
+- Sprachauswahl pro App ab Android 13
+- Gleiche Pegel-, Kalibrier-, Abgleich- und Spektrum-Ansichten
+- Keine Werbung, kein Konto, keine Netzwerkberechtigung
