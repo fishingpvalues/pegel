@@ -56,13 +56,13 @@
     <!-- Afregelen -->
     <string name="match_label">Naam van deze meting</string>
     <string name="match_measuring">Meting %1$s loopt, beweeg niet</string>
-    <string name="match_capture">Neem %1$s op (%2$d s)</string>
-    <string name="match_empty_hint">Speel de testtoon op één kanaal en neem hem op. Elke volgende meting wordt vergeleken met de vastgezette meting, standaard de eerste. Binnen %1$.1f dB geldt als afgeregeld.</string>
+    <string name="match_capture">Meet %1$s (%2$d s)</string>
+    <string name="match_empty_hint">Speel de testtoon op één kanaal en meet hem. Elke volgende meting wordt vergeleken met de vastgezette meting, standaard de eerste. Binnen %1$.1f dB geldt als afgeregeld.</string>
     <string name="match_clear_all">Alle metingen wissen</string>
     <string name="match_no_readings">Nog geen metingen</string>
     <string name="match_start_hint">Begin met Front L op 75 dB.</string>
     <string name="match_reference">Referentie: %1$s</string>
-    <string name="match_reference_detail">%1$s dB %2$s. Neem het volgende kanaal op.</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Meet het volgende kanaal.</string>
     <string name="match_matched">Binnen %1$s dB afgeregeld</string>
     <string name="match_matched_detail">Elke meting ligt binnen %1$.1f dB van %2$s.</string>
     <string name="match_spread">Spreiding %1$s dB</string>
@@ -94,7 +94,7 @@
     <string name="settings_calibration_nominal">Niet geijkt, nominale offset</string>
     <string name="action_open">Openen</string>
     <string name="settings_reading_length">Meetduur: %1$d s</string>
-    <string name="settings_reading_length_body">Hoe lang een opname of ijking wordt gemiddeld. Langer is stabieler bij ruis.</string>
+    <string name="settings_reading_length_body">Hoe lang een meting of ijking wordt gemiddeld. Langer is stabieler bij ruis.</string>
     <string name="settings_keep_screen_on">Scherm aanhouden</string>
     <string name="settings_keep_screen_on_body">Zolang Pegel open is</string>
     <string name="settings_microphone">Microfoon</string>
@@ -112,7 +112,7 @@
     <string name="mic_effect_ns">Ruisonderdrukking</string>
     <string name="mic_effect_aec">Echo-onderdrukking</string>
     <string name="settings_matching">Hifi-installatie afregelen</string>
-    <string name="settings_matching_steps">1. Laat eerst Audyssey (of de ruimtecorrectie van je receiver) lopen.\n2. IJk Pegel op de testtoon van de receiver bij mastervolume 0 dB: 75 dB.\n3. Neem bij Afregelen de testtoon van elk kanaal op vanaf de luisterplek. Meer dan 1 dB ernaast: pas het kanaalniveau aan met de getoonde waarde en neem opnieuw op.\n4. Speel voor het vergelijken van luistermodi dezelfde roze ruis in elke modus en zet het volume zo dat ze hetzelfde aangeven; harder klinkt altijd beter.\n5. Subwoofers: vergelijk alleen de niveaus. Onder ongeveer 80 Hz is een telefoon geen meetinstrument.</string>
+    <string name="settings_matching_steps">1. Laat eerst Audyssey (of de ruimtecorrectie van je receiver) lopen.\n2. IJk Pegel op de testtoon van de receiver bij mastervolume 0 dB: 75 dB.\n3. Meet bij Afregelen de testtoon van elk kanaal vanaf de luisterplek. Meer dan 1 dB ernaast: pas het kanaalniveau aan met de getoonde waarde en meet opnieuw.\n4. Speel voor het vergelijken van luistermodi dezelfde roze ruis in elke modus en zet het volume zo dat ze hetzelfde aangeven; harder klinkt altijd beter.\n5. Subwoofers: vergelijk alleen de niveaus. Onder ongeveer 80 Hz is een telefoon geen meetinstrument.</string>
     <string name="settings_about">Over</string>
     <string name="settings_about_version">Pegel %1$s</string>
     <string name="settings_about_body">Vrije software (GPL-3.0). A-, C- en Z-weging volgens IEC 61672-1, tijdsweging Fast en Slow, tertsbanden volgens IEC 61260-1. Geen netwerkmachtiging: niets verlaat deze telefoon. Geen gecertificeerde geluidsniveaumeter.</string>

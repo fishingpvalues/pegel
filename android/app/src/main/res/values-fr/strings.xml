@@ -99,7 +99,7 @@
     <string name="settings_keep_screen_on_body">Tant que Pegel est ouvert</string>
     <string name="settings_microphone">Microphone</string>
     <string name="settings_mic_raw">Entrée brute (UNPROCESSED)</string>
-    <string name="settings_mic_voice">Entrée reconnaissance vocale</string>
+    <string name="settings_mic_voice">Entrée de reconnaissance vocale</string>
     <string name="settings_mic_default">Entrée standard</string>
     <string name="settings_mic_not_started">Non démarré</string>
     <string name="settings_mic_raw_body">Aucun réglage de gain, aucun filtrage : le meilleur qu\'un téléphone propose.</string>

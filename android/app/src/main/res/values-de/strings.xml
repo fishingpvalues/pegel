@@ -56,15 +56,15 @@
     <!-- Pegelabgleich -->
     <string name="match_label">Name dieser Messung</string>
     <string name="match_measuring">Messung %1$s läuft, bitte ruhig halten</string>
-    <string name="match_capture">%1$s aufnehmen (%2$d s)</string>
-    <string name="match_empty_hint">Spiele den Testton auf einem Kanal ab und nimm ihn auf. Jede weitere Messung wird mit der angehefteten verglichen, standardmäßig mit der ersten. Bis %1$.1f dB gilt als abgeglichen.</string>
+    <string name="match_capture">%1$s messen (%2$d s)</string>
+    <string name="match_empty_hint">Spiele den Testton auf einem Kanal ab und miss ihn. Jede weitere Messung wird mit der angehefteten verglichen, standardmäßig mit der ersten. Bis %1$.1f dB gilt als abgeglichen.</string>
     <string name="match_clear_all">Alle Messungen löschen</string>
     <string name="match_no_readings">Noch keine Messungen</string>
     <string name="match_start_hint">Fang mit Front L bei 75 dB an.</string>
     <string name="match_reference">Referenz: %1$s</string>
-    <string name="match_reference_detail">%1$s dB %2$s. Nimm den nächsten Kanal auf.</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Miss den nächsten Kanal.</string>
     <string name="match_matched">Abgeglichen auf %1$s dB</string>
-    <string name="match_matched_detail">Jede Messung liegt innerhalb von %1$.1f dB um %2$s.</string>
+    <string name="match_matched_detail">Jede Messung weicht höchstens %1$.1f dB von %2$s ab.</string>
     <string name="match_spread">Abweichung %1$s dB</string>
     <string name="match_spread_louder">%1$s ist %2$s dB lauter als %3$s: Ändere den Kanalpegel um %4$s dB.</string>
     <string name="match_spread_quieter">%1$s ist %2$s dB leiser als %3$s: Ändere den Kanalpegel um %4$s dB.</string>
@@ -94,7 +94,7 @@
     <string name="settings_calibration_nominal">Nicht kalibriert, Nominal-Offset</string>
     <string name="action_open">Öffnen</string>
     <string name="settings_reading_length">Messdauer: %1$d s</string>
-    <string name="settings_reading_length_body">Wie lange eine Aufnahme oder Kalibrierung mittelt. Länger ist bei Störgeräuschen ruhiger.</string>
+    <string name="settings_reading_length_body">Wie lange eine Messung oder Kalibrierung mittelt. Länger ist bei Störgeräuschen ruhiger.</string>
     <string name="settings_keep_screen_on">Bildschirm anlassen</string>
     <string name="settings_keep_screen_on_body">Solange Pegel geöffnet ist</string>
     <string name="settings_microphone">Mikrofon</string>
@@ -112,7 +112,7 @@
     <string name="mic_effect_ns">Rauschunterdrückung</string>
     <string name="mic_effect_aec">Echounterdrückung</string>
     <string name="settings_matching">HiFi-Anlage abgleichen</string>
-    <string name="settings_matching_steps">1. Zuerst Audyssey (oder die Raumeinmessung des Receivers) laufen lassen.\n2. Pegel auf den Testton des Receivers bei Master 0 dB kalibrieren: 75 dB.\n3. Im Abgleich den Testton jedes Kanals vom Hauptplatz aus aufnehmen. Mehr als 1 dB daneben: Kanalpegel um den angezeigten Betrag ändern und erneut aufnehmen.\n4. Vor dem Vergleich von Hör-Modi dasselbe rosa Rauschen in jedem Modus abspielen und die Lautstärke so setzen, dass die Werte gleich sind; lauter klingt immer besser.\n5. Subwoofer: nur Pegel vergleichen. Unter etwa 80 Hz ist ein Telefon kein Messinstrument.</string>
+    <string name="settings_matching_steps">1. Zuerst Audyssey (oder die Raumeinmessung des Receivers) laufen lassen.\n2. Pegel auf den Testton des Receivers bei Master 0 dB kalibrieren: 75 dB.\n3. Im Abgleich den Testton jedes Kanals vom Hauptplatz aus messen. Mehr als 1 dB daneben: Kanalpegel um den angezeigten Betrag ändern und erneut messen.\n4. Vor dem Vergleich von Hör-Modi dasselbe rosa Rauschen in jedem Modus abspielen und die Lautstärke so setzen, dass die Werte gleich sind; lauter klingt immer besser.\n5. Subwoofer: nur Pegel vergleichen. Unter etwa 80 Hz ist ein Telefon kein Messinstrument.</string>
     <string name="settings_about">Über</string>
     <string name="settings_about_version">Pegel %1$s</string>
     <string name="settings_about_body">Freie Software (GPL-3.0). A-, C- und Z-Bewertung nach IEC 61672-1, Fast- und Slow-Zeitbewertung, Terzbänder nach IEC 61260-1. Keine Netzwerkberechtigung: Nichts verlässt dieses Telefon. Kein zertifiziertes Schallpegelmessgerät.</string>

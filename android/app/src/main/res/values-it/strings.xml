@@ -64,7 +64,7 @@
     <string name="match_reference">Riferimento: %1$s</string>
     <string name="match_reference_detail">%1$s dB %2$s. Misura il canale successivo.</string>
     <string name="match_matched">Allineamento entro %1$s dB</string>
-    <string name="match_matched_detail">Ogni lettura è entro %1$.1f dB da %2$s.</string>
+    <string name="match_matched_detail">Ogni lettura dista al massimo %1$.1f dB da %2$s.</string>
     <string name="match_spread">Scarto %1$s dB</string>
     <string name="match_spread_louder">%1$s è %2$s dB più forte di %3$s: modifica il livello di quel canale di %4$s dB.</string>
     <string name="match_spread_quieter">%1$s è %2$s dB più piano di %3$s: modifica il livello di quel canale di %4$s dB.</string>
@@ -99,7 +99,7 @@
     <string name="settings_keep_screen_on_body">Finché Pegel è aperto</string>
     <string name="settings_microphone">Microfono</string>
     <string name="settings_mic_raw">Ingresso grezzo (UNPROCESSED)</string>
-    <string name="settings_mic_voice">Ingresso riconoscimento vocale</string>
+    <string name="settings_mic_voice">Ingresso di riconoscimento vocale</string>
     <string name="settings_mic_default">Ingresso standard</string>
     <string name="settings_mic_not_started">Non avviato</string>
     <string name="settings_mic_raw_body">Nessun controllo del guadagno e nessun filtro: il meglio che un telefono possa offrire.</string>

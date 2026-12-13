@@ -105,7 +105,7 @@
     <string name="settings_mic_raw_body">无增益控制，也无滤波：手机能提供的最佳选择。</string>
     <string name="settings_mic_voice_body">Android 要求此输入关闭增益控制和降噪。</string>
     <string name="settings_mic_default_body">手机可能会改变增益。请比较时间相近的读数。</string>
-    <string name="settings_mic_not_started_body">声级运行时可用。</string>
+    <string name="settings_mic_not_started_body">声级计运行时可用。</string>
     <string name="settings_mic_effects">已关闭：%1$s。</string>
     <string name="settings_mic_sample_rate">%1$d Hz。</string>
     <string name="mic_effect_agc">自动增益控制</string>

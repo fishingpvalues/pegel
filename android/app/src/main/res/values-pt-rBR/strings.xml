@@ -48,8 +48,8 @@
     <string name="calibration_current_offset">Correção atual %1$s dB</string>
     <string name="calibration_nominal_suffix">(nominal do Android: %1$s dB)</string>
     <string name="calibration_fine_tune">Ajuste fino</string>
-    <string name="calibration_offset_minus">Diminuir a correção 0,1 dB</string>
-    <string name="calibration_offset_plus">Aumentar a correção 0,1 dB</string>
+    <string name="calibration_offset_minus">Diminuir a correção em 0,1 dB</string>
+    <string name="calibration_offset_plus">Aumentar a correção em 0,1 dB</string>
     <string name="action_reset">Redefinir</string>
     <string name="calibration_hint">A calibração desloca todas as leituras na mesma quantidade. As diferenças entre leituras, que é o que importa no ajuste dos níveis, estão certas sem ela. Um microfone de celular não é confiável abaixo de cerca de 80 Hz.</string>
 

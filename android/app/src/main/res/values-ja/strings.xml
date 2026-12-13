@@ -40,7 +40,7 @@
 
     <!-- キャリブレーション -->
     <string name="calibration_title">テストトーンでキャリブレーション</string>
-    <string name="calibration_steps">1. Audysseyを実行し、レシーバーのマスターボリュームを0 dBにします。\n2. フロントLのテストトーンを開始します（セットアップ、スピーカー、マニュアルセットアップ、レベル）。\n3. スマートフォンをリスニング位置で耳の高さに保ち、マイク側を上に向けます。</string>
+    <string name="calibration_steps">1. Audysseyを実行し、レシーバーのマスターボリュームを0 dBにします。\n2. Front Lのテストトーンを開始します（セットアップ、スピーカー、マニュアルセットアップ、レベル）。\n3. スマートフォンをリスニング位置で耳の高さに保ち、マイク側を上に向けます。</string>
     <string name="calibration_target">トーンの目標値</string>
     <string name="calibration_lower">目標値を0.5 dB下げる</string>
     <string name="calibration_raise">目標値を0.5 dB上げる</string>
@@ -60,7 +60,7 @@
     <string name="match_empty_hint">いずれかのチャンネルでテストトーンを再生して測定します。以降の測定値は固定した測定値と比較され、既定では最初の測定値が基準になります。%1$.1f dB以内なら一致とみなします。</string>
     <string name="match_clear_all">すべての測定値を消去</string>
     <string name="match_no_readings">まだ測定値がありません</string>
-    <string name="match_start_hint">まずフロントLを75 dBで測定してください。</string>
+    <string name="match_start_hint">まずFront Lを75 dBで測定してください。</string>
     <string name="match_reference">基準: %1$s</string>
     <string name="match_reference_detail">%1$s dB %2$s。次のチャンネルを測定してください。</string>
     <string name="match_matched">%1$s dB以内で一致</string>
@@ -124,13 +124,13 @@
     <string name="msg_held">\"%1$s\"を基準として固定しました</string>
 
     <!-- プリセットの測定名 -->
-    <string name="preset_channel_front_l">フロントL</string>
-    <string name="preset_channel_center">センター</string>
-    <string name="preset_channel_front_r">フロントR</string>
-    <string name="preset_channel_surround_r">サラウンドR</string>
-    <string name="preset_channel_surround_l">サラウンドL</string>
-    <string name="preset_channel_sub_1">サブ1</string>
-    <string name="preset_channel_sub_2">サブ2</string>
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
     <string name="preset_mode_film">映画</string>
     <string name="preset_mode_tv">TV</string>
     <string name="preset_mode_music">音楽</string>
