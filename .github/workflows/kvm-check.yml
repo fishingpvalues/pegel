@@ -26,6 +26,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Allow the runner user to use KVM
+        run: sudo chmod 666 /dev/kvm
+
       - name: Boot emulator with acceleration
         uses: reactivecircus/android-emulator-runner@v2
         with:
