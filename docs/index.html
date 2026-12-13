@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegel — sound level meter for hifi level matching</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto;
+    max-width: 52rem;
+    padding: 2.5rem 1.25rem 4rem;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #F7F9FF;
+    color: #1b1b1f;
+  }
+  header { display: flex; gap: 1.25rem; align-items: center; margin-bottom: 2rem; }
+  header img { width: 88px; height: 88px; border-radius: 20px; }
+  h1 { font-size: 2.2rem; margin: 0; letter-spacing: -0.03em; }
+  .tagline { margin: .25rem 0 0; color: #4b4b55; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  a { color: #1a5fb4; }
+  .links a { display: inline-block; margin: 0 1.2rem .5rem 0; font-weight: 600; }
+  .shot { width: min(280px, 80vw); border-radius: 18px; box-shadow: 0 12px 40px #1f3a5f33; }
+  .row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+  .row > div { flex: 1 1 18rem; }
+  li { margin: .35rem 0; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #d6dae6; color: #55555f; font-size: .95rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121318; color: #e5e5ea; }
+    .tagline, footer { color: #a9a9b2; }
+    a { color: #8ab4f8; }
+    footer { border-top-color: #33353d; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="play-icon.png" alt="Pegel icon">
+  <div>
+    <h1>Pegel</h1>
+    <p class="tagline">Sound level meter for hifi and home cinema level matching.</p>
+  </div>
+</header>
+
+<div class="row">
+  <div>
+    <p>Pegel turns an Android phone into a practical level meter for setting every speaker to the
+    same level. C weighting and slow averaging by default, one calibration against the receiver's
+    test tone, and a match list that shows the difference and the correction for each channel.</p>
+
+    <p class="links">
+      <a href="https://github.com/fishingpvalues/pegel">Source</a>
+      <a href="https://github.com/fishingpvalues/pegel/releases">Download</a>
+      <a href="privacy.html">Privacy</a>
+    </p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>A, C and Z weighting; fast and slow time weighting; Leq, min and max</li>
+      <li>Calibration to a 75 dB receiver test tone, fine-tune in 0.1 dB steps</li>
+      <li>Match screen with named readings, spread and the correction for the worst channel</li>
+      <li>30 third-octave bands from 25 Hz to 20 kHz, with a held reference</li>
+      <li>No account, no ads, no network permission. GPL-3.0.</li>
+    </ul>
+  </div>
+  <div>
+    <img class="shot" src="img/meter.png" alt="Pegel meter showing 75.3 dB C on a slow average">
+  </div>
+</div>
+
+<footer>
+  A phone is not a certified sound level meter. Pegel is meant for comparing levels, not for
+  workplace noise assessment. Free software under GPL-3.0-or-later.
+</footer>
+</body>
+</html>
