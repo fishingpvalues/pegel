@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 导航 -->
+    <string name="nav_meter">声级</string>
+    <string name="nav_match">电平匹配</string>
+    <string name="nav_spectrum">频谱</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 麦克风权限 -->
+    <string name="permission_title">Pegel 使用麦克风测量</string>
+    <string name="permission_body">声音会被实时分析，然后立即丢弃。不会录制、保存或发送任何内容：此应用没有网络访问权限。</string>
+    <string name="permission_blocked">麦克风权限已被拒绝。请在应用设置中允许 Pegel 使用麦克风。</string>
+    <string name="permission_open_settings">打开应用设置</string>
+    <string name="permission_allow">允许使用麦克风</string>
+
+    <!-- 麦克风错误 -->
+    <string name="error_mic_permission">缺少麦克风权限</string>
+    <string name="error_mic_unavailable">麦克风不可用</string>
+    <string name="error_mic_stopped">麦克风已停止输出音频</string>
+    <string name="error_mic_with_hint">%1$s。可能有其他应用正在使用麦克风。</string>
+    <string name="action_try_again">重试</string>
+
+    <!-- 声级 -->
+    <string name="meter_calibrate">校准</string>
+    <string name="meter_calibrated">校准于 %1$s，偏移 %2$s dB</string>
+    <string name="meter_not_calibrated">未校准：读数为相对值</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">最小</string>
+    <string name="meter_stat_max">最大</string>
+    <string name="meter_reset_stats">重置 Leq、最小值和最大值</string>
+    <string name="meter_gauge_desc">%1$s 分贝，%2$s</string>
+    <string name="meter_gauge_empty">暂无读数</string>
+    <string name="meter_mic_raw">原始麦克风，%1$d kHz，无处理</string>
+    <string name="meter_mic_voice">语音识别麦克风，%1$d kHz：此手机不支持原始输入</string>
+    <string name="meter_mic_default">标准麦克风：手机可能会调整增益，读数仍为相对值</string>
+    <string name="time_fast">快</string>
+    <string name="time_slow">慢</string>
+    <string name="time_fast_label">快</string>
+    <string name="time_slow_label">慢</string>
+
+    <!-- 校准 -->
+    <string name="calibration_title">用测试音校准</string>
+    <string name="calibration_steps">1. 先运行 Audyssey，然后把功放的主音量设为 0 dB。\n2. 在 Front L 上启动测试音（设置、扬声器、手动设置、电平）。\n3. 将手机拿在听音位，与耳同高，麦克风一端朝上。</string>
+    <string name="calibration_target">测试音应显示</string>
+    <string name="calibration_lower">目标降低 0.5 dB</string>
+    <string name="calibration_raise">目标提高 0.5 dB</string>
+    <string name="calibration_measure">测量 %1$d 秒并校准</string>
+    <string name="calibration_current_offset">当前偏移 %1$s dB</string>
+    <string name="calibration_nominal_suffix">（Android 标称值 %1$s dB）</string>
+    <string name="calibration_fine_tune">微调</string>
+    <string name="calibration_offset_minus">偏移减 0.1 dB</string>
+    <string name="calibration_offset_plus">偏移加 0.1 dB</string>
+    <string name="action_reset">重置</string>
+    <string name="calibration_hint">校准会把每个读数整体平移相同的量。电平匹配依据的是读数之间的差值，这些差值即使不校准也是对的。手机麦克风在约 80 Hz 以下不可靠。</string>
+
+    <!-- 电平匹配 -->
+    <string name="match_label">读数名称</string>
+    <string name="match_measuring">正在测量 %1$s，请保持不动</string>
+    <string name="match_capture">采集 %1$s（%2$d 秒）</string>
+    <string name="match_empty_hint">在一个声道上播放测试音并采集。之后每个读数都会与已固定的读数比较，默认是第一个。相差在 %1$.1f dB 以内即视为匹配。</string>
+    <string name="match_clear_all">清除所有读数</string>
+    <string name="match_no_readings">暂无读数</string>
+    <string name="match_start_hint">先测 Front L，把读数调到 75 dB。</string>
+    <string name="match_reference">参考：%1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s。请采集下一个声道。</string>
+    <string name="match_matched">已匹配，偏差在 %1$s dB 以内</string>
+    <string name="match_matched_detail">每个读数与 %2$s 的偏差都在 %1$.1f dB 以内。</string>
+    <string name="match_spread">最大偏差 %1$s dB</string>
+    <string name="match_spread_louder">%1$s 比 %3$s 高 %2$s dB：请将该声道电平调整 %4$s dB。</string>
+    <string name="match_spread_quieter">%1$s 比 %3$s 低 %2$s dB：请将该声道电平调整 %4$s dB。</string>
+    <string name="match_ref_short">参考</string>
+    <string name="match_use_reference">将 %1$s 设为参考</string>
+    <string name="match_delete">删除 %1$s</string>
+    <string name="match_cancel">取消</string>
+    <string name="match_snack_deleted">已删除 %1$s</string>
+    <string name="action_undo">撤销</string>
+
+    <!-- 频谱 -->
+    <string name="spectrum_collecting">正在采集第一秒声音</string>
+    <string name="spectrum_levels">电平</string>
+    <string name="spectrum_difference">差值</string>
+    <string name="spectrum_hold">保持为参考</string>
+    <string name="spectrum_hold_again">再次保持</string>
+    <string name="spectrum_release">释放</string>
+    <string name="spectrum_hint">用来比较，而不是评判：让一只音箱播放粉红噪声并保持频谱，再播放另一只，切换到差值。200 Hz 以上，各柱应保持在几 dB 以内。低于 %1$d Hz 的频段显示较淡，因为手机麦克风在该频段会衰减。</string>
+    <string name="spectrum_readout">%1$s Hz：%2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz：%2$s dB %3$s，较参考 %4$s dB</string>
+    <string name="spectrum_content_desc">三分之一倍频程频谱，25 Hz 至 20 kHz</string>
+
+    <!-- 设置 -->
+    <string name="settings_measuring">测量</string>
+    <string name="settings_calibration">校准</string>
+    <string name="settings_calibration_calibrated">偏移 %1$s dB，目标 %2$s dB</string>
+    <string name="settings_calibration_nominal">未校准，标称偏移</string>
+    <string name="action_open">打开</string>
+    <string name="settings_reading_length">测量时长：%1$d 秒</string>
+    <string name="settings_reading_length_body">一次采集或校准的平均时长。有噪声时，时间越长读数越稳定。</string>
+    <string name="settings_keep_screen_on">保持屏幕常亮</string>
+    <string name="settings_keep_screen_on_body">Pegel 打开期间</string>
+    <string name="settings_microphone">麦克风</string>
+    <string name="settings_mic_raw">原始输入（UNPROCESSED）</string>
+    <string name="settings_mic_voice">语音识别输入</string>
+    <string name="settings_mic_default">标准输入</string>
+    <string name="settings_mic_not_started">未启动</string>
+    <string name="settings_mic_raw_body">无增益控制，也无滤波：手机能提供的最佳选择。</string>
+    <string name="settings_mic_voice_body">Android 要求此输入关闭增益控制和降噪。</string>
+    <string name="settings_mic_default_body">手机可能会改变增益。请比较时间相近的读数。</string>
+    <string name="settings_mic_not_started_body">声级运行时可用。</string>
+    <string name="settings_mic_effects">已关闭：%1$s。</string>
+    <string name="settings_mic_sample_rate">%1$d Hz。</string>
+    <string name="mic_effect_agc">自动增益控制</string>
+    <string name="mic_effect_ns">噪声抑制</string>
+    <string name="mic_effect_aec">回声消除</string>
+    <string name="settings_matching">匹配 HiFi 系统</string>
+    <string name="settings_matching_steps">1. 先运行 Audyssey（或功放自带的房间校正）。\n2. 在功放主音量为 0 dB 时，用其测试音把 Pegel 校准到 75 dB。\n3. 在“电平匹配”中，从主听音位依次采集每个声道的测试音。偏差超过 1 dB 时：按显示的数值调整该声道电平，然后重新采集。\n4. 比较聆听模式前，先让每个模式播放相同的粉红噪声，并把音量调到读数相同；更响的总是听起来更好。\n5. 低音炮：只比较电平。约 80 Hz 以下，手机不是测量仪器。</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">自由软件（GPL-3.0）。按 IEC 61672-1 支持 A、C、Z 计权及快、慢时间计权，按 IEC 61260-1 支持三分之一倍频程频段。没有网络权限：任何数据都不会离开这台手机。不是经过认证的声级计。</string>
+
+    <!-- 一次性提示 -->
+    <string name="msg_too_quiet">声音太小，无法校准。请播放测试音后重试。</string>
+    <string name="msg_calibrated">已校准：测试音现在显示 %1$.1f dB</string>
+    <string name="msg_calibration_reset">校准已重置为标称值</string>
+    <string name="msg_held">已将“%1$s”保持为参考</string>
+
+    <!-- 预设读数名称 -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">电影</string>
+    <string name="preset_mode_tv">电视</string>
+    <string name="preset_mode_music">音乐</string>
+    <string name="preset_mode_vinyl">黑胶</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">读数 %1$d</string>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_meter">Måler</string>
+    <string name="nav_match">Matchning</string>
+    <string name="nav_spectrum">Spektrum</string>
+    <string name="nav_settings">Indstillinger</string>
+
+    <!-- Mikrofontilladelse -->
+    <string name="permission_title">Pegel måler med mikrofonen</string>
+    <string name="permission_body">Lyden analyseres live og smides væk. Intet optages, gemmes eller sendes: appen har ingen netværksadgang.</string>
+    <string name="permission_blocked">Mikrofonen er blokeret for Pegel. Tillad den under Tilladelser i appindstillingerne.</string>
+    <string name="permission_open_settings">Åbn appindstillingerne</string>
+    <string name="permission_allow">Tillad mikrofon</string>
+
+    <!-- Mikrofonfejl -->
+    <string name="error_mic_permission">Mikrofontilladelse mangler</string>
+    <string name="error_mic_unavailable">Mikrofonen er ikke tilgængelig</string>
+    <string name="error_mic_stopped">Mikrofonen leverer ikke længere lyd</string>
+    <string name="error_mic_with_hint">%1$s. En anden app bruger måske mikrofonen.</string>
+    <string name="action_try_again">Prøv igen</string>
+
+    <!-- Måler -->
+    <string name="meter_calibrate">Kalibrér</string>
+    <string name="meter_calibrated">Kalibreret %1$s, offset %2$s dB</string>
+    <string name="meter_not_calibrated">Ikke kalibreret: værdierne er relative</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Min</string>
+    <string name="meter_stat_max">Max</string>
+    <string name="meter_reset_stats">Nulstil Leq, min og max</string>
+    <string name="meter_gauge_desc">%1$s decibel, %2$s</string>
+    <string name="meter_gauge_empty">Ingen værdi endnu</string>
+    <string name="meter_mic_raw">Rå mikrofon, %1$d kHz, ingen behandling</string>
+    <string name="meter_mic_voice">Talegenkendelsesmikrofon, %1$d kHz: denne telefon har ingen rå lydindgang</string>
+    <string name="meter_mic_default">Standardmikrofon: telefonen kan justere forstærkningen, hold værdierne relative</string>
+    <string name="time_fast">hurtig</string>
+    <string name="time_slow">langsom</string>
+    <string name="time_fast_label">Hurtig</string>
+    <string name="time_slow_label">Langsom</string>
+
+    <!-- Kalibrering -->
+    <string name="calibration_title">Kalibrér mod en testtone</string>
+    <string name="calibration_steps">1. Kør Audyssey og sæt derefter receiveren på masterlydstyrke 0 dB.\n2. Start dens testtone på Front L (Setup, Højttalere, Manuel opsætning, Niveauer).\n3. Hold telefonen på din lytteplads i ørehøjde med mikrofonenden opad.</string>
+    <string name="calibration_target">Testtonen bør vise</string>
+    <string name="calibration_lower">Sænk målet med 0,5 dB</string>
+    <string name="calibration_raise">Hæv målet med 0,5 dB</string>
+    <string name="calibration_measure">Mål %1$d s og kalibrér</string>
+    <string name="calibration_current_offset">Nuværende offset %1$s dB</string>
+    <string name="calibration_nominal_suffix">(Androids nominelle værdi %1$s dB)</string>
+    <string name="calibration_fine_tune">Finjustér</string>
+    <string name="calibration_offset_minus">Offset minus 0,1 dB</string>
+    <string name="calibration_offset_plus">Offset plus 0,1 dB</string>
+    <string name="action_reset">Nulstil</string>
+    <string name="calibration_hint">Kalibreringen flytter alle værdier lige meget. Forskelle mellem målinger, som niveaumatchningen bygger på, stemmer alligevel. En telefonmikrofon er ikke til at stole på under cirka 80 Hz.</string>
+
+    <!-- Niveaumatchning -->
+    <string name="match_label">Navn på målingen</string>
+    <string name="match_measuring">Måler %1$s, hold stille</string>
+    <string name="match_capture">Mål %1$s (%2$d s)</string>
+    <string name="match_empty_hint">Afspil testtonen på en kanal og mål den. Hver ny måling sammenlignes med den fastgjorte, som standard den første. Inden for %1$.1f dB regnes som matchet.</string>
+    <string name="match_clear_all">Ryd alle målinger</string>
+    <string name="match_no_readings">Ingen målinger endnu</string>
+    <string name="match_start_hint">Start med Front L på 75 dB.</string>
+    <string name="match_reference">Reference: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Mål den næste kanal.</string>
+    <string name="match_matched">Matchet inden for %1$s dB</string>
+    <string name="match_matched_detail">Alle målinger afviger højst %1$.1f dB fra %2$s.</string>
+    <string name="match_spread">Spredning %1$s dB</string>
+    <string name="match_spread_louder">%1$s er %2$s dB højere end %3$s: ændr kanalniveauet med %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s er %2$s dB lavere end %3$s: ændr kanalniveauet med %4$s dB.</string>
+    <string name="match_ref_short">ref</string>
+    <string name="match_use_reference">Brug %1$s som reference</string>
+    <string name="match_delete">Slet %1$s</string>
+    <string name="match_cancel">Annuller</string>
+    <string name="match_snack_deleted">%1$s slettet</string>
+    <string name="action_undo">Fortryd</string>
+
+    <!-- Spektrum -->
+    <string name="spectrum_collecting">Indsamler lydens første sekund</string>
+    <string name="spectrum_levels">Niveauer</string>
+    <string name="spectrum_difference">Forskel</string>
+    <string name="spectrum_hold">Hold som reference</string>
+    <string name="spectrum_hold_again">Erstat reference</string>
+    <string name="spectrum_release">Slip</string>
+    <string name="spectrum_hint">Brug det til at sammenligne, ikke til at dømme: afspil rosa støj gennem en højttaler og hold den som reference. Afspil derefter den anden og skift til Forskel. Over 200 Hz bør søjlerne ligge inden for få dB. Bånd under %1$d Hz er svagere, fordi en telefonmikrofon falder af der.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, %4$s dB mod referencen</string>
+    <string name="spectrum_content_desc">Tredjedelsoktavspektrum, 25 Hz til 20 kHz</string>
+
+    <!-- Indstillinger -->
+    <string name="settings_measuring">Måling</string>
+    <string name="settings_calibration">Kalibrering</string>
+    <string name="settings_calibration_calibrated">Offset %1$s dB, mål %2$s dB</string>
+    <string name="settings_calibration_nominal">Ikke kalibreret, nominelt offset</string>
+    <string name="action_open">Åbn</string>
+    <string name="settings_reading_length">Måletid: %1$d s</string>
+    <string name="settings_reading_length_body">Hvor længe en måling eller kalibrering midles. Længere tid er mere stabilt ved støj.</string>
+    <string name="settings_keep_screen_on">Hold skærmen tændt</string>
+    <string name="settings_keep_screen_on_body">Mens Pegel er åben</string>
+    <string name="settings_microphone">Mikrofon</string>
+    <string name="settings_mic_raw">Rå lydindgang (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Talegenkendelse</string>
+    <string name="settings_mic_default">Standard</string>
+    <string name="settings_mic_not_started">Ikke startet</string>
+    <string name="settings_mic_raw_body">Ingen forstærkningsstyring og ingen filtrering: det bedste en telefon kan.</string>
+    <string name="settings_mic_voice_body">Android kræver, at forstærkningsstyring og støjreduktion er slået fra på denne indgang.</string>
+    <string name="settings_mic_default_body">Telefonen kan ændre forstærkningen. Sammenlign målinger, der er taget tæt på hinanden.</string>
+    <string name="settings_mic_not_started_body">Åbnes, når måleren kører.</string>
+    <string name="settings_mic_effects">Slået fra: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">automatisk forstærkningsstyring</string>
+    <string name="mic_effect_ns">støjreduktion</string>
+    <string name="mic_effect_aec">ekkodæmpning</string>
+    <string name="settings_matching">Match et hifi-anlæg</string>
+    <string name="settings_matching_steps">1. Kør Audyssey (eller receiverens rumkorrektion) først.\n2. Kalibrér Pegel mod receiverens testtone ved masterlydstyrke 0 dB: 75 dB.\n3. Mål hver kanals testtone fra lyttepladsen under Matchning. Afviger det mere end 1 dB: ændr kanalniveauet med den viste værdi og mål igen.\n4. Før du sammenligner lyttetilstande: afspil den samme rosa støj i hver tilstand og indstil lydstyrken, så værdierne er ens; højere lyder altid bedre.\n5. Subwoofere: sammenlign kun niveauer. Under cirka 80 Hz er en telefon ikke et måleinstrument.</string>
+    <string name="settings_about">Om</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Fri software (GPL-3.0). A-, C- og Z-vægtning efter IEC 61672-1, tidsvægtning Fast og Slow, tredjedelsoktavbånd efter IEC 61260-1. Ingen netværkstilladelse: intet forlader telefonen. Ikke en certificeret lydniveaumåler.</string>
+
+    <!-- Engangsmeddelelser -->
+    <string name="msg_too_quiet">For stille til at kalibrere. Afspil testtonen og prøv igen.</string>
+    <string name="msg_calibrated">Kalibreret: tonen viser nu %1$.1f dB</string>
+    <string name="msg_calibration_reset">Kalibreringen er nulstillet til den nominelle værdi</string>
+    <string name="msg_held">Holdt \"%1$s\" som reference</string>
+
+    <!-- Forudindstillede målingsnavne -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Film</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">Musik</string>
+    <string name="preset_mode_vinyl">Vinyl</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Måling %1$d</string>
+</resources>

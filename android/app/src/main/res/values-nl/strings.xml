@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigatie -->
+    <string name="nav_meter">Meter</string>
+    <string name="nav_match">Afregelen</string>
+    <string name="nav_spectrum">Spectrum</string>
+    <string name="nav_settings">Instellingen</string>
+
+    <!-- Microfoontoestemming -->
+    <string name="permission_title">Pegel meet met de microfoon</string>
+    <string name="permission_body">Geluid wordt live geanalyseerd en meteen weggegooid. Er wordt niets opgenomen, opgeslagen of verstuurd: de app heeft geen netwerktoegang.</string>
+    <string name="permission_blocked">De microfoon is geblokkeerd voor Pegel. Sta hem toe onder Machtigingen in de app-instellingen.</string>
+    <string name="permission_open_settings">App-instellingen openen</string>
+    <string name="permission_allow">Microfoon toestaan</string>
+
+    <!-- Microfoonfouten -->
+    <string name="error_mic_permission">Geen machtiging voor de microfoon</string>
+    <string name="error_mic_unavailable">Microfoon niet beschikbaar</string>
+    <string name="error_mic_stopped">De microfoon levert geen geluid meer</string>
+    <string name="error_mic_with_hint">%1$s. Misschien gebruikt een andere app de microfoon.</string>
+    <string name="action_try_again">Opnieuw proberen</string>
+
+    <!-- Meter -->
+    <string name="meter_calibrate">IJken</string>
+    <string name="meter_calibrated">Geijkt op %1$s, offset %2$s dB</string>
+    <string name="meter_not_calibrated">Niet geijkt: waarden zijn relatief</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Min</string>
+    <string name="meter_stat_max">Max</string>
+    <string name="meter_reset_stats">Leq, min en max terugzetten</string>
+    <string name="meter_gauge_desc">%1$s decibel, %2$s</string>
+    <string name="meter_gauge_empty">Nog geen waarde</string>
+    <string name="meter_mic_raw">Ruwe microfoon, %1$d kHz, geen verwerking</string>
+    <string name="meter_mic_voice">Microfoon voor spraakherkenning, %1$d kHz: deze telefoon heeft geen ruwe invoer</string>
+    <string name="meter_mic_default">Standaardmicrofoon: de telefoon kan de versterking aanpassen, waarden blijven relatief</string>
+    <string name="time_fast">snel</string>
+    <string name="time_slow">langzaam</string>
+    <string name="time_fast_label">Snel</string>
+    <string name="time_slow_label">Langzaam</string>
+
+    <!-- IJking -->
+    <string name="calibration_title">IJken op een testtoon</string>
+    <string name="calibration_steps">1. Laat Audyssey lopen en zet de receiver daarna op mastervolume 0 dB.\n2. Start de testtoon op Front L (Setup, Speakers, Manual Setup, Levels).\n3. Houd de telefoon op je luisterplek, op oorhoogte, met de microfoonkant naar boven.</string>
+    <string name="calibration_target">De toon zou moeten aangeven</string>
+    <string name="calibration_lower">Doel met 0,5 dB verlagen</string>
+    <string name="calibration_raise">Doel met 0,5 dB verhogen</string>
+    <string name="calibration_measure">%1$d s meten en ijken</string>
+    <string name="calibration_current_offset">Huidige offset %1$s dB</string>
+    <string name="calibration_nominal_suffix">(nominaal van Android: %1$s dB)</string>
+    <string name="calibration_fine_tune">Fijnafstelling</string>
+    <string name="calibration_offset_minus">Offset 0,1 dB lager</string>
+    <string name="calibration_offset_plus">Offset 0,1 dB hoger</string>
+    <string name="action_reset">Terugzetten</string>
+    <string name="calibration_hint">IJken verschuift elke meting met dezelfde hoeveelheid. Verschillen tussen metingen, waar het bij afregelen om gaat, kloppen ook zonder ijking. Een telefoonmicrofoon is onder ongeveer 80 Hz niet betrouwbaar.</string>
+
+    <!-- Afregelen -->
+    <string name="match_label">Naam van deze meting</string>
+    <string name="match_measuring">Meting %1$s loopt, beweeg niet</string>
+    <string name="match_capture">Neem %1$s op (%2$d s)</string>
+    <string name="match_empty_hint">Speel de testtoon op één kanaal en neem hem op. Elke volgende meting wordt vergeleken met de vastgezette meting, standaard de eerste. Binnen %1$.1f dB geldt als afgeregeld.</string>
+    <string name="match_clear_all">Alle metingen wissen</string>
+    <string name="match_no_readings">Nog geen metingen</string>
+    <string name="match_start_hint">Begin met Front L op 75 dB.</string>
+    <string name="match_reference">Referentie: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Neem het volgende kanaal op.</string>
+    <string name="match_matched">Binnen %1$s dB afgeregeld</string>
+    <string name="match_matched_detail">Elke meting ligt binnen %1$.1f dB van %2$s.</string>
+    <string name="match_spread">Spreiding %1$s dB</string>
+    <string name="match_spread_louder">%1$s is %2$s dB luider dan %3$s: wijzig het kanaalniveau met %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s is %2$s dB stiller dan %3$s: wijzig het kanaalniveau met %4$s dB.</string>
+    <string name="match_ref_short">ref</string>
+    <string name="match_use_reference">%1$s als referentie gebruiken</string>
+    <string name="match_delete">%1$s verwijderen</string>
+    <string name="match_cancel">Annuleren</string>
+    <string name="match_snack_deleted">%1$s verwijderd</string>
+    <string name="action_undo">Ongedaan maken</string>
+
+    <!-- Spectrum -->
+    <string name="spectrum_collecting">De eerste seconde geluid wordt verzameld</string>
+    <string name="spectrum_levels">Niveaus</string>
+    <string name="spectrum_difference">Verschil</string>
+    <string name="spectrum_hold">Als referentie vasthouden</string>
+    <string name="spectrum_hold_again">Opnieuw vasthouden</string>
+    <string name="spectrum_release">Loslaten</string>
+    <string name="spectrum_hint">Gebruik het om te vergelijken, niet om te beoordelen: houd de meting van één luidspreker met roze ruis vast, speel de andere luidspreker, schakel naar Verschil. Boven 200 Hz moeten de balken binnen een paar dB blijven. Banden onder %1$d Hz zijn vervaagd omdat een telefoonmicrofoon daar afvalt.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, %4$s dB t.o.v. de referentie</string>
+    <string name="spectrum_content_desc">Spectrum in tertsbanden, 25 Hz tot 20 kHz</string>
+
+    <!-- Instellingen -->
+    <string name="settings_measuring">Meten</string>
+    <string name="settings_calibration">IJking</string>
+    <string name="settings_calibration_calibrated">Offset %1$s dB, doel %2$s dB</string>
+    <string name="settings_calibration_nominal">Niet geijkt, nominale offset</string>
+    <string name="action_open">Openen</string>
+    <string name="settings_reading_length">Meetduur: %1$d s</string>
+    <string name="settings_reading_length_body">Hoe lang een opname of ijking wordt gemiddeld. Langer is stabieler bij ruis.</string>
+    <string name="settings_keep_screen_on">Scherm aanhouden</string>
+    <string name="settings_keep_screen_on_body">Zolang Pegel open is</string>
+    <string name="settings_microphone">Microfoon</string>
+    <string name="settings_mic_raw">Ruwe invoer (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Spraakherkenning</string>
+    <string name="settings_mic_default">Standaardinvoer</string>
+    <string name="settings_mic_not_started">Niet gestart</string>
+    <string name="settings_mic_raw_body">Geen versterkingsregeling en geen filtering: het beste wat een telefoon biedt.</string>
+    <string name="settings_mic_voice_body">Android vereist dat versterkingsregeling en ruisonderdrukking bij deze invoer uit staan.</string>
+    <string name="settings_mic_default_body">De telefoon kan de versterking aanpassen. Vergelijk metingen die kort na elkaar zijn gedaan.</string>
+    <string name="settings_mic_not_started_body">Opent als de meter loopt.</string>
+    <string name="settings_mic_effects">Uitgeschakeld: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">Automatische versterking</string>
+    <string name="mic_effect_ns">Ruisonderdrukking</string>
+    <string name="mic_effect_aec">Echo-onderdrukking</string>
+    <string name="settings_matching">Hifi-installatie afregelen</string>
+    <string name="settings_matching_steps">1. Laat eerst Audyssey (of de ruimtecorrectie van je receiver) lopen.\n2. IJk Pegel op de testtoon van de receiver bij mastervolume 0 dB: 75 dB.\n3. Neem bij Afregelen de testtoon van elk kanaal op vanaf de luisterplek. Meer dan 1 dB ernaast: pas het kanaalniveau aan met de getoonde waarde en neem opnieuw op.\n4. Speel voor het vergelijken van luistermodi dezelfde roze ruis in elke modus en zet het volume zo dat ze hetzelfde aangeven; harder klinkt altijd beter.\n5. Subwoofers: vergelijk alleen de niveaus. Onder ongeveer 80 Hz is een telefoon geen meetinstrument.</string>
+    <string name="settings_about">Over</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Vrije software (GPL-3.0). A-, C- en Z-weging volgens IEC 61672-1, tijdsweging Fast en Slow, tertsbanden volgens IEC 61260-1. Geen netwerkmachtiging: niets verlaat deze telefoon. Geen gecertificeerde geluidsniveaumeter.</string>
+
+    <!-- Meldingen -->
+    <string name="msg_too_quiet">Te stil om te ijken. Speel de testtoon en probeer het opnieuw.</string>
+    <string name="msg_calibrated">Geijkt: de toon geeft nu %1$.1f dB aan</string>
+    <string name="msg_calibration_reset">IJking teruggezet naar de nominale waarde</string>
+    <string name="msg_held">\"%1$s\" als referentie vastgehouden</string>
+
+    <!-- Kanaal- en modusnamen -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Film</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">Muziek</string>
+    <string name="preset_mode_vinyl">Vinyl</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Meting %1$d</string>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- नेविगेशन -->
+    <string name="nav_meter">मीटर</string>
+    <string name="nav_match">स्तर मिलान</string>
+    <string name="nav_spectrum">स्पेक्ट्रम</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- माइक्रोफ़ोन अनुमति -->
+    <string name="permission_title">Pegel माइक्रोफ़ोन से मापता है</string>
+    <string name="permission_body">आवाज़ का लाइव विश्लेषण करके उसे तुरंत हटा दिया जाता है। कुछ भी रिकॉर्ड, सेव या भेजा नहीं जाता: ऐप के पास नेटवर्क की पहुँच नहीं है।</string>
+    <string name="permission_blocked">Pegel के लिए माइक्रोफ़ोन ब्लॉक कर दिया गया है। ऐप सेटिंग्स में अनुमतियों के अंतर्गत माइक्रोफ़ोन की अनुमति दें।</string>
+    <string name="permission_open_settings">ऐप सेटिंग्स खोलें</string>
+    <string name="permission_allow">माइक्रोफ़ोन की अनुमति दें</string>
+
+    <!-- माइक्रोफ़ोन त्रुटियाँ -->
+    <string name="error_mic_permission">माइक्रोफ़ोन की अनुमति नहीं है</string>
+    <string name="error_mic_unavailable">माइक्रोफ़ोन उपलब्ध नहीं है</string>
+    <string name="error_mic_stopped">माइक्रोफ़ोन से ऑडियो आना बंद हो गया</string>
+    <string name="error_mic_with_hint">%1$s। हो सकता है कि कोई दूसरा ऐप माइक्रोफ़ोन इस्तेमाल कर रहा हो।</string>
+    <string name="action_try_again">फिर कोशिश करें</string>
+
+    <!-- मीटर -->
+    <string name="meter_calibrate">कैलिब्रेट करें</string>
+    <string name="meter_calibrated">%1$s पर कैलिब्रेट किया गया, ऑफ़सेट %2$s dB</string>
+    <string name="meter_not_calibrated">कैलिब्रेट नहीं है: रीडिंग सापेक्ष हैं</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">न्यूनतम</string>
+    <string name="meter_stat_max">अधिकतम</string>
+    <string name="meter_reset_stats">Leq, न्यूनतम और अधिकतम रीसेट करें</string>
+    <string name="meter_gauge_desc">%1$s डेसिबल, %2$s</string>
+    <string name="meter_gauge_empty">अभी कोई रीडिंग नहीं</string>
+    <string name="meter_mic_raw">रॉ माइक्रोफ़ोन, %1$d kHz, कोई प्रोसेसिंग नहीं</string>
+    <string name="meter_mic_voice">वॉइस-रिकग्निशन माइक्रोफ़ोन, %1$d kHz: इस फ़ोन में रॉ इनपुट नहीं है</string>
+    <string name="meter_mic_default">मानक माइक्रोफ़ोन: फ़ोन गेन बदल सकता है, रीडिंग सापेक्ष रहती हैं</string>
+    <string name="time_fast">तेज़</string>
+    <string name="time_slow">धीमा</string>
+    <string name="time_fast_label">तेज़</string>
+    <string name="time_slow_label">धीमा</string>
+
+    <!-- कैलिब्रेशन -->
+    <string name="calibration_title">परीक्षण टोन पर कैलिब्रेट करें</string>
+    <string name="calibration_steps">1. पहले Audyssey चलाएँ, फिर रिसीवर का मास्टर वॉल्यूम 0 dB पर सेट करें।\n2. Front L पर इसका परीक्षण टोन शुरू करें (सेटअप, स्पीकर, मैनुअल सेटअप, लेवल)।\n3. फ़ोन को सुनने की जगह पर, कान की ऊँचाई पर रखें, माइक्रोफ़ोन वाला सिरा ऊपर।</string>
+    <string name="calibration_target">टोन की रीडिंग यह होनी चाहिए</string>
+    <string name="calibration_lower">लक्ष्य 0.5 dB कम करें</string>
+    <string name="calibration_raise">लक्ष्य 0.5 dB बढ़ाएँ</string>
+    <string name="calibration_measure">%1$d सेकंड मापें और कैलिब्रेट करें</string>
+    <string name="calibration_current_offset">मौजूदा ऑफ़सेट %1$s dB</string>
+    <string name="calibration_nominal_suffix">(Android का नॉमिनल मान %1$s dB)</string>
+    <string name="calibration_fine_tune">बारीक समायोजन</string>
+    <string name="calibration_offset_minus">ऑफ़सेट 0.1 dB कम करें</string>
+    <string name="calibration_offset_plus">ऑफ़सेट 0.1 dB बढ़ाएँ</string>
+    <string name="action_reset">रीसेट करें</string>
+    <string name="calibration_hint">कैलिब्रेशन हर रीडिंग को उतनी ही मात्रा में खिसका देता है। रीडिंग के बीच के अंतर, जिन पर स्तर मिलान निर्भर करता है, कैलिब्रेशन के बिना भी सही रहते हैं। लगभग 80 Hz से नीचे फ़ोन का माइक्रोफ़ोन भरोसेमंद नहीं है।</string>
+
+    <!-- स्तर मिलान -->
+    <string name="match_label">इस रीडिंग का नाम</string>
+    <string name="match_measuring">%1$s मापा जा रहा है, फ़ोन को स्थिर रखें</string>
+    <string name="match_capture">%1$s कैप्चर करें (%2$d सेकंड)</string>
+    <string name="match_empty_hint">एक चैनल पर परीक्षण टोन चलाएँ और उसे कैप्चर करें। हर अगली रीडिंग की तुलना पिन की गई रीडिंग से होती है, डिफ़ॉल्ट रूप से पहली से। %1$.1f dB के भीतर का अंतर मेल माना जाता है।</string>
+    <string name="match_clear_all">सभी रीडिंग हटाएँ</string>
+    <string name="match_no_readings">अभी कोई रीडिंग नहीं</string>
+    <string name="match_start_hint">Front L से 75 dB पर शुरू करें।</string>
+    <string name="match_reference">रेफ़रेंस: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s। अगला चैनल कैप्चर करें।</string>
+    <string name="match_matched">%1$s dB के भीतर मेल</string>
+    <string name="match_matched_detail">हर रीडिंग %2$s से %1$.1f dB के भीतर है।</string>
+    <string name="match_spread">अधिकतम अंतर %1$s dB</string>
+    <string name="match_spread_louder">%1$s, %3$s से %2$s dB ज़्यादा है: उस चैनल का लेवल %4$s dB बदलें।</string>
+    <string name="match_spread_quieter">%1$s, %3$s से %2$s dB कम है: उस चैनल का लेवल %4$s dB बदलें।</string>
+    <string name="match_ref_short">रेफ़</string>
+    <string name="match_use_reference">%1$s को रेफ़रेंस बनाएँ</string>
+    <string name="match_delete">%1$s हटाएँ</string>
+    <string name="match_cancel">रद्द करें</string>
+    <string name="match_snack_deleted">%1$s हटा दिया गया</string>
+    <string name="action_undo">पूर्ववत करें</string>
+
+    <!-- स्पेक्ट्रम -->
+    <string name="spectrum_collecting">आवाज़ का पहला सेकंड जमा किया जा रहा है</string>
+    <string name="spectrum_levels">स्तर</string>
+    <string name="spectrum_difference">अंतर</string>
+    <string name="spectrum_hold">रेफ़रेंस के रूप में होल्ड करें</string>
+    <string name="spectrum_hold_again">फिर होल्ड करें</string>
+    <string name="spectrum_release">रिलीज़ करें</string>
+    <string name="spectrum_hint">इसका इस्तेमाल तुलना के लिए करें, आकलन के लिए नहीं: एक स्पीकर को पिंक नॉइज़ के साथ होल्ड करें, दूसरा बजाएँ, फिर अंतर पर जाएँ। 200 Hz से ऊपर स्तंभ कुछ dB के भीतर रहने चाहिए। %1$d Hz से नीचे के बैंड हल्के दिखते हैं, क्योंकि वहाँ फ़ोन का माइक्रोफ़ोन कमज़ोर पड़ता है।</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, होल्ड किए गए रेफ़रेंस की तुलना में %4$s dB</string>
+    <string name="spectrum_content_desc">एक-तिहाई ऑक्टेव स्पेक्ट्रम, 25 Hz से 20 kHz</string>
+
+    <!-- सेटिंग्स -->
+    <string name="settings_measuring">मापन</string>
+    <string name="settings_calibration">कैलिब्रेशन</string>
+    <string name="settings_calibration_calibrated">ऑफ़सेट %1$s dB, लक्ष्य %2$s dB</string>
+    <string name="settings_calibration_nominal">कैलिब्रेट नहीं है, नॉमिनल ऑफ़सेट</string>
+    <string name="action_open">खोलें</string>
+    <string name="settings_reading_length">रीडिंग की अवधि: %1$d सेकंड</string>
+    <string name="settings_reading_length_body">कैप्चर या कैलिब्रेशन कितनी अवधि का औसत निकालता है। शोर होने पर लंबी अवधि ज़्यादा स्थिर होती है।</string>
+    <string name="settings_keep_screen_on">स्क्रीन चालू रखें</string>
+    <string name="settings_keep_screen_on_body">जब तक Pegel खुला है</string>
+    <string name="settings_microphone">माइक्रोफ़ोन</string>
+    <string name="settings_mic_raw">रॉ इनपुट (UNPROCESSED)</string>
+    <string name="settings_mic_voice">वॉइस-रिकग्निशन इनपुट</string>
+    <string name="settings_mic_default">मानक इनपुट</string>
+    <string name="settings_mic_not_started">शुरू नहीं हुआ</string>
+    <string name="settings_mic_raw_body">कोई गेन नियंत्रण नहीं, कोई फ़िल्टर नहीं: फ़ोन में उपलब्ध सबसे अच्छा विकल्प।</string>
+    <string name="settings_mic_voice_body">Android इस इनपुट पर गेन नियंत्रण और नॉइज़ रिडक्शन बंद रखता है।</string>
+    <string name="settings_mic_default_body">फ़ोन गेन बदल सकता है। पास-पास ली गई रीडिंग की तुलना करें।</string>
+    <string name="settings_mic_not_started_body">मीटर चलने पर खुलता है।</string>
+    <string name="settings_mic_effects">बंद: %1$s।</string>
+    <string name="settings_mic_sample_rate">%1$d Hz।</string>
+    <string name="mic_effect_agc">ऑटोमैटिक गेन कंट्रोल</string>
+    <string name="mic_effect_ns">नॉइज़ सप्रेसर</string>
+    <string name="mic_effect_aec">इको कैंसलर</string>
+    <string name="settings_matching">हाई-फ़ाई सिस्टम का स्तर मिलान</string>
+    <string name="settings_matching_steps">1. पहले Audyssey (या अपने रिसीवर का रूम करेक्शन) चलाएँ।\n2. मास्टर 0 dB पर रिसीवर के परीक्षण टोन से Pegel को 75 dB पर कैलिब्रेट करें।\n3. स्तर मिलान में, मुख्य सुनने की जगह से हर चैनल का परीक्षण टोन कैप्चर करें। अगर अंतर 1 dB से ज़्यादा हो, तो उस चैनल का लेवल दिखाई गई मात्रा से बदलें और फिर कैप्चर करें।\n4. सुनने के मोड की तुलना से पहले हर मोड में वही पिंक नॉइज़ बजाएँ और वॉल्यूम ऐसा सेट करें कि रीडिंग बराबर हों; ज़्यादा तेज़ हमेशा बेहतर सुनाई देता है।\n5. सबवूफ़र: सिर्फ़ स्तर की तुलना करें। लगभग 80 Hz से नीचे फ़ोन मापने का यंत्र नहीं है।</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">स्वतंत्र सॉफ़्टवेयर (GPL-3.0)। IEC 61672-1 के अनुसार A, C और Z वेटिंग, तेज़ और धीमी टाइम वेटिंग, IEC 61260-1 के अनुसार एक-तिहाई ऑक्टेव बैंड। कोई नेटवर्क अनुमति नहीं: कुछ भी इस फ़ोन से बाहर नहीं जाता। यह प्रमाणित ध्वनि स्तर मीटर नहीं है।</string>
+
+    <!-- एकबारगी संदेश -->
+    <string name="msg_too_quiet">कैलिब्रेट करने के लिए आवाज़ बहुत कम है। परीक्षण टोन चलाएँ और फिर कोशिश करें।</string>
+    <string name="msg_calibrated">कैलिब्रेट हो गया: टोन अब %1$.1f dB दिखाता है</string>
+    <string name="msg_calibration_reset">कैलिब्रेशन नॉमिनल मान पर रीसेट हो गया</string>
+    <string name="msg_held">“%1$s” को रेफ़रेंस के रूप में होल्ड किया गया</string>
+
+    <!-- प्रीसेट रीडिंग नाम -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">फ़िल्म</string>
+    <string name="preset_mode_tv">टीवी</string>
+    <string name="preset_mode_music">संगीत</string>
+    <string name="preset_mode_vinyl">विनाइल</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">रीडिंग %1$d</string>
+</resources>

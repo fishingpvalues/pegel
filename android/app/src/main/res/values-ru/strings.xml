@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Навигация -->
+    <string name="nav_meter">Измеритель</string>
+    <string name="nav_match">Уровни</string>
+    <string name="nav_spectrum">Спектр</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Разрешение на микрофон -->
+    <string name="permission_title">Pegel измеряет уровень звука микрофоном</string>
+    <string name="permission_body">Звук анализируется в реальном времени и сразу отбрасывается. Ничего не записывается, не сохраняется и не отправляется: у приложения нет доступа к сети.</string>
+    <string name="permission_blocked">Микрофон для Pegel заблокирован. Разрешите его в разделе «Разрешения» в настройках приложения.</string>
+    <string name="permission_open_settings">Открыть настройки приложения</string>
+    <string name="permission_allow">Разрешить микрофон</string>
+
+    <!-- Ошибки микрофона -->
+    <string name="error_mic_permission">Нет разрешения на микрофон</string>
+    <string name="error_mic_unavailable">Микрофон недоступен</string>
+    <string name="error_mic_stopped">Микрофон перестал передавать звук</string>
+    <string name="error_mic_with_hint">%1$s. Возможно, микрофон занят другим приложением.</string>
+    <string name="action_try_again">Повторить</string>
+
+    <!-- Измеритель -->
+    <string name="meter_calibrate">Калибровать</string>
+    <string name="meter_calibrated">Калибровка %1$s, смещение %2$s dB</string>
+    <string name="meter_not_calibrated">Без калибровки: значения относительные</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Мин</string>
+    <string name="meter_stat_max">Макс</string>
+    <string name="meter_reset_stats">Сбросить Leq, мин. и макс.</string>
+    <string name="meter_gauge_desc">%1$s децибел, %2$s</string>
+    <string name="meter_gauge_empty">Пока нет показаний</string>
+    <string name="meter_mic_raw">Микрофон без обработки, %1$d kHz</string>
+    <string name="meter_mic_voice">Микрофон распознавания речи, %1$d kHz: необработанный вход на этом телефоне недоступен</string>
+    <string name="meter_mic_default">Стандартный микрофон: телефон может менять усиление, значения остаются относительными</string>
+    <string name="time_fast">быстро</string>
+    <string name="time_slow">медленно</string>
+    <string name="time_fast_label">Быстро</string>
+    <string name="time_slow_label">Медленно</string>
+
+    <!-- Калибровка -->
+    <string name="calibration_title">Калибровка по тестовому сигналу</string>
+    <string name="calibration_steps">1. Запустите Audyssey, затем выставьте на ресивере громкость 0 dB.\n2. Включите тестовый сигнал на Front L (Настройки, Динамики, Ручная настройка, Уровни).\n3. Держите телефон в точке прослушивания на высоте ушей, микрофоном вверх.</string>
+    <string name="calibration_target">Сигнал должен показывать</string>
+    <string name="calibration_lower">Понизить цель на 0,5 dB</string>
+    <string name="calibration_raise">Повысить цель на 0,5 dB</string>
+    <string name="calibration_measure">Измерить %1$d с и калибровать</string>
+    <string name="calibration_current_offset">Текущее смещение %1$s dB</string>
+    <string name="calibration_nominal_suffix">(номинал Android: %1$s dB)</string>
+    <string name="calibration_fine_tune">Точная настройка</string>
+    <string name="calibration_offset_minus">Смещение минус 0,1 dB</string>
+    <string name="calibration_offset_plus">Смещение плюс 0,1 dB</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="calibration_hint">Калибровка сдвигает все показания на одну и ту же величину. Разности показаний, на которые опирается выравнивание уровней, верны и без неё. Микрофон телефона ненадёжен ниже примерно 80 Hz.</string>
+
+    <!-- Выравнивание уровней -->
+    <string name="match_label">Название этого измерения</string>
+    <string name="match_measuring">Идёт измерение «%1$s», не двигайтесь</string>
+    <string name="match_capture">Снять «%1$s» (%2$d с)</string>
+    <string name="match_empty_hint">Подайте тестовый сигнал на один канал и снимите его. Каждое следующее измерение сравнивается с эталоном, по умолчанию с первым. В пределах %1$.1f dB уровни считаются выровненными.</string>
+    <string name="match_clear_all">Удалить все измерения</string>
+    <string name="match_no_readings">Измерений пока нет</string>
+    <string name="match_start_hint">Начните с Front L на 75 dB.</string>
+    <string name="match_reference">Эталон: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Снимите следующий канал.</string>
+    <string name="match_matched">Уровни выровнены: разброс %1$s dB</string>
+    <string name="match_matched_detail">Все измерения в пределах %1$.1f dB от эталона («%2$s»).</string>
+    <string name="match_spread">Разброс %1$s dB</string>
+    <string name="match_spread_louder">%1$s на %2$s dB громче, чем %3$s: измените уровень этого канала на %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s на %2$s dB тише, чем %3$s: измените уровень этого канала на %4$s dB.</string>
+    <string name="match_ref_short">эталон</string>
+    <string name="match_use_reference">Сделать «%1$s» эталоном</string>
+    <string name="match_delete">Удалить «%1$s»</string>
+    <string name="match_cancel">Отмена</string>
+    <string name="match_snack_deleted">Удалено: %1$s</string>
+    <string name="action_undo">Отменить</string>
+
+    <!-- Спектр -->
+    <string name="spectrum_collecting">Собирается первая секунда звука</string>
+    <string name="spectrum_levels">Уровни</string>
+    <string name="spectrum_difference">Разница</string>
+    <string name="spectrum_hold">Взять за эталон</string>
+    <string name="spectrum_hold_again">Заменить эталон</string>
+    <string name="spectrum_release">Отпустить</string>
+    <string name="spectrum_hint">Сравнивайте, а не оценивайте: зафиксируйте один динамик на розовом шуме, включите другой и переключитесь на режим «Разница». Выше 200 Hz столбики должны держаться в пределах нескольких dB. Полосы ниже %1$d Hz приглушены, потому что микрофон телефона там спадает.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, %4$s dB относительно эталона</string>
+    <string name="spectrum_content_desc">Третьоктавный спектр, от 25 Hz до 20 kHz</string>
+
+    <!-- Настройки -->
+    <string name="settings_measuring">Измерение</string>
+    <string name="settings_calibration">Калибровка</string>
+    <string name="settings_calibration_calibrated">Смещение %1$s dB, цель %2$s dB</string>
+    <string name="settings_calibration_nominal">Без калибровки, номинальное смещение</string>
+    <string name="action_open">Открыть</string>
+    <string name="settings_reading_length">Длительность измерения: %1$d с</string>
+    <string name="settings_reading_length_body">Сколько длится усреднение при измерении и калибровке. Чем дольше, тем устойчивее результат при шуме.</string>
+    <string name="settings_keep_screen_on">Не выключать экран</string>
+    <string name="settings_keep_screen_on_body">Пока открыт Pegel</string>
+    <string name="settings_microphone">Микрофон</string>
+    <string name="settings_mic_raw">Необработанный вход (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Распознавание речи</string>
+    <string name="settings_mic_default">Стандартный вход</string>
+    <string name="settings_mic_not_started">Не запущен</string>
+    <string name="settings_mic_raw_body">Без управления усилением и без фильтрации: лучшее, что может предложить телефон.</string>
+    <string name="settings_mic_voice_body">На этом входе Android требует отключить управление усилением и шумоподавление.</string>
+    <string name="settings_mic_default_body">Телефон может менять усиление. Сравнивайте измерения, сделанные подряд.</string>
+    <string name="settings_mic_not_started_body">Появляется, когда измеритель работает.</string>
+    <string name="settings_mic_effects">Отключено: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">Автоматическое усиление</string>
+    <string name="mic_effect_ns">Шумоподавление</string>
+    <string name="mic_effect_aec">Эхоподавление</string>
+    <string name="settings_matching">Выравнивание уровней в Hi-Fi-системе</string>
+    <string name="settings_matching_steps">1. Сначала запустите Audyssey (или коррекцию помещения в ресивере).\n2. Откалибруйте Pegel по тестовому сигналу ресивера при громкости 0 dB так, чтобы приложение показывало 75 dB.\n3. На экране «Уровни» снимите тестовый сигнал каждого канала с основного места прослушивания. Если отклонение больше 1 dB, измените уровень этого канала на показанную величину и снимите снова.\n4. Перед сравнением режимов прослушивания включите один и тот же розовый шум в каждом и выставьте громкость так, чтобы показания совпали; громче всегда звучит лучше.\n5. Сабвуферы: сравнивайте только уровни. Ниже примерно 80 Hz телефон не измерительный прибор.</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Свободное ПО (GPL-3.0). Частотная коррекция A, C и Z по IEC 61672-1, временная коррекция Fast и Slow, третьоктавные полосы по IEC 61260-1. Без разрешения на сеть: ничего не покидает телефон. Не является сертифицированным измерителем уровня звука.</string>
+
+    <!-- Всплывающие сообщения -->
+    <string name="msg_too_quiet">Слишком тихо для калибровки. Включите тестовый сигнал и повторите.</string>
+    <string name="msg_calibrated">Калибровка выполнена: сигнал теперь показывает %1$.1f dB</string>
+    <string name="msg_calibration_reset">Калибровка сброшена до номинального значения</string>
+    <string name="msg_held">Эталоном выбрано «%1$s»</string>
+
+    <!-- Названия каналов и режимов -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Кино</string>
+    <string name="preset_mode_tv">ТВ</string>
+    <string name="preset_mode_music">Музыка</string>
+    <string name="preset_mode_vinyl">Винил</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Измерение %1$d</string>
+</resources>

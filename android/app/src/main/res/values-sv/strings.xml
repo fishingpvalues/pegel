@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigering -->
+    <string name="nav_meter">Mätare</string>
+    <string name="nav_match">Matchning</string>
+    <string name="nav_spectrum">Spektrum</string>
+    <string name="nav_settings">Inställningar</string>
+
+    <!-- Mikrofonbehörighet -->
+    <string name="permission_title">Pegel mäter med mikrofonen</string>
+    <string name="permission_body">Ljudet analyseras live och kastas bort. Inget spelas in, sparas eller skickas: appen har ingen nätverksåtkomst.</string>
+    <string name="permission_blocked">Mikrofonen är blockerad för Pegel. Tillåt den under Behörigheter i appinställningarna.</string>
+    <string name="permission_open_settings">Öppna appinställningarna</string>
+    <string name="permission_allow">Tillåt mikrofon</string>
+
+    <!-- Mikrofonfel -->
+    <string name="error_mic_permission">Mikrofonbehörighet saknas</string>
+    <string name="error_mic_unavailable">Mikrofonen är inte tillgänglig</string>
+    <string name="error_mic_stopped">Mikrofonen levererar inte längre något ljud</string>
+    <string name="error_mic_with_hint">%1$s. En annan app använder kanske mikrofonen.</string>
+    <string name="action_try_again">Försök igen</string>
+
+    <!-- Mätare -->
+    <string name="meter_calibrate">Kalibrera</string>
+    <string name="meter_calibrated">Kalibrerad %1$s, offset %2$s dB</string>
+    <string name="meter_not_calibrated">Inte kalibrerad: värdena är relativa</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Min</string>
+    <string name="meter_stat_max">Max</string>
+    <string name="meter_reset_stats">Nollställ Leq, min och max</string>
+    <string name="meter_gauge_desc">%1$s decibel, %2$s</string>
+    <string name="meter_gauge_empty">Inget värde ännu</string>
+    <string name="meter_mic_raw">Råmikrofon, %1$d kHz, ingen bearbetning</string>
+    <string name="meter_mic_voice">Röstigenkänningsmikrofon, %1$d kHz: den här telefonen saknar rå insignal</string>
+    <string name="meter_mic_default">Standardmikrofon: telefonen kan justera förstärkningen, håll värdena relativa</string>
+    <string name="time_fast">snabb</string>
+    <string name="time_slow">långsam</string>
+    <string name="time_fast_label">Snabb</string>
+    <string name="time_slow_label">Långsam</string>
+
+    <!-- Kalibrering -->
+    <string name="calibration_title">Kalibrera mot en testton</string>
+    <string name="calibration_steps">1. Kör Audyssey och ställ sedan receivern på mastervolym 0 dB.\n2. Starta dess testton på Front L (Setup, Högtalare, Manuell inställning, Nivåer).\n3. Håll telefonen på din lyssningsplats i öronhöjd med mikrofonänden uppåt.</string>
+    <string name="calibration_target">Testtonen bör visa</string>
+    <string name="calibration_lower">Sänk målet med 0,5 dB</string>
+    <string name="calibration_raise">Höj målet med 0,5 dB</string>
+    <string name="calibration_measure">Mät %1$d s och kalibrera</string>
+    <string name="calibration_current_offset">Nuvarande offset %1$s dB</string>
+    <string name="calibration_nominal_suffix">(Androids nominella värde %1$s dB)</string>
+    <string name="calibration_fine_tune">Finjustera</string>
+    <string name="calibration_offset_minus">Offset minus 0,1 dB</string>
+    <string name="calibration_offset_plus">Offset plus 0,1 dB</string>
+    <string name="action_reset">Återställ</string>
+    <string name="calibration_hint">Kalibreringen förskjuter alla värden lika mycket. Skillnader mellan mätningar, som nivåmatchningen bygger på, stämmer ändå. En telefonmikrofon är inte tillförlitlig under cirka 80 Hz.</string>
+
+    <!-- Nivåmatchning -->
+    <string name="match_label">Namn på mätningen</string>
+    <string name="match_measuring">Mäter %1$s, håll still</string>
+    <string name="match_capture">Mät %1$s (%2$d s)</string>
+    <string name="match_empty_hint">Spela testtonen på en kanal och mät den. Varje ny mätning jämförs med den fästa mätningen, som standard den första. Inom %1$.1f dB räknas som matchat.</string>
+    <string name="match_clear_all">Rensa alla mätningar</string>
+    <string name="match_no_readings">Inga mätningar ännu</string>
+    <string name="match_start_hint">Börja med Front L på 75 dB.</string>
+    <string name="match_reference">Referens: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Mät nästa kanal.</string>
+    <string name="match_matched">Matchat inom %1$s dB</string>
+    <string name="match_matched_detail">Alla mätningar avviker högst %1$.1f dB från %2$s.</string>
+    <string name="match_spread">Spridning %1$s dB</string>
+    <string name="match_spread_louder">%1$s är %2$s dB högre än %3$s: ändra kanalnivån med %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s är %2$s dB lägre än %3$s: ändra kanalnivån med %4$s dB.</string>
+    <string name="match_ref_short">ref</string>
+    <string name="match_use_reference">Använd %1$s som referens</string>
+    <string name="match_delete">Ta bort %1$s</string>
+    <string name="match_cancel">Avbryt</string>
+    <string name="match_snack_deleted">%1$s borttagen</string>
+    <string name="action_undo">Ångra</string>
+
+    <!-- Spektrum -->
+    <string name="spectrum_collecting">Samlar in ljudets första sekund</string>
+    <string name="spectrum_levels">Nivåer</string>
+    <string name="spectrum_difference">Skillnad</string>
+    <string name="spectrum_hold">Håll som referens</string>
+    <string name="spectrum_hold_again">Ersätt referens</string>
+    <string name="spectrum_release">Släpp</string>
+    <string name="spectrum_hint">Använd det för att jämföra, inte för att döma: spela rosa brus genom en högtalare och håll den som referens, spela sedan den andra och växla till Skillnad. Över 200 Hz bör staplarna ligga inom några dB. Band under %1$d Hz är blekare eftersom en telefonmikrofon faller av där.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, %4$s dB mot referensen</string>
+    <string name="spectrum_content_desc">Tredjedelsoktavspektrum, 25 Hz till 20 kHz</string>
+
+    <!-- Inställningar -->
+    <string name="settings_measuring">Mätning</string>
+    <string name="settings_calibration">Kalibrering</string>
+    <string name="settings_calibration_calibrated">Offset %1$s dB, mål %2$s dB</string>
+    <string name="settings_calibration_nominal">Inte kalibrerad, nominell offset</string>
+    <string name="action_open">Öppna</string>
+    <string name="settings_reading_length">Mättid: %1$d s</string>
+    <string name="settings_reading_length_body">Hur länge en mätning eller kalibrering medelvärdesbildas. Längre tid är stabilare vid brus.</string>
+    <string name="settings_keep_screen_on">Håll skärmen påslagen</string>
+    <string name="settings_keep_screen_on_body">Medan Pegel är öppen</string>
+    <string name="settings_microphone">Mikrofon</string>
+    <string name="settings_mic_raw">Rå insignal (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Röstigenkänning</string>
+    <string name="settings_mic_default">Standard</string>
+    <string name="settings_mic_not_started">Inte startad</string>
+    <string name="settings_mic_raw_body">Ingen förstärkningsreglering och inga filter: det bästa en telefon erbjuder.</string>
+    <string name="settings_mic_voice_body">Android kräver att förstärkningsreglering och brusreducering är avstängda på den här ingången.</string>
+    <string name="settings_mic_default_body">Telefonen kan ändra förstärkningen. Jämför mätningar som gjorts tätt inpå varandra.</string>
+    <string name="settings_mic_not_started_body">Öppnas när mätaren är igång.</string>
+    <string name="settings_mic_effects">Avstängt: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">automatisk förstärkningsreglering</string>
+    <string name="mic_effect_ns">brusreducering</string>
+    <string name="mic_effect_aec">ekosläckning</string>
+    <string name="settings_matching">Matcha en hifi-anläggning</string>
+    <string name="settings_matching_steps">1. Kör Audyssey (eller receiverns rumskorrigering) först.\n2. Kalibrera Pegel mot receiverns testton på mastervolym 0 dB: 75 dB.\n3. Mät varje kanals testton från lyssningsplatsen under Matchning. Är det mer än 1 dB fel: ändra kanalnivån med det visade värdet och mät igen.\n4. Innan du jämför ljudlägen: spela samma rosa brus i varje läge och ställ volymen så att värdena blir lika; högre låter alltid bättre.\n5. Subwoofers: jämför bara nivåer. Under cirka 80 Hz är en telefon inget mätinstrument.</string>
+    <string name="settings_about">Om</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Fri programvara (GPL-3.0). A-, C- och Z-vägning enligt IEC 61672-1, tidsvägning Fast och Slow, tredjedelsoktavband enligt IEC 61260-1. Ingen nätverksbehörighet: inget lämnar telefonen. Inte en certifierad ljudnivåmätare.</string>
+
+    <!-- Engångsmeddelanden -->
+    <string name="msg_too_quiet">För tyst för att kalibrera. Spela testtonen och försök igen.</string>
+    <string name="msg_calibrated">Kalibrerad: tonen visar nu %1$.1f dB</string>
+    <string name="msg_calibration_reset">Kalibreringen återställd till det nominella värdet</string>
+    <string name="msg_held">Höll \"%1$s\" som referens</string>
+
+    <!-- Förinställda mätnamn -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Film</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">Musik</string>
+    <string name="preset_mode_vinyl">Vinyl</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Mätning %1$d</string>
+</resources>

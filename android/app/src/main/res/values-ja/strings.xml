@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ナビゲーション -->
+    <string name="nav_meter">メーター</string>
+    <string name="nav_match">レベル合わせ</string>
+    <string name="nav_spectrum">スペクトラム</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- マイクの権限 -->
+    <string name="permission_title">Pegelはマイクで測定します</string>
+    <string name="permission_body">音はその場で解析され、すぐに破棄されます。録音・保存・送信は一切ありません。このアプリにはネットワークアクセスがありません。</string>
+    <string name="permission_blocked">Pegelのマイクがブロックされています。アプリ設定の「権限」で許可してください。</string>
+    <string name="permission_open_settings">アプリの設定を開く</string>
+    <string name="permission_allow">マイクを許可</string>
+
+    <!-- マイクのエラー -->
+    <string name="error_mic_permission">マイクの権限がありません</string>
+    <string name="error_mic_unavailable">マイクを利用できません</string>
+    <string name="error_mic_stopped">マイクからの音声入力が止まりました</string>
+    <string name="error_mic_with_hint">%1$s。別のアプリがマイクを使用している可能性があります。</string>
+    <string name="action_try_again">再試行</string>
+
+    <!-- メーター -->
+    <string name="meter_calibrate">キャリブレーション</string>
+    <string name="meter_calibrated">%1$sにキャリブレーション済み、オフセット%2$s dB</string>
+    <string name="meter_not_calibrated">未キャリブレーション: 表示値は相対値です</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">最小</string>
+    <string name="meter_stat_max">最大</string>
+    <string name="meter_reset_stats">Leq・最小・最大をリセット</string>
+    <string name="meter_gauge_desc">%1$sデシベル、%2$s</string>
+    <string name="meter_gauge_empty">まだ測定値がありません</string>
+    <string name="meter_mic_raw">未加工のマイク入力、%1$d kHz、処理なし</string>
+    <string name="meter_mic_voice">音声認識用マイク、%1$d kHz: このスマートフォンには未加工の入力がありません</string>
+    <string name="meter_mic_default">標準マイク: スマートフォンがゲインを調整する場合があり、表示値は相対値です</string>
+    <string name="time_fast">高速</string>
+    <string name="time_slow">低速</string>
+    <string name="time_fast_label">高速</string>
+    <string name="time_slow_label">低速</string>
+
+    <!-- キャリブレーション -->
+    <string name="calibration_title">テストトーンでキャリブレーション</string>
+    <string name="calibration_steps">1. Audysseyを実行し、レシーバーのマスターボリュームを0 dBにします。\n2. フロントLのテストトーンを開始します（セットアップ、スピーカー、マニュアルセットアップ、レベル）。\n3. スマートフォンをリスニング位置で耳の高さに保ち、マイク側を上に向けます。</string>
+    <string name="calibration_target">トーンの目標値</string>
+    <string name="calibration_lower">目標値を0.5 dB下げる</string>
+    <string name="calibration_raise">目標値を0.5 dB上げる</string>
+    <string name="calibration_measure">%1$d秒測定してキャリブレーション</string>
+    <string name="calibration_current_offset">現在のオフセット %1$s dB</string>
+    <string name="calibration_nominal_suffix">（Androidの公称値 %1$s dB）</string>
+    <string name="calibration_fine_tune">微調整</string>
+    <string name="calibration_offset_minus">オフセット -0.1 dB</string>
+    <string name="calibration_offset_plus">オフセット +0.1 dB</string>
+    <string name="action_reset">リセット</string>
+    <string name="calibration_hint">キャリブレーションはすべての測定値を同じ量だけずらします。レベル合わせで使う測定値どうしの差は、キャリブレーションなしでも正しい値です。スマートフォンのマイクは約80 Hz以下では信頼できません。</string>
+
+    <!-- レベル合わせ -->
+    <string name="match_label">この測定の名前</string>
+    <string name="match_measuring">%1$sを測定中です。動かさないでください</string>
+    <string name="match_capture">%1$sを測定（%2$d秒）</string>
+    <string name="match_empty_hint">いずれかのチャンネルでテストトーンを再生して測定します。以降の測定値は固定した測定値と比較され、既定では最初の測定値が基準になります。%1$.1f dB以内なら一致とみなします。</string>
+    <string name="match_clear_all">すべての測定値を消去</string>
+    <string name="match_no_readings">まだ測定値がありません</string>
+    <string name="match_start_hint">まずフロントLを75 dBで測定してください。</string>
+    <string name="match_reference">基準: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s。次のチャンネルを測定してください。</string>
+    <string name="match_matched">%1$s dB以内で一致</string>
+    <string name="match_matched_detail">すべての測定値が%2$sから%1$.1f dB以内にあります。</string>
+    <string name="match_spread">ばらつき %1$s dB</string>
+    <string name="match_spread_louder">%1$sは%3$sより%2$s dB大きくなっています。チャンネルレベルを%4$s dB変更してください。</string>
+    <string name="match_spread_quieter">%1$sは%3$sより%2$s dB小さくなっています。チャンネルレベルを%4$s dB変更してください。</string>
+    <string name="match_ref_short">基準</string>
+    <string name="match_use_reference">%1$sを基準にする</string>
+    <string name="match_delete">%1$sを削除</string>
+    <string name="match_cancel">キャンセル</string>
+    <string name="match_snack_deleted">%1$sを削除しました</string>
+    <string name="action_undo">元に戻す</string>
+
+    <!-- スペクトラム -->
+    <string name="spectrum_collecting">最初の1秒間の音を収集しています</string>
+    <string name="spectrum_levels">レベル</string>
+    <string name="spectrum_difference">差分</string>
+    <string name="spectrum_hold">基準として固定</string>
+    <string name="spectrum_hold_again">もう一度固定</string>
+    <string name="spectrum_release">解除</string>
+    <string name="spectrum_hint">判断ではなく比較に使います。一方のスピーカーでピンクノイズを再生して固定し、もう一方を再生して「差分」に切り替えます。200 Hz以上ではバーが数dB以内に収まるはずです。%1$d Hz未満の帯域は薄く表示されます。スマートフォンのマイクはその付近で減衰するためです。</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s、固定した基準との差 %4$s dB</string>
+    <string name="spectrum_content_desc">1/3オクターブスペクトラム、25 Hz〜20 kHz</string>
+
+    <!-- 設定 -->
+    <string name="settings_measuring">測定</string>
+    <string name="settings_calibration">キャリブレーション</string>
+    <string name="settings_calibration_calibrated">オフセット %1$s dB、目標 %2$s dB</string>
+    <string name="settings_calibration_nominal">未キャリブレーション、公称オフセット</string>
+    <string name="action_open">開く</string>
+    <string name="settings_reading_length">測定時間: %1$d秒</string>
+    <string name="settings_reading_length_body">1回の測定やキャリブレーションで平均する時間です。長いほどノイズがあっても安定します。</string>
+    <string name="settings_keep_screen_on">画面をオンのままにする</string>
+    <string name="settings_keep_screen_on_body">Pegelを開いている間</string>
+    <string name="settings_microphone">マイク</string>
+    <string name="settings_mic_raw">未加工入力（UNPROCESSED）</string>
+    <string name="settings_mic_voice">音声認識入力</string>
+    <string name="settings_mic_default">標準入力</string>
+    <string name="settings_mic_not_started">未開始</string>
+    <string name="settings_mic_raw_body">ゲイン調整もフィルターもありません。スマートフォンで得られる最良の入力です。</string>
+    <string name="settings_mic_voice_body">Androidではこの入力でゲイン調整とノイズ低減をオフにする必要があります。</string>
+    <string name="settings_mic_default_body">スマートフォンがゲインを変更する場合があります。短い間隔で測定した値を比較してください。</string>
+    <string name="settings_mic_not_started_body">メーターが動作しているときに開きます。</string>
+    <string name="settings_mic_effects">オフ: %1$s。</string>
+    <string name="settings_mic_sample_rate">%1$d Hz。</string>
+    <string name="mic_effect_agc">自動ゲイン調整</string>
+    <string name="mic_effect_ns">ノイズサプレッサー</string>
+    <string name="mic_effect_aec">エコーキャンセラー</string>
+    <string name="settings_matching">ハイファイシステムのレベル合わせ</string>
+    <string name="settings_matching_steps">1. まずAudyssey（またはレシーバーのルーム補正）を実行します。\n2. Pegelを、マスター0 dBに設定したレシーバーのテストトーンにキャリブレーションします（75 dB）。\n3. レベル合わせで、各チャンネルのテストトーンをメインのリスニング位置から測定します。1 dBを超えてずれている場合は、表示された量だけそのチャンネルレベルを変更し、もう一度測定します。\n4. リスニングモードを比較する前に、各モードで同じピンクノイズを再生し、同じ値になるように音量を設定します。大きい音ほど良く聞こえるためです。\n5. サブウーファーはレベルだけを比較します。約80 Hz以下ではスマートフォンは測定器になりません。</string>
+    <string name="settings_about">アプリについて</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">フリーソフトウェア（GPL-3.0）。A・C・Z特性（IEC 61672-1）、高速・低速の時間重み付け、1/3オクターブ帯域（IEC 61260-1）に準拠しています。ネットワーク権限はなく、このスマートフォンから何も送信されません。認証された騒音計ではありません。</string>
+
+    <!-- ワンショットメッセージ -->
+    <string name="msg_too_quiet">音が小さすぎてキャリブレーションできません。テストトーンを再生して、もう一度お試しください。</string>
+    <string name="msg_calibrated">キャリブレーション完了: トーンは%1$.1f dBを示しています</string>
+    <string name="msg_calibration_reset">キャリブレーションを公称値に戻しました</string>
+    <string name="msg_held">\"%1$s\"を基準として固定しました</string>
+
+    <!-- プリセットの測定名 -->
+    <string name="preset_channel_front_l">フロントL</string>
+    <string name="preset_channel_center">センター</string>
+    <string name="preset_channel_front_r">フロントR</string>
+    <string name="preset_channel_surround_r">サラウンドR</string>
+    <string name="preset_channel_surround_l">サラウンドL</string>
+    <string name="preset_channel_sub_1">サブ1</string>
+    <string name="preset_channel_sub_2">サブ2</string>
+    <string name="preset_mode_film">映画</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">音楽</string>
+    <string name="preset_mode_vinyl">レコード</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">測定 %1$d</string>
+</resources>

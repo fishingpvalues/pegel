@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- التنقل -->
+    <string name="nav_meter">المقياس</string>
+    <string name="nav_match">المطابقة</string>
+    <string name="nav_spectrum">الطيف</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- إذن الميكروفون -->
+    <string name="permission_title">يقيس Pegel باستخدام الميكروفون</string>
+    <string name="permission_body">يُحلَّل الصوت مباشرةً ثم يُتخلَّص منه. لا يُسجَّل أو يُخزَّن أو يُرسَل أي شيء: التطبيق لا يملك وصولًا إلى الشبكة.</string>
+    <string name="permission_blocked">تم حجب الميكروفون عن Pegel. اسمح به من الأذونات في إعدادات التطبيق.</string>
+    <string name="permission_open_settings">فتح إعدادات التطبيق</string>
+    <string name="permission_allow">السماح بالميكروفون</string>
+
+    <!-- أخطاء الميكروفون -->
+    <string name="error_mic_permission">إذن الميكروفون غير ممنوح</string>
+    <string name="error_mic_unavailable">الميكروفون غير متاح</string>
+    <string name="error_mic_stopped">توقف الميكروفون عن إرسال الصوت</string>
+    <string name="error_mic_with_hint">%1$s. قد يستخدم تطبيق آخر الميكروفون.</string>
+    <string name="action_try_again">إعادة المحاولة</string>
+
+    <!-- المقياس -->
+    <string name="meter_calibrate">معايرة</string>
+    <string name="meter_calibrated">تمت المعايرة في %1$s، الإزاحة %2$s dB</string>
+    <string name="meter_not_calibrated">غير معاير: القراءات نسبية</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">الأدنى</string>
+    <string name="meter_stat_max">الأعلى</string>
+    <string name="meter_reset_stats">إعادة ضبط Leq والأدنى والأعلى</string>
+    <string name="meter_gauge_desc">%1$s ديسيبل، %2$s</string>
+    <string name="meter_gauge_empty">لا توجد قراءة بعد</string>
+    <string name="meter_mic_raw">ميكروفون خام، %1$d kHz، بلا معالجة</string>
+    <string name="meter_mic_voice">ميكروفون التعرف على الصوت، %1$d kHz: لا يوفر هذا الهاتف إدخالًا خامًا</string>
+    <string name="meter_mic_default">ميكروفون قياسي: قد يعدّل الهاتف الكسب، فاعتبر القراءات نسبية</string>
+    <string name="time_fast">سريع</string>
+    <string name="time_slow">بطيء</string>
+    <string name="time_fast_label">سريع</string>
+    <string name="time_slow_label">بطيء</string>
+
+    <!-- المعايرة -->
+    <string name="calibration_title">المعايرة باستخدام نغمة اختبار</string>
+    <string name="calibration_steps">1. شغّل Audyssey أولًا، ثم اضبط مستوى الصوت الرئيسي في جهاز الاستقبال على 0 dB.\n2. شغّل نغمة الاختبار على Front L (الإعداد، مكبرات الصوت، الإعداد اليدوي، المستويات).\n3. ضع الهاتف في موضع الاستماع على ارتفاع الأذن، والميكروفون إلى أعلى.</string>
+    <string name="calibration_target">يجب أن تعرض النغمة</string>
+    <string name="calibration_lower">خفض الهدف بمقدار 0.5 dB</string>
+    <string name="calibration_raise">رفع الهدف بمقدار 0.5 dB</string>
+    <string name="calibration_measure">قياس %1$d ث والمعايرة</string>
+    <string name="calibration_current_offset">الإزاحة الحالية %1$s dB</string>
+    <string name="calibration_nominal_suffix">(القيمة الاسمية في Android %1$s dB)</string>
+    <string name="calibration_fine_tune">ضبط دقيق</string>
+    <string name="calibration_offset_minus">خفض الإزاحة بمقدار 0.1 dB</string>
+    <string name="calibration_offset_plus">رفع الإزاحة بمقدار 0.1 dB</string>
+    <string name="action_reset">إعادة ضبط</string>
+    <string name="calibration_hint">تُزيح المعايرة كل قراءة بالمقدار نفسه. الاختلافات بين القراءات، وهي ما تعتمد عليه مطابقة المستوى، صحيحة من دونها. ميكروفون الهاتف غير موثوق تحت 80 Hz تقريبًا.</string>
+
+    <!-- مطابقة المستوى -->
+    <string name="match_label">اسم هذه القراءة</string>
+    <string name="match_measuring">جارٍ قياس %1$s، يُرجى إبقاء الهاتف ثابتًا</string>
+    <string name="match_capture">التقاط %1$s (%2$d ث)</string>
+    <string name="match_empty_hint">شغّل نغمة الاختبار على قناة واحدة والتقطها. تُقارَن كل قراءة تالية بالقراءة المثبتة، وهي الأولى افتراضيًا. يُعدّ الاختلاف ضمن %1$.1f dB مطابقة.</string>
+    <string name="match_clear_all">مسح كل القراءات</string>
+    <string name="match_no_readings">لا توجد قراءات بعد</string>
+    <string name="match_start_hint">ابدأ بـ Front L عند 75 dB.</string>
+    <string name="match_reference">المرجع: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. التقط القناة التالية.</string>
+    <string name="match_matched">مطابقة ضمن %1$s dB</string>
+    <string name="match_matched_detail">كل قراءة ضمن %1$.1f dB من %2$s.</string>
+    <string name="match_spread">المدى %1$s dB</string>
+    <string name="match_spread_louder">%1$s أعلى من %3$s بمقدار %2$s dB: غيّر مستوى تلك القناة بمقدار %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s أخفض من %3$s بمقدار %2$s dB: غيّر مستوى تلك القناة بمقدار %4$s dB.</string>
+    <string name="match_ref_short">مرجع</string>
+    <string name="match_use_reference">استخدام %1$s كمرجع</string>
+    <string name="match_delete">حذف %1$s</string>
+    <string name="match_cancel">إلغاء</string>
+    <string name="match_snack_deleted">تم حذف %1$s</string>
+    <string name="action_undo">تراجع</string>
+
+    <!-- الطيف -->
+    <string name="spectrum_collecting">جارٍ جمع الثانية الأولى من الصوت</string>
+    <string name="spectrum_levels">المستويات</string>
+    <string name="spectrum_difference">الفرق</string>
+    <string name="spectrum_hold">تثبيت كمرجع</string>
+    <string name="spectrum_hold_again">تثبيت مرة أخرى</string>
+    <string name="spectrum_release">تحرير</string>
+    <string name="spectrum_hint">استخدمه للمقارنة لا للحكم: ثبّت مكبر صوت واحد مع الضوضاء الوردية، ثم شغّل الآخر وانتقل إلى الفرق. فوق 200 Hz ينبغي أن تبقى الأعمدة ضمن بضعة dB. النطاقات دون %1$d Hz باهتة لأن ميكروفون الهاتف يضعف عندها.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s، بفارق %4$s dB عن المرجع المثبت</string>
+    <string name="spectrum_content_desc">طيف ثلث أوكتاف، من 25 Hz إلى 20 kHz</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_measuring">القياس</string>
+    <string name="settings_calibration">المعايرة</string>
+    <string name="settings_calibration_calibrated">الإزاحة %1$s dB، الهدف %2$s dB</string>
+    <string name="settings_calibration_nominal">غير معاير، إزاحة اسمية</string>
+    <string name="action_open">فتح</string>
+    <string name="settings_reading_length">مدة القراءة: %1$d ث</string>
+    <string name="settings_reading_length_body">المدة التي يُحسب خلالها متوسط الالتقاط أو المعايرة. المدة الأطول أكثر ثباتًا مع الضوضاء.</string>
+    <string name="settings_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
+    <string name="settings_keep_screen_on_body">طالما أن Pegel مفتوح</string>
+    <string name="settings_microphone">الميكروفون</string>
+    <string name="settings_mic_raw">إدخال خام (UNPROCESSED)</string>
+    <string name="settings_mic_voice">إدخال التعرف على الصوت</string>
+    <string name="settings_mic_default">إدخال قياسي</string>
+    <string name="settings_mic_not_started">لم يبدأ</string>
+    <string name="settings_mic_raw_body">بلا تحكم في الكسب ولا تصفية: أفضل ما يقدمه الهاتف.</string>
+    <string name="settings_mic_voice_body">يشترط Android إيقاف التحكم في الكسب وتقليل الضوضاء في هذا الإدخال.</string>
+    <string name="settings_mic_default_body">قد يغيّر الهاتف الكسب. قارن القراءات المأخوذة في أوقات متقاربة.</string>
+    <string name="settings_mic_not_started_body">يُفتح عند تشغيل المقياس.</string>
+    <string name="settings_mic_effects">متوقف: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">التحكم التلقائي في الكسب</string>
+    <string name="mic_effect_ns">كاتم الضوضاء</string>
+    <string name="mic_effect_aec">مانع الصدى</string>
+    <string name="settings_matching">مطابقة نظام صوتي</string>
+    <string name="settings_matching_steps">1. شغّل Audyssey (أو تصحيح الغرفة في جهاز الاستقبال) أولًا.\n2. عاير Pegel على نغمة الاختبار في جهاز الاستقبال عند مستوى رئيسي 0 dB: 75 dB.\n3. في مطابقة المستوى، التقط نغمة اختبار كل قناة من موضع الاستماع الرئيسي. أي فارق يزيد على 1 dB: غيّر مستوى تلك القناة بالمقدار المعروض ثم التقط مرة أخرى.\n4. قبل مقارنة أنماط الاستماع، شغّل الضوضاء الوردية نفسها في كل نمط واضبط مستوى الصوت بحيث تتساوى القراءات؛ فالأعلى صوتًا يبدو دائمًا أفضل.\n5. مكبرات الصوت الفرعية: قارن المستويات فقط. تحت 80 Hz تقريبًا لا يكون الهاتف أداة قياس.</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">برنامج حر (GPL-3.0). ترجيح A وC وZ وفق IEC 61672-1، والترجيح الزمني السريع والبطيء، ونطاقات ثلث أوكتاف وفق IEC 61260-1. لا إذن للشبكة: لا شيء يغادر هذا الهاتف. ليس مقياسًا معتمدًا لمستوى الصوت.</string>
+
+    <!-- رسائل لمرة واحدة -->
+    <string name="msg_too_quiet">الصوت منخفض جدًا للمعايرة. شغّل نغمة الاختبار وحاول مرة أخرى.</string>
+    <string name="msg_calibrated">تمت المعايرة: تعرض النغمة الآن %1$.1f dB</string>
+    <string name="msg_calibration_reset">أُعيد ضبط المعايرة إلى القيمة الاسمية</string>
+    <string name="msg_held">تم تثبيت «%1$s» كمرجع</string>
+
+    <!-- أسماء القراءات الجاهزة -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">فيلم</string>
+    <string name="preset_mode_tv">تلفزيون</string>
+    <string name="preset_mode_music">موسيقى</string>
+    <string name="preset_mode_vinyl">فينيل</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">القراءة %1$d</string>
+</resources>

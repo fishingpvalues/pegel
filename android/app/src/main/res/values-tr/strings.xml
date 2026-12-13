@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gezinme -->
+    <string name="nav_meter">Ölçer</string>
+    <string name="nav_match">Eşleme</string>
+    <string name="nav_spectrum">Spektrum</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Mikrofon izni -->
+    <string name="permission_title">Pegel mikrofonla ölçüm yapar</string>
+    <string name="permission_body">Ses canlı olarak analiz edilir ve hemen atılır. Hiçbir şey kaydedilmez, saklanmaz veya gönderilmez: uygulamanın ağ erişimi yoktur.</string>
+    <string name="permission_blocked">Pegel için mikrofon erişimi engellenmiş. Uygulama ayarlarındaki İzinler bölümünden izin verin.</string>
+    <string name="permission_open_settings">Uygulama ayarlarını açın</string>
+    <string name="permission_allow">Mikrofona izin verin</string>
+
+    <!-- Mikrofon hataları -->
+    <string name="error_mic_permission">Mikrofon izni yok</string>
+    <string name="error_mic_unavailable">Mikrofon kullanılamıyor</string>
+    <string name="error_mic_stopped">Mikrofon artık ses iletmiyor</string>
+    <string name="error_mic_with_hint">%1$s. Mikrofonu başka bir uygulama kullanıyor olabilir.</string>
+    <string name="action_try_again">Tekrar deneyin</string>
+
+    <!-- Ölçer -->
+    <string name="meter_calibrate">Kalibre edin</string>
+    <string name="meter_calibrated">Kalibre edildi: %1$s, sapma %2$s dB</string>
+    <string name="meter_not_calibrated">Kalibre değil: değerler göreli</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Min</string>
+    <string name="meter_stat_max">Maks</string>
+    <string name="meter_reset_stats">Leq, min ve maks değerlerini sıfırlayın</string>
+    <string name="meter_gauge_desc">%1$s desibel, %2$s</string>
+    <string name="meter_gauge_empty">Henüz okuma yok</string>
+    <string name="meter_mic_raw">Ham mikrofon, %1$d kHz, işleme yok</string>
+    <string name="meter_mic_voice">Konuşma tanıma mikrofonu, %1$d kHz: bu telefonda ham giriş yok</string>
+    <string name="meter_mic_default">Standart mikrofon: telefon kazancı değiştirebilir, değerler göreli kalır</string>
+    <string name="time_fast">hızlı</string>
+    <string name="time_slow">yavaş</string>
+    <string name="time_fast_label">Hızlı</string>
+    <string name="time_slow_label">Yavaş</string>
+
+    <!-- Kalibrasyon -->
+    <string name="calibration_title">Test sinyaliyle kalibre edin</string>
+    <string name="calibration_steps">1. Önce Audyssey kalibrasyonunu çalıştırın, ardından alıcının ana ses düzeyini 0 dB yapın.\n2. Test sinyalini Front L kanalında başlatın (Kurulum, Hoparlörler, Manuel Kurulum, Seviyeler).\n3. Telefonu dinleme koltuğunuzda kulak hizasında, mikrofon ucu yukarı bakacak şekilde tutun.</string>
+    <string name="calibration_target">Sinyal şunu göstermeli</string>
+    <string name="calibration_lower">Hedefi 0,5 dB düşürün</string>
+    <string name="calibration_raise">Hedefi 0,5 dB yükseltin</string>
+    <string name="calibration_measure">%1$d sn ölçün ve kalibre edin</string>
+    <string name="calibration_current_offset">Geçerli sapma %1$s dB</string>
+    <string name="calibration_nominal_suffix">(Android nominal değeri: %1$s dB)</string>
+    <string name="calibration_fine_tune">İnce ayar</string>
+    <string name="calibration_offset_minus">Sapma eksi 0,1 dB</string>
+    <string name="calibration_offset_plus">Sapma artı 0,1 dB</string>
+    <string name="action_reset">Sıfırlayın</string>
+    <string name="calibration_hint">Kalibrasyon her okumayı aynı miktarda kaydırır. Seviye eşlemede kullanılan okumalar arasındaki farklar kalibrasyon olmadan da doğrudur. Telefon mikrofonu yaklaşık 80 Hz altında güvenilir değildir.</string>
+
+    <!-- Seviye eşleme -->
+    <string name="match_label">Bu okumanın adı</string>
+    <string name="match_measuring">%1$s ölçülüyor, kıpırdamayın</string>
+    <string name="match_capture">%1$s ölçümünü alın (%2$d sn)</string>
+    <string name="match_empty_hint">Test sinyalini bir kanalda çalın ve ölçün. Sonraki her okuma sabitlenen okumayla karşılaştırılır; varsayılan olarak ilkiyle. %1$.1f dB içindeki fark eşleşmiş sayılır.</string>
+    <string name="match_clear_all">Tüm okumaları silin</string>
+    <string name="match_no_readings">Henüz okuma yok</string>
+    <string name="match_start_hint">75 dB seviyesinde Front L ile başlayın.</string>
+    <string name="match_reference">Referans: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Sıradaki kanalı ölçün.</string>
+    <string name="match_matched">%1$s dB içinde eşleşti</string>
+    <string name="match_matched_detail">Tüm okumalar %1$.1f dB içinde %2$s değeriyle uyumlu.</string>
+    <string name="match_spread">Fark %1$s dB</string>
+    <string name="match_spread_louder">%1$s, %2$s dB daha yüksek (%3$s kanalına göre): o kanalın seviyesini %4$s dB değiştirin.</string>
+    <string name="match_spread_quieter">%1$s, %2$s dB daha düşük (%3$s kanalına göre): o kanalın seviyesini %4$s dB değiştirin.</string>
+    <string name="match_ref_short">ref</string>
+    <string name="match_use_reference">%1$s öğesini referans yapın</string>
+    <string name="match_delete">%1$s öğesini silin</string>
+    <string name="match_cancel">İptal</string>
+    <string name="match_snack_deleted">%1$s silindi</string>
+    <string name="action_undo">Geri alın</string>
+
+    <!-- Spektrum -->
+    <string name="spectrum_collecting">Sesin ilk saniyesi toplanıyor</string>
+    <string name="spectrum_levels">Seviyeler</string>
+    <string name="spectrum_difference">Fark</string>
+    <string name="spectrum_hold">Referans alın</string>
+    <string name="spectrum_hold_again">Yeniden alın</string>
+    <string name="spectrum_release">Bırakın</string>
+    <string name="spectrum_hint">Karşılaştırmak için kullanın, yargılamak için değil: bir hoparlörü pembe gürültü çalarken sabitleyin, diğerini çalın ve Fark görünümüne geçin. 200 Hz üzerinde çubuklar birkaç dB içinde kalmalı. %1$d Hz altındaki bantlar soluk gösterilir, çünkü telefon mikrofonu orada düşer.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, tutulan referansa göre %4$s dB</string>
+    <string name="spectrum_content_desc">Üçte bir oktav spektrum, 25 Hz - 20 kHz</string>
+
+    <!-- Ayarlar -->
+    <string name="settings_measuring">Ölçüm</string>
+    <string name="settings_calibration">Kalibrasyon</string>
+    <string name="settings_calibration_calibrated">Sapma %1$s dB, hedef %2$s dB</string>
+    <string name="settings_calibration_nominal">Kalibre değil, nominal sapma</string>
+    <string name="action_open">Açın</string>
+    <string name="settings_reading_length">Okuma süresi: %1$d sn</string>
+    <string name="settings_reading_length_body">Bir ölçümün veya kalibrasyonun ne kadar süre ortalamasının alınacağı. Daha uzun süre, gürültüde daha kararlıdır.</string>
+    <string name="settings_keep_screen_on">Ekranı açık tutun</string>
+    <string name="settings_keep_screen_on_body">Pegel açıkken</string>
+    <string name="settings_microphone">Mikrofon</string>
+    <string name="settings_mic_raw">Ham giriş (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Konuşma tanıma girişi</string>
+    <string name="settings_mic_default">Standart giriş</string>
+    <string name="settings_mic_not_started">Başlatılmadı</string>
+    <string name="settings_mic_raw_body">Kazanç kontrolü ve filtreleme yok: bir telefonun sunabildiği en iyisi.</string>
+    <string name="settings_mic_voice_body">Android bu girişte kazanç kontrolünün ve gürültü azaltmanın kapalı olmasını ister.</string>
+    <string name="settings_mic_default_body">Telefon kazancı değiştirebilir. Birbirine yakın zamanlarda alınan okumaları karşılaştırın.</string>
+    <string name="settings_mic_not_started_body">Ölçer çalışırken açılır.</string>
+    <string name="settings_mic_effects">Kapalı: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">Otomatik kazanç kontrolü</string>
+    <string name="mic_effect_ns">Gürültü azaltma</string>
+    <string name="mic_effect_aec">Yankı giderici</string>
+    <string name="settings_matching">Hi-Fi sistemde seviye eşleme</string>
+    <string name="settings_matching_steps">1. Önce Audyssey kalibrasyonunu (veya alıcının oda düzeltmesini) çalıştırın.\n2. Pegel uygulamasını alıcının test sinyaliyle, ana ses düzeyi 0 dB iken 75 dB gösterecek şekilde kalibre edin.\n3. Eşleme ekranında her kanalın test sinyalini ana dinleme noktasından ölçün. 1 dB üzerinde sapma varsa o kanalın seviyesini gösterilen miktarda değiştirin ve yeniden ölçün.\n4. Dinleme modlarını karşılaştırmadan önce her modda aynı pembe gürültüyü çalın ve ses düzeyini okumalar aynı olacak şekilde ayarlayın; daha yüksek ses her zaman daha iyi gelir.\n5. Subwooferlar: yalnızca seviyeleri karşılaştırın. Yaklaşık 80 Hz altında telefon bir ölçüm cihazı değildir.</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Özgür yazılım (GPL-3.0). IEC 61672-1 uyarınca A, C ve Z frekans ağırlıklandırma, Fast ve Slow zaman ağırlıklandırma; IEC 61260-1 uyarınca üçte bir oktav bantlar. Ağ izni yok: hiçbir şey bu telefondan çıkmaz. Sertifikalı bir ses seviyesi ölçer değildir.</string>
+
+    <!-- Tek seferlik mesajlar -->
+    <string name="msg_too_quiet">Kalibrasyon için çok sessiz. Test sinyalini çalın ve tekrar deneyin.</string>
+    <string name="msg_calibrated">Kalibre edildi: sinyal artık %1$.1f dB gösteriyor</string>
+    <string name="msg_calibration_reset">Kalibrasyon nominal değere sıfırlandı</string>
+    <string name="msg_held">“%1$s” referans olarak tutuldu</string>
+
+    <!-- Kanal ve mod adları -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Film</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">Müzik</string>
+    <string name="preset_mode_vinyl">Plak</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Okuma %1$d</string>
+</resources>

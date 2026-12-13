@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigazione -->
+    <string name="nav_meter">Fonometro</string>
+    <string name="nav_match">Livelli</string>
+    <string name="nav_spectrum">Spettro</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <!-- Autorizzazione microfono -->
+    <string name="permission_title">Pegel misura con il microfono</string>
+    <string name="permission_body">Il suono viene analizzato in tempo reale e subito scartato. Non viene registrato, salvato o inviato nulla: l\'app non ha accesso alla rete.</string>
+    <string name="permission_blocked">Il microfono è bloccato per Pegel. Consentilo in Autorizzazioni, nelle impostazioni dell\'app.</string>
+    <string name="permission_open_settings">Apri le impostazioni dell\'app</string>
+    <string name="permission_allow">Consenti il microfono</string>
+
+    <!-- Errori del microfono -->
+    <string name="error_mic_permission">Autorizzazione al microfono mancante</string>
+    <string name="error_mic_unavailable">Microfono non disponibile</string>
+    <string name="error_mic_stopped">Il microfono non fornisce più audio</string>
+    <string name="error_mic_with_hint">%1$s. Forse un\'altra app sta usando il microfono.</string>
+    <string name="action_try_again">Riprova</string>
+
+    <!-- Fonometro -->
+    <string name="meter_calibrate">Calibra</string>
+    <string name="meter_calibrated">Calibrato il %1$s, offset %2$s dB</string>
+    <string name="meter_not_calibrated">Non calibrato: le letture sono relative</string>
+    <string name="meter_stat_leq">Leq</string>
+    <string name="meter_stat_min">Min</string>
+    <string name="meter_stat_max">Max</string>
+    <string name="meter_reset_stats">Azzera Leq, min e max</string>
+    <string name="meter_gauge_desc">%1$s decibel, %2$s</string>
+    <string name="meter_gauge_empty">Ancora nessuna lettura</string>
+    <string name="meter_mic_raw">Microfono grezzo, %1$d kHz, senza elaborazione</string>
+    <string name="meter_mic_voice">Microfono per riconoscimento vocale, %1$d kHz: questo telefono non ha un ingresso grezzo</string>
+    <string name="meter_mic_default">Microfono standard: il telefono può regolare il guadagno, le letture restano relative</string>
+    <string name="time_fast">veloce</string>
+    <string name="time_slow">lento</string>
+    <string name="time_fast_label">Veloce</string>
+    <string name="time_slow_label">Lento</string>
+
+    <!-- Calibrazione -->
+    <string name="calibration_title">Calibra su un tono di prova</string>
+    <string name="calibration_steps">1. Esegui Audyssey, poi imposta il volume generale dell\'amplificatore a 0 dB.\n2. Avvia il suo tono di prova su Front L (Impostazione, Diffusori, Impostazione manuale, Livelli).\n3. Tieni il telefono al posto d\'ascolto, all\'altezza delle orecchie, con il microfono verso l\'alto.</string>
+    <string name="calibration_target">Il tono dovrebbe indicare</string>
+    <string name="calibration_lower">Abbassa l\'obiettivo di 0,5 dB</string>
+    <string name="calibration_raise">Alza l\'obiettivo di 0,5 dB</string>
+    <string name="calibration_measure">Misura %1$d s e calibra</string>
+    <string name="calibration_current_offset">Offset attuale %1$s dB</string>
+    <string name="calibration_nominal_suffix">(valore nominale di Android: %1$s dB)</string>
+    <string name="calibration_fine_tune">Regolazione fine</string>
+    <string name="calibration_offset_minus">Offset meno 0,1 dB</string>
+    <string name="calibration_offset_plus">Offset più 0,1 dB</string>
+    <string name="action_reset">Ripristina</string>
+    <string name="calibration_hint">La calibrazione sposta ogni lettura dello stesso valore. Le differenze tra letture, su cui si basa la calibrazione dei livelli, sono giuste anche senza. Un microfono da telefono non è affidabile sotto circa 80 Hz.</string>
+
+    <!-- Calibrazione dei livelli -->
+    <string name="match_label">Nome di questa lettura</string>
+    <string name="match_measuring">Misura di %1$s in corso, resta fermo</string>
+    <string name="match_capture">Misura %1$s (%2$d s)</string>
+    <string name="match_empty_hint">Riproduci il tono di prova su un canale e misuralo. Ogni lettura successiva viene confrontata con quella fissata, la prima per impostazione predefinita. Entro %1$.1f dB conta come allineata.</string>
+    <string name="match_clear_all">Cancella tutte le letture</string>
+    <string name="match_no_readings">Ancora nessuna lettura</string>
+    <string name="match_start_hint">Inizia con Front L a 75 dB.</string>
+    <string name="match_reference">Riferimento: %1$s</string>
+    <string name="match_reference_detail">%1$s dB %2$s. Misura il canale successivo.</string>
+    <string name="match_matched">Allineamento entro %1$s dB</string>
+    <string name="match_matched_detail">Ogni lettura è entro %1$.1f dB da %2$s.</string>
+    <string name="match_spread">Scarto %1$s dB</string>
+    <string name="match_spread_louder">%1$s è %2$s dB più forte di %3$s: modifica il livello di quel canale di %4$s dB.</string>
+    <string name="match_spread_quieter">%1$s è %2$s dB più piano di %3$s: modifica il livello di quel canale di %4$s dB.</string>
+    <string name="match_ref_short">rif.</string>
+    <string name="match_use_reference">Usa %1$s come riferimento</string>
+    <string name="match_delete">Elimina %1$s</string>
+    <string name="match_cancel">Annulla</string>
+    <string name="match_snack_deleted">Eliminazione di %1$s</string>
+    <string name="action_undo">Annulla</string>
+
+    <!-- Spettro -->
+    <string name="spectrum_collecting">Raccolta del primo secondo di suono</string>
+    <string name="spectrum_levels">Livelli</string>
+    <string name="spectrum_difference">Differenza</string>
+    <string name="spectrum_hold">Fissa come riferimento</string>
+    <string name="spectrum_hold_again">Fissa di nuovo</string>
+    <string name="spectrum_release">Rilascia</string>
+    <string name="spectrum_hint">Usalo per confrontare, non per giudicare: fissa il rumore rosa di un diffusore, riproduci l\'altro, passa a Differenza. Sopra 200 Hz le barre dovrebbero restare entro pochi dB. Le bande sotto %1$d Hz sono attenuate, perché a quelle frequenze un microfono da telefono perde sensibilità.</string>
+    <string name="spectrum_readout">%1$s Hz: %2$s dB %3$s</string>
+    <string name="spectrum_readout_diff">%1$s Hz: %2$s dB %3$s, %4$s dB rispetto al riferimento</string>
+    <string name="spectrum_content_desc">Spettro in terzi d\'ottava, da 25 Hz a 20 kHz</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_measuring">Misura</string>
+    <string name="settings_calibration">Calibrazione</string>
+    <string name="settings_calibration_calibrated">Offset %1$s dB, obiettivo %2$s dB</string>
+    <string name="settings_calibration_nominal">Non calibrato, offset nominale</string>
+    <string name="action_open">Apri</string>
+    <string name="settings_reading_length">Durata della lettura: %1$d s</string>
+    <string name="settings_reading_length_body">Per quanto tempo si calcola la media di una misura o di una calibrazione. Più è lungo, più il valore è stabile in presenza di rumore.</string>
+    <string name="settings_keep_screen_on">Mantieni lo schermo acceso</string>
+    <string name="settings_keep_screen_on_body">Finché Pegel è aperto</string>
+    <string name="settings_microphone">Microfono</string>
+    <string name="settings_mic_raw">Ingresso grezzo (UNPROCESSED)</string>
+    <string name="settings_mic_voice">Ingresso riconoscimento vocale</string>
+    <string name="settings_mic_default">Ingresso standard</string>
+    <string name="settings_mic_not_started">Non avviato</string>
+    <string name="settings_mic_raw_body">Nessun controllo del guadagno e nessun filtro: il meglio che un telefono possa offrire.</string>
+    <string name="settings_mic_voice_body">Android richiede che su questo ingresso il controllo del guadagno e la riduzione del rumore siano disattivati.</string>
+    <string name="settings_mic_default_body">Il telefono può cambiare il guadagno. Confronta letture fatte a breve distanza di tempo.</string>
+    <string name="settings_mic_not_started_body">Si apre quando il fonometro è in funzione.</string>
+    <string name="settings_mic_effects">Disattivato: %1$s.</string>
+    <string name="settings_mic_sample_rate">%1$d Hz.</string>
+    <string name="mic_effect_agc">Controllo automatico del guadagno</string>
+    <string name="mic_effect_ns">Riduzione del rumore</string>
+    <string name="mic_effect_aec">Cancellazione dell\'eco</string>
+    <string name="settings_matching">Calibrare un impianto hi-fi</string>
+    <string name="settings_matching_steps">1. Esegui prima Audyssey (o la correzione acustica dell\'amplificatore).\n2. Calibra Pegel sul tono di prova dell\'amplificatore a volume generale 0 dB: 75 dB.\n3. In Livelli, misura il tono di prova di ogni canale dal posto d\'ascolto principale. Oltre 1 dB di scarto: modifica il livello di quel canale della quantità indicata e misura di nuovo.\n4. Prima di confrontare le modalità d\'ascolto, riproduci lo stesso rumore rosa in ciascuna e regola il volume perché le letture coincidano; più forte suona sempre meglio.\n5. Subwoofer: confronta solo i livelli. Sotto circa 80 Hz un telefono non è uno strumento di misura.</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_about_version">Pegel %1$s</string>
+    <string name="settings_about_body">Software libero (GPL-3.0). Ponderazioni A, C e Z secondo IEC 61672-1, ponderazioni temporali veloce e lenta, bande di terzi d\'ottava secondo IEC 61260-1. Nessun permesso di rete: nulla esce da questo telefono. Non è un fonometro certificato.</string>
+
+    <!-- Messaggi temporanei -->
+    <string name="msg_too_quiet">Troppo debole per calibrare. Riproduci il tono di prova e riprova.</string>
+    <string name="msg_calibrated">Calibrato: il tono ora indica %1$.1f dB</string>
+    <string name="msg_calibration_reset">Calibrazione ripristinata al valore nominale</string>
+    <string name="msg_held">\"%1$s\" fissato come riferimento</string>
+
+    <!-- Nomi di canali e modalità -->
+    <string name="preset_channel_front_l">Front L</string>
+    <string name="preset_channel_center">Center</string>
+    <string name="preset_channel_front_r">Front R</string>
+    <string name="preset_channel_surround_r">Surround R</string>
+    <string name="preset_channel_surround_l">Surround L</string>
+    <string name="preset_channel_sub_1">Sub 1</string>
+    <string name="preset_channel_sub_2">Sub 2</string>
+    <string name="preset_mode_film">Film</string>
+    <string name="preset_mode_tv">TV</string>
+    <string name="preset_mode_music">Musica</string>
+    <string name="preset_mode_vinyl">Vinile</string>
+    <string name="preset_mode_pure_direct">Pure Direct</string>
+    <string name="preset_reading">Lettura %1$d</string>
+</resources>
