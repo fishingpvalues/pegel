@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Meting %1$d</string>
+    <string name="calibration_tone_heading">Met de testtoon van de receiver</string>
+    <string name="calibration_self_heading">Met Pegels eigen referentieruis</string>
+    <string name="calibration_self_steps">1. Verbind de telefoon via Bluetooth, USB of HDMI met de receiver en zet het mediavolume van de telefoon helemaal open.\n2. Zet daarna de receiver op mastervolume 0 dB, stand Stereo of Direct (via Bluetooth kan de telefoon het volume van de receiver verzetten, controleer het dus als laatste).\n3. Blijf stil op je plek. Pegel luistert naar de ruimte, speelt roze ruis op testtoonniveau (-30 dBFS, 500 Hz tot 2 kHz) op het linkerkanaal, neemt die op en kalibreert.</string>
+    <string name="calibration_self_button">Ruis afspelen en kalibreren</string>
+    <string name="calibration_self_speaker_note">De eigen luidspreker van de telefoon kan dit niet: niemand weet hoe hard die speelt, dus wordt hij geweigerd.</string>
+    <string name="calibration_factory_suffix">(microfoongevoeligheid volgens de fabrikant)</string>
+    <string name="calibration_measuring_tone">Testtoon wordt gemeten</string>
+    <string name="selfcal_step_background">Luisteren naar de ruimte (stil zijn)</string>
+    <string name="selfcal_step_settle">Referentieruis speelt</string>
+    <string name="selfcal_step_measure">Referentieruis wordt gemeten</string>
+    <string name="meter_factory_only">Alleen fabriekswaarde: kalibreer voor exacte dB</string>
+    <string name="settings_calibration_factory">Niet gekalibreerd, fabrieksoffset %1$s dB</string>
+    <string name="msg_selfcal_volume">Zet eerst het mediavolume van de telefoon helemaal open en daarna de receiver op 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">De ruis speelt via de luidspreker van de telefoon, waarvan het niveau onbekend is. Verbind de receiver via Bluetooth, USB of HDMI, of gebruik zijn testtoon.</string>
+    <string name="msg_selfcal_analog">De ruis gaat via een analoge uitgang (%1$s), waarvan het niveau onbekend is. Gebruik Bluetooth, USB of HDMI, of de testtoon van de receiver.</string>
+    <string name="msg_selfcal_silent">Er was niets te horen. Staat de receiver aan en is de ingang gekozen?</string>
+    <string name="msg_selfcal_snr">De ruis lag maar %1$.1f dB boven de ruimte. Zorg voor stilte of zet de receiver op 0 dB en probeer het opnieuw.</string>
+    <string name="msg_selfcal_wrong_signal">De opname is niet de referentieruis. Gebruik Stereo of Direct, geen upmixer of effecten.</string>
+    <string name="msg_selfcal_done">Gekalibreerd via %1$s: de referentieruis geeft nu %2$.1f dB (%3$.1f dB boven de ruimte)</string>
 </resources>

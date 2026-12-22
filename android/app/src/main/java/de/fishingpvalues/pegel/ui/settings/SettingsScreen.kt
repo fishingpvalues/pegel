@@ -39,14 +39,15 @@ fun SettingsScreen(
                 headlineContent = { Text(stringResource(R.string.settings_calibration)) },
                 supportingContent = {
                     Text(
-                        if (s.isCalibrated) {
-                            stringResource(
+                        when {
+                            s.isCalibrated -> stringResource(
                                 R.string.settings_calibration_calibrated,
-                                dbText(s.offsetDb),
+                                dbText(state.offsetDb),
                                 dbText(s.targetDb),
                             )
-                        } else {
-                            stringResource(R.string.settings_calibration_nominal)
+                            state.mic?.factoryOffsetDb != null ->
+                                stringResource(R.string.settings_calibration_factory, dbText(state.offsetDb))
+                            else -> stringResource(R.string.settings_calibration_nominal)
                         },
                     )
                 },

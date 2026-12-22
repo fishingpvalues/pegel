@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinyle</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Mesure %1$d</string>
+    <string name="calibration_tone_heading">Avec la tonalité de test de l\'ampli</string>
+    <string name="calibration_self_heading">Avec le bruit de référence de Pegel</string>
+    <string name="calibration_self_steps">1. Reliez le téléphone à l\'ampli en Bluetooth, USB ou HDMI et mettez le volume multimédia du téléphone au maximum.\n2. Réglez ensuite l\'ampli sur un volume principal de 0 dB, mode Stéréo ou Direct (en Bluetooth, le téléphone peut changer le volume de l\'ampli : vérifiez-le en dernier).\n3. Restez silencieux à votre place. Pegel écoute la pièce, joue un bruit rose au niveau de la tonalité de test (-30 dBFS, 500 Hz à 2 kHz) sur le canal gauche, l\'enregistre et calibre.</string>
+    <string name="calibration_self_button">Jouer le bruit et calibrer</string>
+    <string name="calibration_self_speaker_note">Le haut-parleur du téléphone ne convient pas : personne ne sait à quel volume il joue, il est donc refusé.</string>
+    <string name="calibration_factory_suffix">(sensibilité du micro selon le fabricant)</string>
+    <string name="calibration_measuring_tone">Mesure de la tonalité de test</string>
+    <string name="selfcal_step_background">Écoute de la pièce (silence)</string>
+    <string name="selfcal_step_settle">Lecture du bruit de référence</string>
+    <string name="selfcal_step_measure">Mesure du bruit de référence</string>
+    <string name="meter_factory_only">Valeur d\'usine seulement : calibrez pour des dB exacts</string>
+    <string name="settings_calibration_factory">Non calibré, décalage d\'usine %1$s dB</string>
+    <string name="msg_selfcal_volume">Mettez d\'abord le volume multimédia du téléphone au maximum, puis réglez l\'ampli sur 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Le bruit sort du haut-parleur du téléphone, dont le niveau est inconnu. Reliez l\'ampli en Bluetooth, USB ou HDMI, ou utilisez sa tonalité de test.</string>
+    <string name="msg_selfcal_analog">Le bruit sort par une sortie analogique (%1$s), dont le niveau est inconnu. Utilisez Bluetooth, USB ou HDMI, ou la tonalité de test de l\'ampli.</string>
+    <string name="msg_selfcal_silent">Rien n\'a été entendu. L\'ampli est-il allumé et son entrée sélectionnée ?</string>
+    <string name="msg_selfcal_snr">Le bruit n\'était que %1$.1f dB au-dessus de la pièce. Faites plus de silence ou réglez l\'ampli sur 0 dB et réessayez.</string>
+    <string name="msg_selfcal_wrong_signal">L\'enregistrement n\'est pas le bruit de référence. Mode Stéréo ou Direct, sans upmixer ni effets.</string>
+    <string name="msg_selfcal_done">Calibré via %1$s : le bruit de référence indique maintenant %2$.1f dB (%3$.1f dB au-dessus de la pièce)</string>
 </resources>

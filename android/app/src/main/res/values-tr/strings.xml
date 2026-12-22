@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Plak</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Okuma %1$d</string>
+    <string name="calibration_tone_heading">Alıcının test tonuyla</string>
+    <string name="calibration_self_heading">Pegel\'in kendi referans gürültüsüyle</string>
+    <string name="calibration_self_steps">1. Telefonu alıcıya Bluetooth, USB veya HDMI ile bağlayın ve telefonun medya sesini sonuna kadar açın.\n2. Ardından alıcıyı ana ses 0 dB, Stereo veya Direct moduna ayarlayın (Bluetooth üzerinden telefon alıcının sesini değiştirebilir, bu yüzden en son kontrol edin).\n3. Yerinizde sessiz durun. Pegel odayı dinler, sol kanalda test tonu seviyesinde (-30 dBFS, 500 Hz ile 2 kHz arası) pembe gürültü çalar, kaydeder ve kalibre eder.</string>
+    <string name="calibration_self_button">Gürültü çal ve kalibre et</string>
+    <string name="calibration_self_speaker_note">Telefonun kendi hoparlörü bunu yapamaz: ne kadar yüksek çaldığını kimse bilmez, bu yüzden reddedilir.</string>
+    <string name="calibration_factory_suffix">(üreticiye göre mikrofon hassasiyeti)</string>
+    <string name="calibration_measuring_tone">Test tonu ölçülüyor</string>
+    <string name="selfcal_step_background">Oda dinleniyor (sessiz olun)</string>
+    <string name="selfcal_step_settle">Referans gürültüsü çalıyor</string>
+    <string name="selfcal_step_measure">Referans gürültüsü ölçülüyor</string>
+    <string name="meter_factory_only">Yalnızca fabrika değeri: kesin dB için kalibre edin</string>
+    <string name="settings_calibration_factory">Kalibre edilmedi, fabrika ofseti %1$s dB</string>
+    <string name="msg_selfcal_volume">Önce telefonun medya sesini sonuna kadar açın, sonra alıcıyı 0 dB\'ye ayarlayın.</string>
+    <string name="msg_selfcal_phone_speaker">Gürültü, seviyesi bilinmeyen telefon hoparlöründen çalıyor. Alıcıyı Bluetooth, USB veya HDMI ile bağlayın ya da onun test tonunu kullanın.</string>
+    <string name="msg_selfcal_analog">Gürültü, seviyesi bilinmeyen bir analog çıkıştan (%1$s) gidiyor. Bluetooth, USB veya HDMI ya da alıcının test tonunu kullanın.</string>
+    <string name="msg_selfcal_silent">Hiçbir şey duyulmadı. Alıcı açık ve girişi seçili mi?</string>
+    <string name="msg_selfcal_snr">Gürültü odanın yalnızca %1$.1f dB üzerindeydi. Ortamı sessizleştirin veya alıcıyı 0 dB\'ye ayarlayıp tekrar deneyin.</string>
+    <string name="msg_selfcal_wrong_signal">Kaydedilen şey referans gürültüsü değil. Stereo veya Direct kullanın, upmixer ya da efekt olmadan.</string>
+    <string name="msg_selfcal_done">%1$s üzerinden kalibre edildi: referans gürültüsü artık %2$.1f dB gösteriyor (odanın %3$.1f dB üzerinde)</string>
 </resources>

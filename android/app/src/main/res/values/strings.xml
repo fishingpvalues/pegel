@@ -139,4 +139,23 @@
     <string name="preset_mode_vinyl">Vinyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Reading %1$d</string>
+    <string name="calibration_tone_heading">With the receiver\'s test tone</string>
+    <string name="calibration_self_heading">With Pegel\'s own reference noise</string>
+    <string name="calibration_self_steps">1. Connect the phone to the receiver by Bluetooth, USB or HDMI and turn the phone\'s media volume all the way up.\n2. Then set the receiver to master volume 0 dB, Stereo or Direct mode (over Bluetooth the phone can move the receiver\'s volume, so check it last).\n3. Stay quiet at your seat. Pegel listens to the room, plays pink noise at the test-tone level (-30 dBFS, 500 Hz to 2 kHz) on the left channel, records it and calibrates.</string>
+    <string name="calibration_self_button">Play noise and calibrate</string>
+    <string name="calibration_self_speaker_note">The phone\'s own speaker cannot do this: nobody knows how loud it plays, so it is refused.</string>
+    <string name="calibration_factory_suffix">(the phone maker\'s microphone sensitivity)</string>
+    <string name="calibration_measuring_tone">Measuring the test tone</string>
+    <string name="selfcal_step_background">Listening to the room (stay quiet)</string>
+    <string name="selfcal_step_settle">Playing reference noise</string>
+    <string name="selfcal_step_measure">Measuring the reference noise</string>
+    <string name="meter_factory_only">Factory sensitivity only: calibrate for exact dB</string>
+    <string name="settings_calibration_factory">Not calibrated, factory offset %1$s dB</string>
+    <string name="msg_selfcal_volume">Turn the phone\'s media volume all the way up first, then set the receiver to 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">The noise plays on the phone\'s own speaker, whose level is unknown. Connect the receiver by Bluetooth, USB or HDMI, or use its test tone.</string>
+    <string name="msg_selfcal_analog">The noise goes out through an analog output (%1$s), whose level is unknown. Use Bluetooth, USB or HDMI, or the receiver\'s test tone.</string>
+    <string name="msg_selfcal_silent">Nothing was heard. Is the receiver on and its input selected?</string>
+    <string name="msg_selfcal_snr">The noise was only %1$.1f dB above the room. Make it quieter or set the receiver to 0 dB and try again.</string>
+    <string name="msg_selfcal_wrong_signal">What was recorded is not the reference noise. Use Stereo or Direct mode, no upmixer or effects.</string>
+    <string name="msg_selfcal_done">Calibrated from %1$s: the reference noise now reads %2$.1f dB (%3$.1f dB above the room)</string>
 </resources>

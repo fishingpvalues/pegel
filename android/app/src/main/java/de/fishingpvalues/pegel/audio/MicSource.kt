@@ -8,7 +8,16 @@ data class MicInfo(
     val sampleRate: Int,
     /** Platform effects (AGC, noise suppression, echo canceller) the app found and switched off. */
     val effectsDisabled: List<String> = emptyList(),
-)
+    /**
+     * What the phone maker says the microphone reads for 94 dB SPL at 1 kHz, in dBFS
+     * (MicrophoneInfo.getSensitivity); null when the phone does not report it.
+     */
+    val sensitivityDbfs: Double? = null,
+) {
+    /** The offset the factory sensitivity implies, if it is plausible for a phone microphone. */
+    val factoryOffsetDb: Double?
+        get() = sensitivityDbfs?.let { 94.0 - it }?.takeIf { it in 95.0..130.0 }
+}
 
 /** A blocking source of mono float samples in the range -1..1. */
 interface MicSource {

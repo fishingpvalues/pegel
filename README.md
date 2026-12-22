@@ -43,7 +43,7 @@ list still makes sense after a break.
 | Screen | What it does |
 |---|---|
 | Meter | Live level in dB A, C or Z, fast (125 ms) or slow (1 s); Leq, min and max since reset; the ring turns into a wave within 1 dB of the target |
-| Calibrate | Measure the receiver's test tone for 3 s and shift every reading so it shows 75 dB; fine-tune in 0.1 dB steps |
+| Calibrate | Measure the receiver's test tone for 3 s, or let Pegel play its own reference noise to the receiver and record it (see Self-calibration); every reading shifts so it shows 75 dB; fine-tune in 0.1 dB steps |
 | Match | Named captures, an energy average for each, the difference to a pinned reference, the spread, and the correction for the worst channel |
 | Spectrum | 30 third-octave bands from 25 Hz to 20 kHz, with one measurement held as a reference; bands below 80 Hz are faded because phone microphones roll off there |
 | Settings | Reading length, screen-on, the microphone input in use, and the level-matching guide |
@@ -61,11 +61,33 @@ bilinear transform and are within 0.1 dB of the standard's table up to 4 kHz. Z 
 2 Hz DC blocker. Fast and slow are exponential averages, Leq is the energy average. The spectrum
 is an 8192-point FFT with a Hann window and 50 % overlap, summed into third-octave bands.
 
-Before calibration the absolute offset is 112.4 dB, from the Android compatibility definition
-(90 dB SPL at 1 kHz reads as 2500 RMS on 16-bit samples). Differences between readings are the
+Before calibration the absolute offset comes from the phone maker's microphone sensitivity when
+Android reports it (`MicrophoneInfo.getSensitivity`, dBFS at 94 dB SPL and 1 kHz), otherwise it
+is 112.4 dB, from the Android compatibility definition (90 dB SPL at 1 kHz reads as 2500 RMS on
+16-bit samples). Differences between readings are the
 useful part for level matching and are right without calibration. A phone is not a class 1 or
 class 2 meter; above 100 Hz and between 40 and 100 dB it is good enough to match channels to
 within 1 dB.
+
+## Self-calibration
+
+Pegel can play a sound, record it and calibrate itself, but only through the receiver:
+
+1. Connect the phone to the receiver digitally (Bluetooth, USB or HDMI), media volume at maximum,
+   then the receiver at master volume 0 dB in Stereo or Direct mode.
+2. Pegel records 1.5 s of room background, then plays pink noise band-limited to 500 Hz to 2 kHz
+   at -30 dBFS RMS on the left channel only. That is the level of the receivers' own test noise,
+   which a calibrated system plays at 75 dB C at the seat.
+3. After 2 s of settling it records the noise for the reading length, checks that it is at least
+   10 dB above the room and that at least half of the recorded power lies in the noise band
+   (catches an upmixer, a wrong input or another sound), subtracts the room's energy and sets the
+   offset so the noise reads the target.
+
+The phone's own speaker cannot do this: its acoustic output is unknown and differs between
+models, so a speaker-to-microphone loop can only check the microphone, never its absolute level.
+Pegel checks where the audio is routed and refuses the phone speaker and analog outputs. The
+result relies on the receiver playing -30 dBFS at 75 dB at master volume 0 dB; when in doubt, the
+receiver's own test tone stays the reference.
 
 ## Install
 

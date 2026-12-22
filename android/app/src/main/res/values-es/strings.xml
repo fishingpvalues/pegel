@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinilo</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Medición %1$d</string>
+    <string name="calibration_tone_heading">Con el tono de prueba del receptor</string>
+    <string name="calibration_self_heading">Con el ruido de referencia de Pegel</string>
+    <string name="calibration_self_steps">1. Conecta el teléfono al receptor por Bluetooth, USB o HDMI y sube el volumen multimedia del teléfono al máximo.\n2. Después pon el receptor a volumen maestro 0 dB, modo Stereo o Direct (por Bluetooth el teléfono puede mover el volumen del receptor, compruébalo al final).\n3. Quédate en silencio en tu asiento. Pegel escucha la sala, reproduce ruido rosa al nivel del tono de prueba (-30 dBFS, 500 Hz a 2 kHz) en el canal izquierdo, lo graba y calibra.</string>
+    <string name="calibration_self_button">Reproducir ruido y calibrar</string>
+    <string name="calibration_self_speaker_note">El altavoz del propio teléfono no sirve: nadie sabe con qué volumen suena, así que se rechaza.</string>
+    <string name="calibration_factory_suffix">(sensibilidad del micrófono según el fabricante)</string>
+    <string name="calibration_measuring_tone">Midiendo el tono de prueba</string>
+    <string name="selfcal_step_background">Escuchando la sala (silencio)</string>
+    <string name="selfcal_step_settle">Reproduciendo ruido de referencia</string>
+    <string name="selfcal_step_measure">Midiendo el ruido de referencia</string>
+    <string name="meter_factory_only">Solo valor de fábrica: calibra para dB exactos</string>
+    <string name="settings_calibration_factory">Sin calibrar, desplazamiento de fábrica %1$s dB</string>
+    <string name="msg_selfcal_volume">Primero sube al máximo el volumen multimedia del teléfono y luego pon el receptor a 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">El ruido suena por el altavoz del teléfono, cuyo nivel es desconocido. Conecta el receptor por Bluetooth, USB o HDMI, o usa su tono de prueba.</string>
+    <string name="msg_selfcal_analog">El ruido sale por una salida analógica (%1$s), cuyo nivel es desconocido. Usa Bluetooth, USB o HDMI, o el tono de prueba del receptor.</string>
+    <string name="msg_selfcal_silent">No se oyó nada. ¿Está encendido el receptor y seleccionada su entrada?</string>
+    <string name="msg_selfcal_snr">El ruido solo estaba %1$.1f dB por encima de la sala. Haz más silencio o pon el receptor a 0 dB e inténtalo de nuevo.</string>
+    <string name="msg_selfcal_wrong_signal">Lo grabado no es el ruido de referencia. Usa el modo Stereo o Direct, sin upmixer ni efectos.</string>
+    <string name="msg_selfcal_done">Calibrado mediante %1$s: el ruido de referencia ahora marca %2$.1f dB (%3$.1f dB por encima de la sala)</string>
 </resources>

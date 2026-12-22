@@ -176,13 +176,23 @@ private fun CalibrationChip(state: UiState, onClick: () -> Unit) {
         val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(s.calibratedAt))
         AssistChip(
             onClick = onClick,
-            label = { Text(stringResource(R.string.meter_calibrated, date, dbText(s.offsetDb))) },
+            label = { Text(stringResource(R.string.meter_calibrated, date, dbText(state.offsetDb))) },
             leadingIcon = { Icon(Icons.Rounded.Tune, null, Modifier.padding(0.dp)) },
         )
     } else {
         AssistChip(
             onClick = onClick,
-            label = { Text(stringResource(R.string.meter_not_calibrated)) },
+            label = {
+                Text(
+                    stringResource(
+                        if (state.mic?.factoryOffsetDb != null) {
+                            R.string.meter_factory_only
+                        } else {
+                            R.string.meter_not_calibrated
+                        },
+                    ),
+                )
+            },
             leadingIcon = { Icon(Icons.Rounded.Warning, null) },
             colors = AssistChipDefaults.assistChipColors(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,

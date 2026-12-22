@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">فينيل</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">القراءة %1$d</string>
+    <string name="calibration_tone_heading">باستخدام نغمة الاختبار في جهاز الاستقبال</string>
+    <string name="calibration_self_heading">باستخدام ضوضاء Pegel المرجعية</string>
+    <string name="calibration_self_steps">1. وصّل الهاتف بجهاز الاستقبال عبر Bluetooth أو USB أو HDMI وارفع مستوى صوت الوسائط في الهاتف إلى الحد الأقصى.\n2. ثم اضبط جهاز الاستقبال على مستوى الصوت الرئيسي 0 dB ووضع Stereo أو Direct (عبر Bluetooth قد يغيّر الهاتف مستوى صوت جهاز الاستقبال، لذا تحقق منه أخيرًا).\n3. ابقَ هادئًا في مكان الاستماع. يستمع Pegel إلى الغرفة، ثم يشغّل ضوضاء وردية بمستوى نغمة الاختبار (-30 dBFS، من 500 Hz إلى 2 kHz) على القناة اليسرى، ويسجّلها ويعايِر.</string>
+    <string name="calibration_self_button">تشغيل الضوضاء والمعايرة</string>
+    <string name="calibration_self_speaker_note">لا يصلح مكبّر صوت الهاتف نفسه: لا أحد يعرف مدى ارتفاع صوته، لذلك يُرفض.</string>
+    <string name="calibration_factory_suffix">(حساسية الميكروفون حسب الشركة المصنّعة)</string>
+    <string name="calibration_measuring_tone">جارٍ قياس نغمة الاختبار</string>
+    <string name="selfcal_step_background">جارٍ الاستماع إلى الغرفة (التزم الهدوء)</string>
+    <string name="selfcal_step_settle">جارٍ تشغيل الضوضاء المرجعية</string>
+    <string name="selfcal_step_measure">جارٍ قياس الضوضاء المرجعية</string>
+    <string name="meter_factory_only">قيمة المصنع فقط: عايِر للحصول على dB دقيقة</string>
+    <string name="settings_calibration_factory">غير معايَر، إزاحة المصنع %1$s dB</string>
+    <string name="msg_selfcal_volume">ارفع أولًا مستوى صوت الوسائط في الهاتف إلى الحد الأقصى، ثم اضبط جهاز الاستقبال على 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">تُشغَّل الضوضاء على مكبّر صوت الهاتف ومستواه غير معروف. وصّل جهاز الاستقبال عبر Bluetooth أو USB أو HDMI، أو استخدم نغمة الاختبار الخاصة به.</string>
+    <string name="msg_selfcal_analog">تخرج الضوضاء عبر مخرج تناظري (%1$s) مستواه غير معروف. استخدم Bluetooth أو USB أو HDMI، أو نغمة الاختبار في جهاز الاستقبال.</string>
+    <string name="msg_selfcal_silent">لم يُسمع شيء. هل جهاز الاستقبال يعمل والمدخل محدد؟</string>
+    <string name="msg_selfcal_snr">كانت الضوضاء أعلى من الغرفة بـ %1$.1f dB فقط. اجعل المكان أهدأ أو اضبط جهاز الاستقبال على 0 dB وحاول مجددًا.</string>
+    <string name="msg_selfcal_wrong_signal">التسجيل ليس الضوضاء المرجعية. استخدم وضع Stereo أو Direct دون مازج أو مؤثرات.</string>
+    <string name="msg_selfcal_done">تمت المعايرة عبر %1$s: الضوضاء المرجعية تقرأ الآن %2$.1f dB (أعلى من الغرفة بـ %3$.1f dB)</string>
 </resources>

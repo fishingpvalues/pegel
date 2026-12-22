@@ -74,7 +74,14 @@ class MainActivity : ComponentActivity() {
         val app = applicationContext
         val vm: PegelViewModel = viewModel(
             factory = viewModelFactory {
-                initializer { PegelViewModel(AppGraph.settings(app), { AppGraph.micFactory(app) }, now = AppGraph.now) }
+                initializer {
+                    PegelViewModel(
+                        AppGraph.settings(app),
+                        { AppGraph.micFactory(app) },
+                        playerFactory = { AppGraph.playerFactory(app) },
+                        now = AppGraph.now,
+                    )
+                }
             },
         )
         // measure only while visible: no background microphone use

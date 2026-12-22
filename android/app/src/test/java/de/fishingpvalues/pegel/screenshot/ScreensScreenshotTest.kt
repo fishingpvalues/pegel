@@ -1,6 +1,7 @@
 package de.fishingpvalues.pegel.screenshot
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
@@ -19,7 +20,10 @@ import de.fishingpvalues.pegel.dsp.ThirdOctaveBands
 import de.fishingpvalues.pegel.ui.Destination
 import de.fishingpvalues.pegel.ui.PegelActions
 import de.fishingpvalues.pegel.ui.PegelApp
+import de.fishingpvalues.pegel.ui.SelfCalStep
 import de.fishingpvalues.pegel.ui.UiState
+import de.fishingpvalues.pegel.ui.WindowPurpose
+import de.fishingpvalues.pegel.ui.meter.CalibrationContent
 import de.fishingpvalues.pegel.ui.theme.PegelTheme
 import org.junit.Rule
 import org.junit.Test
@@ -132,4 +136,26 @@ class ScreensScreenshotTest(private val scenario: Scenario) {
     )
 
     @Test fun settings() = app("settings", live, Destination.SETTINGS)
+
+    @Test fun calibration() = shot("calibration") {
+        Surface { CalibrationContent(live.copy(canSelfCalibrate = true), {}, {}, {}, {}, {}, {}) }
+    }
+
+    @Test fun calibrationSelfRunning() = shot("calibration_self_running") {
+        Surface {
+            CalibrationContent(
+                live.copy(
+                    canSelfCalibrate = true,
+                    window = WindowPurpose.SelfCalibrate(SelfCalStep.MEASURE),
+                    windowProgress = 0.4f,
+                ),
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+            )
+        }
+    }
 }

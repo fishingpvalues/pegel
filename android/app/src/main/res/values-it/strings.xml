@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinile</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Lettura %1$d</string>
+    <string name="calibration_tone_heading">Con il tono di prova del ricevitore</string>
+    <string name="calibration_self_heading">Con il rumore di riferimento di Pegel</string>
+    <string name="calibration_self_steps">1. Collega il telefono al ricevitore via Bluetooth, USB o HDMI e porta al massimo il volume multimediale del telefono.\n2. Poi imposta il ricevitore a volume principale 0 dB, modalità Stereo o Direct (via Bluetooth il telefono può cambiare il volume del ricevitore, controllalo per ultimo).\n3. Resta in silenzio al tuo posto. Pegel ascolta la stanza, riproduce rumore rosa al livello del tono di prova (-30 dBFS, da 500 Hz a 2 kHz) sul canale sinistro, lo registra e calibra.</string>
+    <string name="calibration_self_button">Riproduci rumore e calibra</string>
+    <string name="calibration_self_speaker_note">L\'altoparlante del telefono non va bene: nessuno sa quanto suona forte, quindi viene rifiutato.</string>
+    <string name="calibration_factory_suffix">(sensibilità del microfono dichiarata dal produttore)</string>
+    <string name="calibration_measuring_tone">Misura del tono di prova</string>
+    <string name="selfcal_step_background">Ascolto della stanza (silenzio)</string>
+    <string name="selfcal_step_settle">Riproduzione del rumore di riferimento</string>
+    <string name="selfcal_step_measure">Misura del rumore di riferimento</string>
+    <string name="meter_factory_only">Solo valore di fabbrica: calibra per dB esatti</string>
+    <string name="settings_calibration_factory">Non calibrato, offset di fabbrica %1$s dB</string>
+    <string name="msg_selfcal_volume">Porta prima al massimo il volume multimediale del telefono, poi imposta il ricevitore a 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Il rumore esce dall\'altoparlante del telefono, il cui livello è sconosciuto. Collega il ricevitore via Bluetooth, USB o HDMI, oppure usa il suo tono di prova.</string>
+    <string name="msg_selfcal_analog">Il rumore esce da un\'uscita analogica (%1$s), il cui livello è sconosciuto. Usa Bluetooth, USB o HDMI, oppure il tono di prova del ricevitore.</string>
+    <string name="msg_selfcal_silent">Non si è sentito nulla. Il ricevitore è acceso e l\'ingresso selezionato?</string>
+    <string name="msg_selfcal_snr">Il rumore era solo %1$.1f dB sopra la stanza. Fai più silenzio o imposta il ricevitore a 0 dB e riprova.</string>
+    <string name="msg_selfcal_wrong_signal">La registrazione non è il rumore di riferimento. Usa Stereo o Direct, senza upmixer né effetti.</string>
+    <string name="msg_selfcal_done">Calibrato tramite %1$s: il rumore di riferimento ora segna %2$.1f dB (%3$.1f dB sopra la stanza)</string>
 </resources>

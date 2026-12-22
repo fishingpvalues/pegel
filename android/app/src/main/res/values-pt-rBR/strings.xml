@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinil</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Leitura %1$d</string>
+    <string name="calibration_tone_heading">Com o tom de teste do receiver</string>
+    <string name="calibration_self_heading">Com o ruído de referência do Pegel</string>
+    <string name="calibration_self_steps">1. Conecte o celular ao receiver por Bluetooth, USB ou HDMI e coloque o volume de mídia do celular no máximo.\n2. Depois ajuste o receiver para volume master 0 dB, modo Stereo ou Direct (por Bluetooth o celular pode mudar o volume do receiver, então confira por último).\n3. Fique em silêncio no seu lugar. O Pegel escuta a sala, toca ruído rosa no nível do tom de teste (-30 dBFS, 500 Hz a 2 kHz) no canal esquerdo, grava e calibra.</string>
+    <string name="calibration_self_button">Tocar ruído e calibrar</string>
+    <string name="calibration_self_speaker_note">O alto-falante do próprio celular não serve: ninguém sabe o quão alto ele toca, então é recusado.</string>
+    <string name="calibration_factory_suffix">(sensibilidade do microfone segundo o fabricante)</string>
+    <string name="calibration_measuring_tone">Medindo o tom de teste</string>
+    <string name="selfcal_step_background">Escutando a sala (silêncio)</string>
+    <string name="selfcal_step_settle">Tocando ruído de referência</string>
+    <string name="selfcal_step_measure">Medindo o ruído de referência</string>
+    <string name="meter_factory_only">Só valor de fábrica: calibre para dB exatos</string>
+    <string name="settings_calibration_factory">Não calibrado, offset de fábrica %1$s dB</string>
+    <string name="msg_selfcal_volume">Primeiro coloque o volume de mídia do celular no máximo e depois o receiver em 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">O ruído toca no alto-falante do celular, cujo nível é desconhecido. Conecte o receiver por Bluetooth, USB ou HDMI, ou use o tom de teste dele.</string>
+    <string name="msg_selfcal_analog">O ruído sai por uma saída analógica (%1$s), cujo nível é desconhecido. Use Bluetooth, USB ou HDMI, ou o tom de teste do receiver.</string>
+    <string name="msg_selfcal_silent">Nada foi ouvido. O receiver está ligado e com a entrada selecionada?</string>
+    <string name="msg_selfcal_snr">O ruído ficou só %1$.1f dB acima da sala. Faça mais silêncio ou ajuste o receiver para 0 dB e tente de novo.</string>
+    <string name="msg_selfcal_wrong_signal">A gravação não é o ruído de referência. Use Stereo ou Direct, sem upmixer nem efeitos.</string>
+    <string name="msg_selfcal_done">Calibrado via %1$s: o ruído de referência agora marca %2$.1f dB (%3$.1f dB acima da sala)</string>
 </resources>

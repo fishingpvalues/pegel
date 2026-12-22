@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">レコード</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">測定 %1$d</string>
+    <string name="calibration_tone_heading">AVアンプのテストトーンで</string>
+    <string name="calibration_self_heading">Pegel独自の基準ノイズで</string>
+    <string name="calibration_self_steps">1. スマートフォンをBluetooth、USB、HDMIのいずれかでAVアンプに接続し、スマートフォンのメディア音量を最大にします。\n2. 次にAVアンプをマスターボリューム0 dB、StereoまたはDirectモードにします(Bluetoothではスマートフォンがアンプの音量を変えることがあるので、最後に確認します)。\n3. 試聴位置で静かにしてください。Pegelが部屋の音を聞き、テストトーンと同じレベル(-30 dBFS、500 Hz〜2 kHz)のピンクノイズを左チャンネルで再生して録音し、校正します。</string>
+    <string name="calibration_self_button">ノイズを再生して校正</string>
+    <string name="calibration_self_speaker_note">スマートフォン本体のスピーカーでは校正できません。音量が誰にも分からないため、拒否されます。</string>
+    <string name="calibration_factory_suffix">(メーカー公表のマイク感度)</string>
+    <string name="calibration_measuring_tone">テストトーンを測定中</string>
+    <string name="selfcal_step_background">部屋の音を測定中(静かに)</string>
+    <string name="selfcal_step_settle">基準ノイズを再生中</string>
+    <string name="selfcal_step_measure">基準ノイズを測定中</string>
+    <string name="meter_factory_only">工場出荷値のみ:正確なdBには校正してください</string>
+    <string name="settings_calibration_factory">未校正、工場出荷オフセット %1$s dB</string>
+    <string name="msg_selfcal_volume">先にスマートフォンのメディア音量を最大にしてから、AVアンプを0 dBにしてください。</string>
+    <string name="msg_selfcal_phone_speaker">ノイズがスマートフォン本体のスピーカーから出ており、そのレベルは不明です。AVアンプをBluetooth、USB、HDMIで接続するか、アンプのテストトーンを使ってください。</string>
+    <string name="msg_selfcal_analog">ノイズがレベル不明のアナログ出力(%1$s)から出ています。Bluetooth、USB、HDMIか、AVアンプのテストトーンを使ってください。</string>
+    <string name="msg_selfcal_silent">何も聞こえませんでした。AVアンプの電源は入っていて、入力が選択されていますか?</string>
+    <string name="msg_selfcal_snr">ノイズが部屋の音より%1$.1f dBしか大きくありませんでした。静かにするか、AVアンプを0 dBにしてやり直してください。</string>
+    <string name="msg_selfcal_wrong_signal">録音されたのは基準ノイズではありません。StereoまたはDirectモードで、アップミキサーやエフェクトなしにしてください。</string>
+    <string name="msg_selfcal_done">%1$s で校正しました:基準ノイズは %2$.1f dB を示します(部屋より %3$.1f dB 上)</string>
 </resources>

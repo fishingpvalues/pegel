@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Винил</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Измерение %1$d</string>
+    <string name="calibration_tone_heading">По тестовому сигналу ресивера</string>
+    <string name="calibration_self_heading">По собственному опорному шуму Pegel</string>
+    <string name="calibration_self_steps">1. Подключите телефон к ресиверу по Bluetooth, USB или HDMI и выкрутите громкость медиа на телефоне до максимума.\n2. Затем установите на ресивере общую громкость 0 дБ, режим Stereo или Direct (по Bluetooth телефон может менять громкость ресивера, поэтому проверьте её последней).\n3. Сохраняйте тишину на месте прослушивания. Pegel слушает комнату, воспроизводит розовый шум на уровне тестового сигнала (-30 dBFS, от 500 Гц до 2 кГц) в левом канале, записывает его и калибрует.</string>
+    <string name="calibration_self_button">Воспроизвести шум и откалибровать</string>
+    <string name="calibration_self_speaker_note">Собственный динамик телефона не подходит: никто не знает, насколько громко он играет, поэтому он отклоняется.</string>
+    <string name="calibration_factory_suffix">(чувствительность микрофона по данным производителя)</string>
+    <string name="calibration_measuring_tone">Измерение тестового сигнала</string>
+    <string name="selfcal_step_background">Прослушивание комнаты (тишина)</string>
+    <string name="selfcal_step_settle">Воспроизведение опорного шума</string>
+    <string name="selfcal_step_measure">Измерение опорного шума</string>
+    <string name="meter_factory_only">Только заводское значение: откалибруйте для точных дБ</string>
+    <string name="settings_calibration_factory">Не откалиброван, заводское смещение %1$s дБ</string>
+    <string name="msg_selfcal_volume">Сначала выкрутите громкость медиа на телефоне до максимума, затем установите ресивер на 0 дБ.</string>
+    <string name="msg_selfcal_phone_speaker">Шум играет через динамик телефона, уровень которого неизвестен. Подключите ресивер по Bluetooth, USB или HDMI или используйте его тестовый сигнал.</string>
+    <string name="msg_selfcal_analog">Шум идёт через аналоговый выход (%1$s), уровень которого неизвестен. Используйте Bluetooth, USB или HDMI или тестовый сигнал ресивера.</string>
+    <string name="msg_selfcal_silent">Ничего не слышно. Ресивер включён и вход выбран?</string>
+    <string name="msg_selfcal_snr">Шум был всего на %1$.1f дБ выше фона комнаты. Обеспечьте тишину или установите ресивер на 0 дБ и попробуйте снова.</string>
+    <string name="msg_selfcal_wrong_signal">Записан не опорный шум. Используйте Stereo или Direct, без апмиксера и эффектов.</string>
+    <string name="msg_selfcal_done">Откалибровано через %1$s: опорный шум теперь показывает %2$.1f дБ (на %3$.1f дБ выше фона)</string>
 </resources>

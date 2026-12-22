@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">黑胶</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">读数 %1$d</string>
+    <string name="calibration_tone_heading">使用功放的测试音</string>
+    <string name="calibration_self_heading">使用 Pegel 自带的参考噪声</string>
+    <string name="calibration_self_steps">1. 通过蓝牙、USB 或 HDMI 将手机连接到功放,并把手机媒体音量调到最大。\n2. 然后把功放主音量设为 0 dB,选择 Stereo 或 Direct 模式(蓝牙下手机可能会改变功放音量,所以最后再检查)。\n3. 在聆听位置保持安静。Pegel 会先听房间底噪,再在左声道播放测试音电平(-30 dBFS,500 Hz 至 2 kHz)的粉红噪声,录下并校准。</string>
+    <string name="calibration_self_button">播放噪声并校准</string>
+    <string name="calibration_self_speaker_note">手机自带扬声器无法做到:没人知道它播放有多响,因此会被拒绝。</string>
+    <string name="calibration_factory_suffix">(厂商标称的麦克风灵敏度)</string>
+    <string name="calibration_measuring_tone">正在测量测试音</string>
+    <string name="selfcal_step_background">正在聆听房间(请保持安静)</string>
+    <string name="selfcal_step_settle">正在播放参考噪声</string>
+    <string name="selfcal_step_measure">正在测量参考噪声</string>
+    <string name="meter_factory_only">仅出厂值:如需精确 dB 请校准</string>
+    <string name="settings_calibration_factory">未校准,出厂偏移 %1$s dB</string>
+    <string name="msg_selfcal_volume">请先把手机媒体音量调到最大,再把功放设为 0 dB。</string>
+    <string name="msg_selfcal_phone_speaker">噪声正从手机扬声器播放,其电平未知。请通过蓝牙、USB 或 HDMI 连接功放,或使用功放的测试音。</string>
+    <string name="msg_selfcal_analog">噪声正从电平未知的模拟输出(%1$s)输出。请使用蓝牙、USB 或 HDMI,或使用功放的测试音。</string>
+    <string name="msg_selfcal_silent">什么也没听到。功放是否已开启并选择了输入?</string>
+    <string name="msg_selfcal_snr">噪声只比房间底噪高 %1$.1f dB。请保持更安静,或把功放设为 0 dB 后重试。</string>
+    <string name="msg_selfcal_wrong_signal">录到的不是参考噪声。请使用 Stereo 或 Direct 模式,不要上混或音效。</string>
+    <string name="msg_selfcal_done">已通过 %1$s 校准:参考噪声现在读数为 %2$.1f dB(高于房间底噪 %3$.1f dB)</string>
 </resources>

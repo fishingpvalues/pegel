@@ -56,6 +56,7 @@ data class PegelActions(
     val onTime: (de.fishingpvalues.pegel.dsp.TimeWeighting) -> Unit = {},
     val onReset: () -> Unit = {},
     val onCalibrate: () -> Unit = {},
+    val onSelfCalibrate: () -> Unit = {},
     val onCancelWindow: () -> Unit = {},
     val onTarget: (Double) -> Unit = {},
     val onNudge: (Double) -> Unit = {},
@@ -78,6 +79,7 @@ fun PegelViewModel.actions() = PegelActions(
     onTime = ::setTimeWeighting,
     onReset = ::resetStatistics,
     onCalibrate = ::calibrate,
+    onSelfCalibrate = ::selfCalibrate,
     onCancelWindow = ::cancelWindow,
     onTarget = ::setTarget,
     onNudge = ::nudgeOffset,
@@ -201,9 +203,11 @@ fun PegelApp(
             state = state,
             onDismiss = {
                 showCalibration = false
-                if (state.window == WindowPurpose.Calibrate) actions.onCancelWindow()
+                val w = state.window
+                if (w == WindowPurpose.Calibrate || w is WindowPurpose.SelfCalibrate) actions.onCancelWindow()
             },
             onCalibrate = actions.onCalibrate,
+            onSelfCalibrate = actions.onSelfCalibrate,
             onCancel = actions.onCancelWindow,
             onTarget = actions.onTarget,
             onNudge = actions.onNudge,

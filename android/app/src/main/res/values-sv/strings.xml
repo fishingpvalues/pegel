@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Mätning %1$d</string>
+    <string name="calibration_tone_heading">Med receiverns testton</string>
+    <string name="calibration_self_heading">Med Pegels eget referensbrus</string>
+    <string name="calibration_self_steps">1. Anslut telefonen till receivern via Bluetooth, USB eller HDMI och vrid upp telefonens medievolym helt.\n2. Ställ sedan receivern på huvudvolym 0 dB, läge Stereo eller Direct (via Bluetooth kan telefonen ändra receiverns volym, så kontrollera den sist).\n3. Var tyst på din plats. Pegel lyssnar på rummet, spelar rosa brus på testtonsnivå (-30 dBFS, 500 Hz till 2 kHz) i vänster kanal, spelar in det och kalibrerar.</string>
+    <string name="calibration_self_button">Spela brus och kalibrera</string>
+    <string name="calibration_self_speaker_note">Telefonens egen högtalare fungerar inte: ingen vet hur högt den spelar, så den avvisas.</string>
+    <string name="calibration_factory_suffix">(mikrofonkänslighet enligt tillverkaren)</string>
+    <string name="calibration_measuring_tone">Mäter testtonen</string>
+    <string name="selfcal_step_background">Lyssnar på rummet (var tyst)</string>
+    <string name="selfcal_step_settle">Spelar referensbrus</string>
+    <string name="selfcal_step_measure">Mäter referensbruset</string>
+    <string name="meter_factory_only">Endast fabriksvärde: kalibrera för exakta dB</string>
+    <string name="settings_calibration_factory">Inte kalibrerad, fabriksoffset %1$s dB</string>
+    <string name="msg_selfcal_volume">Vrid först upp telefonens medievolym helt och ställ sedan receivern på 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Bruset spelas i telefonens egen högtalare, vars nivå är okänd. Anslut receivern via Bluetooth, USB eller HDMI, eller använd dess testton.</string>
+    <string name="msg_selfcal_analog">Bruset går ut via en analog utgång (%1$s), vars nivå är okänd. Använd Bluetooth, USB eller HDMI, eller receiverns testton.</string>
+    <string name="msg_selfcal_silent">Inget hördes. Är receivern på och ingången vald?</string>
+    <string name="msg_selfcal_snr">Bruset låg bara %1$.1f dB över rummet. Gör det tystare eller ställ receivern på 0 dB och försök igen.</string>
+    <string name="msg_selfcal_wrong_signal">Inspelningen är inte referensbruset. Använd Stereo eller Direct, ingen uppmixare eller effekter.</string>
+    <string name="msg_selfcal_done">Kalibrerad via %1$s: referensbruset visar nu %2$.1f dB (%3$.1f dB över rummet)</string>
 </resources>

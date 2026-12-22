@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">바이닐</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">측정 %1$d</string>
+    <string name="calibration_tone_heading">리시버 테스트 톤으로</string>
+    <string name="calibration_self_heading">Pegel 자체 기준 노이즈로</string>
+    <string name="calibration_self_steps">1. 휴대폰을 블루투스, USB 또는 HDMI로 리시버에 연결하고 휴대폰 미디어 볼륨을 최대로 올리세요.\n2. 그다음 리시버를 마스터 볼륨 0 dB, Stereo 또는 Direct 모드로 설정하세요(블루투스에서는 휴대폰이 리시버 볼륨을 바꿀 수 있으니 마지막에 확인하세요).\n3. 청취 위치에서 조용히 하세요. Pegel이 방 소음을 듣고, 테스트 톤 레벨(-30 dBFS, 500 Hz~2 kHz)의 핑크 노이즈를 왼쪽 채널로 재생해 녹음한 뒤 보정합니다.</string>
+    <string name="calibration_self_button">노이즈 재생 후 보정</string>
+    <string name="calibration_self_speaker_note">휴대폰 자체 스피커로는 할 수 없습니다. 얼마나 크게 나오는지 아무도 모르기 때문에 거부됩니다.</string>
+    <string name="calibration_factory_suffix">(제조사가 밝힌 마이크 감도)</string>
+    <string name="calibration_measuring_tone">테스트 톤 측정 중</string>
+    <string name="selfcal_step_background">방 소음 듣는 중(조용히)</string>
+    <string name="selfcal_step_settle">기준 노이즈 재생 중</string>
+    <string name="selfcal_step_measure">기준 노이즈 측정 중</string>
+    <string name="meter_factory_only">공장 값만 적용: 정확한 dB를 원하면 보정하세요</string>
+    <string name="settings_calibration_factory">보정 안 됨, 공장 오프셋 %1$s dB</string>
+    <string name="msg_selfcal_volume">먼저 휴대폰 미디어 볼륨을 최대로 올린 뒤 리시버를 0 dB로 설정하세요.</string>
+    <string name="msg_selfcal_phone_speaker">노이즈가 레벨을 알 수 없는 휴대폰 스피커로 재생되고 있습니다. 리시버를 블루투스, USB 또는 HDMI로 연결하거나 리시버의 테스트 톤을 사용하세요.</string>
+    <string name="msg_selfcal_analog">노이즈가 레벨을 알 수 없는 아날로그 출력(%1$s)으로 나가고 있습니다. 블루투스, USB, HDMI 또는 리시버의 테스트 톤을 사용하세요.</string>
+    <string name="msg_selfcal_silent">아무것도 들리지 않았습니다. 리시버가 켜져 있고 입력이 선택되어 있나요?</string>
+    <string name="msg_selfcal_snr">노이즈가 방 소음보다 %1$.1f dB밖에 크지 않았습니다. 더 조용히 하거나 리시버를 0 dB로 설정한 뒤 다시 시도하세요.</string>
+    <string name="msg_selfcal_wrong_signal">녹음된 소리는 기준 노이즈가 아닙니다. Stereo 또는 Direct 모드에서 업믹서나 효과 없이 사용하세요.</string>
+    <string name="msg_selfcal_done">%1$s(으)로 보정됨: 기준 노이즈가 이제 %2$.1f dB로 표시됩니다(방 소음보다 %3$.1f dB 위)</string>
 </resources>

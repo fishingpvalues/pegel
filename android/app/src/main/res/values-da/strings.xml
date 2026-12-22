@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Måling %1$d</string>
+    <string name="calibration_tone_heading">Med receiverens testtone</string>
+    <string name="calibration_self_heading">Med Pegels egen referencestøj</string>
+    <string name="calibration_self_steps">1. Forbind telefonen med receiveren via Bluetooth, USB eller HDMI, og skru telefonens medielydstyrke helt op.\n2. Sæt derefter receiveren til masterlydstyrke 0 dB, Stereo- eller Direct-tilstand (over Bluetooth kan telefonen ændre receiverens lydstyrke, så tjek den til sidst).\n3. Vær stille på din plads. Pegel lytter til rummet, afspiller lyserød støj på testtoneniveau (-30 dBFS, 500 Hz til 2 kHz) på venstre kanal, optager den og kalibrerer.</string>
+    <string name="calibration_self_button">Afspil støj og kalibrer</string>
+    <string name="calibration_self_speaker_note">Telefonens egen højttaler kan ikke bruges: ingen ved, hvor højt den spiller, så den afvises.</string>
+    <string name="calibration_factory_suffix">(mikrofonfølsomhed ifølge producenten)</string>
+    <string name="calibration_measuring_tone">Måler testtonen</string>
+    <string name="selfcal_step_background">Lytter til rummet (vær stille)</string>
+    <string name="selfcal_step_settle">Afspiller referencestøj</string>
+    <string name="selfcal_step_measure">Måler referencestøjen</string>
+    <string name="meter_factory_only">Kun fabriksværdi: kalibrer for præcise dB</string>
+    <string name="settings_calibration_factory">Ikke kalibreret, fabriksoffset %1$s dB</string>
+    <string name="msg_selfcal_volume">Skru først telefonens medielydstyrke helt op, og sæt så receiveren til 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Støjen spiller i telefonens egen højttaler, hvis niveau er ukendt. Forbind receiveren via Bluetooth, USB eller HDMI, eller brug dens testtone.</string>
+    <string name="msg_selfcal_analog">Støjen går ud via en analog udgang (%1$s), hvis niveau er ukendt. Brug Bluetooth, USB eller HDMI, eller receiverens testtone.</string>
+    <string name="msg_selfcal_silent">Der blev ikke hørt noget. Er receiveren tændt og indgangen valgt?</string>
+    <string name="msg_selfcal_snr">Støjen var kun %1$.1f dB over rummet. Gør det mere stille, eller sæt receiveren til 0 dB, og prøv igen.</string>
+    <string name="msg_selfcal_wrong_signal">Optagelsen er ikke referencestøjen. Brug Stereo eller Direct, ingen upmixer eller effekter.</string>
+    <string name="msg_selfcal_done">Kalibreret via %1$s: referencestøjen viser nu %2$.1f dB (%3$.1f dB over rummet)</string>
 </resources>

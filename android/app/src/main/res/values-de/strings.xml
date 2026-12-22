@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Vinyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Messung %1$d</string>
+    <string name="calibration_tone_heading">Mit dem Testton des Receivers</string>
+    <string name="calibration_self_heading">Mit Pegels eigenem Referenzrauschen</string>
+    <string name="calibration_self_steps">1. Verbinde das Handy per Bluetooth, USB oder HDMI mit dem Receiver und dreh die Medienlautstärke des Handys ganz auf.\n2. Stell dann den Receiver auf Master-Lautstärke 0 dB, Modus Stereo oder Direct (über Bluetooth kann das Handy die Lautstärke des Receivers verstellen, also zuletzt prüfen).\n3. Bleib still am Hörplatz. Pegel hört den Raum ab, spielt rosa Rauschen in Testton-Pegel (-30 dBFS, 500 Hz bis 2 kHz) auf dem linken Kanal, nimmt es auf und kalibriert.</string>
+    <string name="calibration_self_button">Rauschen abspielen und kalibrieren</string>
+    <string name="calibration_self_speaker_note">Der eigene Lautsprecher des Handys geht dafür nicht: niemand weiß, wie laut er spielt, deshalb wird er abgelehnt.</string>
+    <string name="calibration_factory_suffix">(Mikrofonempfindlichkeit laut Hersteller)</string>
+    <string name="calibration_measuring_tone">Testton wird gemessen</string>
+    <string name="selfcal_step_background">Raum wird abgehört (bitte still sein)</string>
+    <string name="selfcal_step_settle">Referenzrauschen läuft</string>
+    <string name="selfcal_step_measure">Referenzrauschen wird gemessen</string>
+    <string name="meter_factory_only">Nur Herstellerwert: für exakte dB kalibrieren</string>
+    <string name="settings_calibration_factory">Nicht kalibriert, Herstelleroffset %1$s dB</string>
+    <string name="msg_selfcal_volume">Dreh zuerst die Medienlautstärke des Handys ganz auf und stell dann den Receiver auf 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Das Rauschen läuft über den Handylautsprecher, dessen Pegel unbekannt ist. Verbinde den Receiver per Bluetooth, USB oder HDMI oder nimm seinen Testton.</string>
+    <string name="msg_selfcal_analog">Das Rauschen geht über einen analogen Ausgang (%1$s), dessen Pegel unbekannt ist. Nimm Bluetooth, USB oder HDMI oder den Testton des Receivers.</string>
+    <string name="msg_selfcal_silent">Nichts zu hören. Ist der Receiver an und der Eingang gewählt?</string>
+    <string name="msg_selfcal_snr">Das Rauschen lag nur %1$.1f dB über dem Raum. Sorg für Ruhe oder stell den Receiver auf 0 dB und versuch es noch einmal.</string>
+    <string name="msg_selfcal_wrong_signal">Die Aufnahme ist nicht das Referenzrauschen. Modus Stereo oder Direct, kein Upmixer, keine Effekte.</string>
+    <string name="msg_selfcal_done">Kalibriert über %1$s: das Referenzrauschen zeigt jetzt %2$.1f dB (%3$.1f dB über dem Raum)</string>
 </resources>

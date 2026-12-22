@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -41,10 +42,11 @@ fun CalibrationSheet(
     onTarget: (Double) -> Unit,
     onNudge: (Double) -> Unit,
     onResetCalibration: () -> Unit,
+    onSelfCalibrate: () -> Unit = {},
 ) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
-        CalibrationContent(state, onCalibrate, onCancel, onTarget, onNudge, onResetCalibration)
+        CalibrationContent(state, onCalibrate, onCancel, onTarget, onNudge, onResetCalibration, onSelfCalibrate)
     }
 }
 
@@ -56,9 +58,11 @@ fun CalibrationContent(
     onTarget: (Double) -> Unit,
     onNudge: (Double) -> Unit,
     onResetCalibration: () -> Unit,
+    onSelfCalibrate: () -> Unit = {},
 ) {
     val s = state.settings
-    val busy = state.window == WindowPurpose.Calibrate
+    val win = state.window
+    val busy = win == WindowPurpose.Calibrate || win is WindowPurpose.SelfCalibrate
     Column(
         Modifier
             .fillMaxWidth()
@@ -69,10 +73,6 @@ fun CalibrationContent(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(stringResource(R.string.calibration_title), style = MaterialTheme.typography.headlineSmall)
-        Text(
-            stringResource(R.string.calibration_steps),
-            style = MaterialTheme.typography.bodyLarge,
-        )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 stringResource(R.string.calibration_target),
@@ -97,6 +97,12 @@ fun CalibrationContent(
             }
         }
         if (busy) {
+            Text(
+                stringResource(
+                    if (win is WindowPurpose.SelfCalibrate) win.step.textRes else R.string.calibration_measuring_tone,
+                ),
+                style = MaterialTheme.typography.titleMedium,
+            )
             LinearWavyProgressIndicator(
                 progress = { state.windowProgress },
                 modifier = Modifier.fillMaxWidth(),
@@ -104,7 +110,14 @@ fun CalibrationContent(
             TextButton(onClick = onCancel, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.match_cancel))
             }
-        } else {
+        }
+
+        Text(stringResource(R.string.calibration_tone_heading), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.calibration_steps),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        if (!busy) {
             Button(
                 onClick = onCalibrate,
                 modifier = Modifier
@@ -112,15 +125,31 @@ fun CalibrationContent(
                     .testTag("calibrate"),
             ) { Text(stringResource(R.string.calibration_measure, s.captureSeconds)) }
         }
+
+        if (state.canSelfCalibrate) {
+            Text(stringResource(R.string.calibration_self_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.calibration_self_steps), style = MaterialTheme.typography.bodyLarge)
+            if (!busy) {
+                OutlinedButton(
+                    onClick = onSelfCalibrate,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("self-calibrate"),
+                ) { Text(stringResource(R.string.calibration_self_button)) }
+            }
+            Text(
+                stringResource(R.string.calibration_self_speaker_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
         Text(
-            stringResource(R.string.calibration_current_offset, dbText(s.offsetDb)) +
-                if (s.isCalibrated) {
-                    ""
-                } else {
-                    " " + stringResource(
-                        R.string.calibration_nominal_suffix,
-                        dbText(NOMINAL_OFFSET_DB),
-                    )
+            stringResource(R.string.calibration_current_offset, dbText(state.offsetDb)) +
+                when {
+                    s.isCalibrated -> ""
+                    state.mic?.factoryOffsetDb != null -> " " + stringResource(R.string.calibration_factory_suffix)
+                    else -> " " + stringResource(R.string.calibration_nominal_suffix, dbText(NOMINAL_OFFSET_DB))
                 },
             style = MaterialTheme.typography.titleMedium,
         )

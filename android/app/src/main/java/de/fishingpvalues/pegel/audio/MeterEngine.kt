@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 /** Uncalibrated (dBFS) output of the engine, published about ten times a second. */
 data class EngineFrame(
@@ -46,8 +48,16 @@ sealed interface EngineStatus {
     data class Failed(val reason: MicFailure) : EngineStatus
 }
 
-/** Energy averages of one timed window, dBFS per weighting. */
-data class WindowResult(val dbfs: Map<FrequencyWeighting, Double>)
+/**
+ * Energy averages of one timed window, dBFS per weighting, plus the unweighted 1/3-octave band
+ * levels (1 s smoothed) at its end.
+ */
+data class WindowResult(val dbfs: Map<FrequencyWeighting, Double>, val bands: DoubleArray = DoubleArray(0)) {
+    override fun equals(other: Any?): Boolean =
+        other is WindowResult && dbfs == other.dbfs && bands.contentEquals(other.bands)
+
+    override fun hashCode(): Int = dbfs.hashCode() * 31 + bands.contentHashCode()
+}
 
 /**
  * Reads the microphone on a background dispatcher, runs all three weightings at once (switching
@@ -100,6 +110,12 @@ class MeterEngine(
         window = Window((seconds * rate).toLong(), onDone)
     }
 
+    /** [measureWindow] as a suspending call; cancelling the caller cancels the window. */
+    suspend fun measure(seconds: Double): WindowResult = suspendCancellableCoroutine { cont ->
+        measureWindow(seconds) { r -> if (cont.isActive) cont.resume(r) }
+        cont.invokeOnCancellation { cancelWindow() }
+    }
+
     fun cancelWindow() {
         window = null
     }
@@ -140,7 +156,12 @@ class MeterEngine(
                     val done = w.averagers.getValue(FrequencyWeighting.Z).samples >= w.totalSamples
                     if (done) {
                         window = null
-                        w.onDone(WindowResult(w.averagers.mapValues { it.value.db() }))
+                        w.onDone(
+                            WindowResult(
+                                w.averagers.mapValues { it.value.db() },
+                                if (analyzer.hasData) analyzer.levelsDb() else DoubleArray(0),
+                            ),
+                        )
                     }
                 }
                 sincePublish += n

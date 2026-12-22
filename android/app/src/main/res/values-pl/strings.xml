@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">Winyl</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">Pomiar %1$d</string>
+    <string name="calibration_tone_heading">Z tonem testowym amplitunera</string>
+    <string name="calibration_self_heading">Z szumem referencyjnym Pegel</string>
+    <string name="calibration_self_steps">1. Połącz telefon z amplitunerem przez Bluetooth, USB lub HDMI i ustaw głośność multimediów w telefonie na maksimum.\n2. Następnie ustaw w amplitunerze głośność główną 0 dB, tryb Stereo lub Direct (przez Bluetooth telefon może zmieniać głośność amplitunera, więc sprawdź ją na końcu).\n3. Zachowaj ciszę na miejscu odsłuchowym. Pegel nasłuchuje pomieszczenia, odtwarza szum różowy na poziomie tonu testowego (-30 dBFS, 500 Hz do 2 kHz) w lewym kanale, nagrywa go i kalibruje.</string>
+    <string name="calibration_self_button">Odtwórz szum i skalibruj</string>
+    <string name="calibration_self_speaker_note">Wbudowany głośnik telefonu się nie nadaje: nikt nie wie, jak głośno gra, więc jest odrzucany.</string>
+    <string name="calibration_factory_suffix">(czułość mikrofonu według producenta)</string>
+    <string name="calibration_measuring_tone">Pomiar tonu testowego</string>
+    <string name="selfcal_step_background">Nasłuch pomieszczenia (cisza)</string>
+    <string name="selfcal_step_settle">Odtwarzanie szumu referencyjnego</string>
+    <string name="selfcal_step_measure">Pomiar szumu referencyjnego</string>
+    <string name="meter_factory_only">Tylko wartość fabryczna: skalibruj, by mieć dokładne dB</string>
+    <string name="settings_calibration_factory">Nieskalibrowany, przesunięcie fabryczne %1$s dB</string>
+    <string name="msg_selfcal_volume">Najpierw ustaw głośność multimediów w telefonie na maksimum, potem amplituner na 0 dB.</string>
+    <string name="msg_selfcal_phone_speaker">Szum gra z głośnika telefonu, którego poziom jest nieznany. Połącz amplituner przez Bluetooth, USB lub HDMI albo użyj jego tonu testowego.</string>
+    <string name="msg_selfcal_analog">Szum wychodzi przez wyjście analogowe (%1$s), którego poziom jest nieznany. Użyj Bluetooth, USB lub HDMI albo tonu testowego amplitunera.</string>
+    <string name="msg_selfcal_silent">Nic nie było słychać. Czy amplituner jest włączony, a wejście wybrane?</string>
+    <string name="msg_selfcal_snr">Szum był tylko %1$.1f dB ponad tłem pomieszczenia. Zapewnij ciszę lub ustaw amplituner na 0 dB i spróbuj ponownie.</string>
+    <string name="msg_selfcal_wrong_signal">Nagranie nie jest szumem referencyjnym. Użyj trybu Stereo lub Direct, bez upmiksera i efektów.</string>
+    <string name="msg_selfcal_done">Skalibrowano przez %1$s: szum referencyjny pokazuje teraz %2$.1f dB (%3$.1f dB ponad tłem)</string>
 </resources>

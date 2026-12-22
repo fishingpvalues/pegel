@@ -6,6 +6,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.MicrophoneInfo
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.AutomaticGainControl
@@ -48,9 +49,12 @@ class AndroidMicSource(context: Context) : MicSource {
                 val r = tryOpen(source, encoding) ?: continue
                 record = r
                 isFloat = encoding == AudioFormat.ENCODING_PCM_FLOAT
-                info = MicInfo(path, r.sampleRate, disableEffects(r.audioSessionId))
+                val effects = disableEffects(r.audioSessionId)
                 r.startRecording()
-                if (r.recordingState == AudioRecord.RECORDSTATE_RECORDING) return
+                if (r.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
+                    info = MicInfo(path, r.sampleRate, effects, sensitivity(r, path))
+                    return
+                }
                 release()
             }
         }
@@ -95,6 +99,17 @@ class AndroidMicSource(context: Context) : MicSource {
         tryOff("Noise suppressor", NoiseSuppressor.isAvailable()) { NoiseSuppressor.create(session) }
         tryOff("Echo canceller", AcousticEchoCanceler.isAvailable()) { AcousticEchoCanceler.create(session) }
         return off
+    }
+
+    /**
+     * The active microphone's factory sensitivity. Only the unprocessed and voice-recognition
+     * paths are specified flat and without gain, so only those may use it.
+     */
+    private fun sensitivity(r: AudioRecord, path: MicPath): Double? {
+        if (path == MicPath.DEFAULT) return null
+        val mic = runCatching { r.activeMicrophones }.getOrNull()?.firstOrNull() ?: return null
+        val s = mic.sensitivity
+        return if (s == MicrophoneInfo.SENSITIVITY_UNKNOWN || !s.isFinite()) null else s.toDouble()
     }
 
     override fun read(buffer: FloatArray): Int {

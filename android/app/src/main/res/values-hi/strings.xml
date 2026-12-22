@@ -137,4 +137,23 @@
     <string name="preset_mode_vinyl">विनाइल</string>
     <string name="preset_mode_pure_direct">Pure Direct</string>
     <string name="preset_reading">रीडिंग %1$d</string>
+    <string name="calibration_tone_heading">रिसीवर के टेस्ट टोन से</string>
+    <string name="calibration_self_heading">Pegel के अपने रेफ़रेंस नॉइज़ से</string>
+    <string name="calibration_self_steps">1. फ़ोन को Bluetooth, USB या HDMI से रिसीवर से जोड़ें और फ़ोन का मीडिया वॉल्यूम पूरा बढ़ाएँ।\n2. फिर रिसीवर को मास्टर वॉल्यूम 0 dB, Stereo या Direct मोड पर रखें (Bluetooth पर फ़ोन रिसीवर का वॉल्यूम बदल सकता है, इसलिए इसे आख़िर में जाँचें)।\n3. अपनी सीट पर शांत रहें। Pegel कमरे की आवाज़ सुनता है, बाएँ चैनल पर टेस्ट टोन के स्तर (-30 dBFS, 500 Hz से 2 kHz) पर पिंक नॉइज़ बजाता है, उसे रिकॉर्ड करता है और कैलिब्रेट करता है।</string>
+    <string name="calibration_self_button">नॉइज़ बजाएँ और कैलिब्रेट करें</string>
+    <string name="calibration_self_speaker_note">फ़ोन का अपना स्पीकर यह नहीं कर सकता: कोई नहीं जानता कि वह कितनी ज़ोर से बजता है, इसलिए उसे अस्वीकार किया जाता है।</string>
+    <string name="calibration_factory_suffix">(निर्माता के अनुसार माइक्रोफ़ोन संवेदनशीलता)</string>
+    <string name="calibration_measuring_tone">टेस्ट टोन मापा जा रहा है</string>
+    <string name="selfcal_step_background">कमरे की आवाज़ सुनी जा रही है (शांत रहें)</string>
+    <string name="selfcal_step_settle">रेफ़रेंस नॉइज़ बज रहा है</string>
+    <string name="selfcal_step_measure">रेफ़रेंस नॉइज़ मापा जा रहा है</string>
+    <string name="meter_factory_only">केवल फ़ैक्टरी मान: सटीक dB के लिए कैलिब्रेट करें</string>
+    <string name="settings_calibration_factory">कैलिब्रेट नहीं, फ़ैक्टरी ऑफ़सेट %1$s dB</string>
+    <string name="msg_selfcal_volume">पहले फ़ोन का मीडिया वॉल्यूम पूरा बढ़ाएँ, फिर रिसीवर को 0 dB पर रखें।</string>
+    <string name="msg_selfcal_phone_speaker">नॉइज़ फ़ोन के अपने स्पीकर पर बज रहा है, जिसका स्तर अज्ञात है। रिसीवर को Bluetooth, USB या HDMI से जोड़ें, या उसका टेस्ट टोन इस्तेमाल करें।</string>
+    <string name="msg_selfcal_analog">नॉइज़ एक एनालॉग आउटपुट (%1$s) से जा रहा है, जिसका स्तर अज्ञात है। Bluetooth, USB या HDMI, या रिसीवर का टेस्ट टोन इस्तेमाल करें।</string>
+    <string name="msg_selfcal_silent">कुछ सुनाई नहीं दिया। क्या रिसीवर चालू है और उसका इनपुट चुना गया है?</string>
+    <string name="msg_selfcal_snr">नॉइज़ कमरे से केवल %1$.1f dB ऊपर था। शांति रखें या रिसीवर को 0 dB पर रखकर फिर से कोशिश करें।</string>
+    <string name="msg_selfcal_wrong_signal">जो रिकॉर्ड हुआ वह रेफ़रेंस नॉइज़ नहीं है। Stereo या Direct मोड इस्तेमाल करें, बिना अपमिक्सर या इफ़ेक्ट के।</string>
+    <string name="msg_selfcal_done">%1$s से कैलिब्रेट किया गया: रेफ़रेंस नॉइज़ अब %2$.1f dB दिखाता है (कमरे से %3$.1f dB ऊपर)</string>
 </resources>
